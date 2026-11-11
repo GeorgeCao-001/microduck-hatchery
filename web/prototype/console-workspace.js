@@ -115,7 +115,7 @@
       grid.querySelectorAll('.joint-panel,.console-detail').forEach(element => element.remove());
       const content = root.document.createElement('div');
       content.className = 'console-page-content single-workspace';
-      content.innerHTML = `<div id="joint-feedback">${root.JointFeedback.render({ ...options, store: root.JointConsole.store })}</div><div class="single-detail-grid"><div id="single-joint-chart">${root.SingleJointChart.render(options)}</div><section class="panel single-workbench" id="joint-workbench">${root.JointConsole.detailControls(options.jointId, options.state)}</section></div>`;
+      content.innerHTML = `<div class="single-detail-grid"><section class="panel single-workbench" id="joint-workbench">${root.JointConsole.detailControls(options.jointId, options.state)}</section><div id="single-joint-chart">${root.SingleJointChart.render(options)}</div></div><div id="joint-feedback">${root.JointFeedback.render({ ...options, store: root.JointConsole.store })}</div>`;
       grid.append(content);
       if(runtime) content.innerHTML = `${root.RuntimeJoints.render()}<div id="joint-charts">${root.JointCharts.render({...options,onlyJoint:true})}</div>`;
     }
@@ -141,6 +141,43 @@
       else content.innerHTML = placeholder(view);
       grid.append(content);
     }
+    // Keep the existing controls and status hooks in one workbench toolbar.
+    const tools = wrap.querySelector('.console-navigation-tools');
+    const heading = wrap.querySelector('.console-heading');
+    const actions = heading.lastElementChild;
+    actions.className = 'console-toolbar-actions';
+    const identity = root.document.createElement('div');
+    identity.className = 'console-workspace-identity';
+    const pageNumber = { overview:'01', device:'02', joint:'03', single:'04', parameters:'05', charts:'06', sensors:'07', logs:'08' }[view];
+    identity.innerHTML = `<span class="console-workspace-index" aria-hidden="true">${pageNumber}</span><strong>${titles[view]}</strong>`;
+    identity.title = tools.querySelector('span').textContent;
+    const online = wrap.querySelector('[data-device-online]') || root.document.createElement('span');
+    online.dataset.deviceOnline = '';
+    online.className = 'badge draft';
+    online.textContent = '等待连接';
+    tools.replaceChildren(tools.querySelector('button'), identity, online, actions);
+    tools.setAttribute('role', 'region');
+    tools.setAttribute('aria-label', '调试台工具栏');
+    heading.remove();
+    wrap.querySelector('.devicebar')?.remove();
+    wrap.querySelector('[data-device-banner]')?.remove();
+    wrap.querySelector('.console-navigation > p')?.remove();
+    wrap.querySelector('.console-page-intro')?.remove();
+    wrap.querySelector('.sensor-page-heading p')?.remove();
+    wrap.querySelector('.large-chart-heading p')?.remove();
+    const legend = wrap.querySelector('.joint-edit-legend');
+    if (legend) {
+      const help = root.document.createElement('details');
+      help.className = 'console-inline-help';
+      const summary = root.document.createElement('summary');
+      summary.textContent = '图例与单位';
+      legend.before(help);
+      help.append(summary, legend);
+    }
+    const sidebarLabel = root.document.createElement('div');
+    sidebarLabel.className = 'console-sidebar-label';
+    sidebarLabel.innerHTML = '<span>HATCHERY</span><strong>设备工作区</strong>';
+    wrap.querySelector('.console-sidebar').prepend(sidebarLabel);
     return template.innerHTML;
   }
 

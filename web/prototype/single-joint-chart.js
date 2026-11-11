@@ -24,7 +24,7 @@
     const extent = root.JointCharts.extentFor(series, channel);
     const plot = container?.querySelector('[data-single-plot]');
     const width = plot ? Math.max(120, Math.round(plot.clientWidth)) : 640;
-    const height = root.innerWidth <= 760 ? 340 : 480;
+    const height = root.innerWidth <= 760 ? 220 : 240;
     if (!extent) return `<div class="single-plot-empty" style="--single-plot-height:${height}px"><strong>该关节暂无${channel === 'load' ? ' raw load' : ''}数据</strong><p>缺测不补零；当前仅左膝 #23 有浏览器位置样例。</p></div>`;
     const left = width < 460 ? 44 : 58, right = 20, top = 24, bottom = 34;
     const x = t => left + (t - axisStart) / windowSeconds * (width - left - right);

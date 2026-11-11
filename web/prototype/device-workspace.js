@@ -41,7 +41,7 @@
     put('identity',`${id?.hostname||'主机待识别'}${data&&!live?' · 上次连接':''}`);
     put('endpoint',endpoint());put('path',preferences.paths[endpoint()]&&preferences.paths[endpoint()]!=='unknown'?routes[preferences.paths[endpoint()]]+' · 备注':'查看设备页');
     put('bus',live?busText(live.service):'待确认');
-    const online=host.querySelector('[data-device-online]');if(online){online.textContent=status.label;online.className='badge '+(snapshot.fresh?'readonly':snapshot.data?'stale':'draft');}
+    const online=host.querySelector('[data-device-online]');if(online){online.textContent=snapshot.available?status.label:'静态预览';online.title=banner(snapshot);online.className='badge '+(snapshot.fresh?'readonly':snapshot.data?'stale':'draft');}
     const notice=host.querySelector('[data-device-banner]');if(notice){notice.textContent=banner(snapshot);notice.className='status-banner'+(snapshot.available&&!snapshot.fresh&&snapshot.status!=='connecting'?' offline':'');}
     root.DeviceOverview.paint(snapshot,{name,endpoint:endpoint(),sshUser:sshUser()});
     const field=host.querySelector('[data-device-remote-name]'),button=host.querySelector('[data-device-rename]');

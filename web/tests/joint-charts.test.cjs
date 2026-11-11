@@ -73,6 +73,20 @@ test('SVG paths break at null data and acquisition gaps instead of connecting ac
   assert.equal(Charts.pathFor([{ t: 0, value: 0 }, { t: 0.2, value: 2 }], t => t, value => value, 0.65, true), 'M0.00,0.00H0.20V2.00');
 });
 
+test('gradient areas close each measured run without filling missing data or isolated samples', () => {
+  const points = [
+    {t:0,value:1}, {t:0.2,value:2}, {t:0.4,value:null},
+    {t:0.6,value:3}, {t:0.8,value:4}, {t:2,value:5},
+    {t:1,value:6}, {t:1.2,value:7}, {t:NaN,value:8}
+  ];
+  assert.equal(Charts.areaFor(points,t=>t*10,v=>v*10,100),
+    'M0.00,10.00L2.00,20.00L2.00,100.00L0.00,100.00Z'
+    +'M6.00,30.00L8.00,40.00L8.00,100.00L6.00,100.00Z'
+    +'M10.00,60.00L12.00,70.00L12.00,100.00L10.00,100.00Z');
+  assert.equal(Charts.areaFor([{t:0,value:1}],t=>t,v=>v,100),'');
+  assert.equal(Charts.areaFor([],t=>t,v=>v,100),'');
+});
+
 test('flat constant samples retain a readable unit-specific axis extent', () => {
   assert.deepEqual(Charts.extentFor([{ points: [{ value: 7.8 }] }], 'volt'), [7.6, 8]);
   assert.deepEqual(Charts.extentFor([{ points: [{ value: 32 }] }], 'temp'), [31, 33]);
@@ -97,7 +111,7 @@ test('render lists all 15 physical joints, independent channel selectors and mis
   assert.match(html, /独立于草稿应用范围/);
   assert.match(html, /目标草稿不会代替目标回读/);
   assert.match(html, /浏览器生成样例/);
-  assert.match(html, /暂无可绘制数据/);
+  assert.match(html, /暂无数据/);
   assert.match(html, /不是设备 Unix 时间/);
   assert.match(html, /<details class="chart-selection-tools" >/);
   assert.match(html, /曲线显示设置 · 1 个关节 · 2 项数据/);
@@ -144,6 +158,15 @@ test('curve mounting never owns acquisition and unmount preserves paused setting
   change({}, '30');
   const pause = { textContent: '', matches: selector => selector === '[data-chart-pause]' };
   first.handlers.click({ target: { closest: () => pause } });
+  const expand = { dataset:{chartExpand:'position'}, matches:selector=>selector==='[data-chart-expand]' };
+  const selected = charts.snapshot();
+  first.handlers.click({target:{closest:()=>expand}});
+  assert.deepEqual(Array.from(charts.snapshot().expandedChannels),['position']);
+  assert.deepEqual(Array.from(charts.snapshot().visibleJointIds),Array.from(selected.visibleJointIds));
+  assert.deepEqual(Array.from(charts.snapshot().channels),Array.from(selected.channels));
+  assert.equal(charts.snapshot().windowSeconds,30);
+  assert.equal(charts.snapshot().paused,true);
+  assert.equal(scheduled,1);
   first.elements['.chart-selection-tools'].open = true;
   const before = charts.snapshot();
   charts.unmount();
@@ -157,6 +180,7 @@ test('curve mounting never owns acquisition and unmount preserves paused setting
   assert.match(html, /data-chart-channel="volt" checked/);
   assert.match(html, /value="30" selected/);
   assert.match(html, /<details class="chart-selection-tools" open>/);
+  assert.match(html, /chart-position is-expanded/);
   const second = panel();
   charts.mount({ container: second, state: 'example' });
   const after = charts.snapshot();
@@ -165,6 +189,10 @@ test('curve mounting never owns acquisition and unmount preserves paused setting
   assert.equal(after.paused, true);
   assert.equal(after.frames.at(-1).t, 3);
   assert.equal(second.elements['[data-chart-relative-time]'].textContent, '0.0 s');
+  assert.deepEqual(Array.from(after.expandedChannels),['position']);
+  second.handlers.click({target:{closest:()=>expand}});
+  assert.equal(charts.snapshot().expandedChannels.length,0);
+  assert.equal(charts.snapshot().paused,true);
   second.handlers.click({ target: { closest: () => pause } });
   assert.equal(charts.snapshot().paused, false);
   time = 3200; tick();

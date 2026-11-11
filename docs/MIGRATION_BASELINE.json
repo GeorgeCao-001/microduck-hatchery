@@ -410,8 +410,8 @@
     },
     {
       "path": "web/prototype/joint-charts.js",
-      "reason": "Requested read-only Web integration: consume shared robotd radians by semantic name; no FT ticks conversion, draft writes or device commands.",
-      "reviewed_sha256": "41d97389afdcedbfdd70516fc33a83b999af59cb16f053b570db83fd76cacc89"
+      "reason": "Read-only runtime charts retained. 2026-11-10 requested compact chart cards, per-channel expand/restore, resize projection, thin original paths and gap-preserving gradient fills. Selection, pause, source, units and acquisition ownership preserved; no commands added.",
+      "reviewed_sha256": "a615f5910e2eec66ccefc6561484b3c566e521078f4e83a81159621772fc4dd5"
     },
     {
       "path": "web/prototype/joint-viewer-model.js",
@@ -420,8 +420,43 @@
     },
     {
       "path": "web/prototype/joint-viewer.js",
-      "reason": "Requested read-only backend pose display and subscription cleanup; no FT control, actuation or calibration changes.",
-      "reviewed_sha256": "7a932c703d8aaa8c6f7d9125af46e37b4e211f52847a04b2df42c384ec7f53f4"
+      "reason": "Read-only backend pose integration retained. 2026-11-10 user-requested presentation change shortens source captions; pose angles, model mapping and commands unchanged.",
+      "reviewed_sha256": "11edd91b941ce3f2c94369929bb7a43e63acf645196f98179a1edfb2ea311abb"
+    },
+    {
+      "path": "web/prototype/joint-console.js",
+      "reason": "2026-11-10 requested servo-page presentation only: compact row telemetry, expandable details, shorter workbench and toolbar, bounded accessible list with selection reveal and scroll restoration; earlier 760 px navigation breakpoint retained. Target editing, validation, drafts, results, mapping and FT logic unchanged.",
+      "reviewed_sha256": "55b22a948857dccf02dbd610f6d2a2cb58a4de0844809740758bf195b4eaf02b"
+    },
+    {
+      "path": "web/prototype/joint-charts.css",
+      "reason": "2026-11-10 requested two/three-column chart grid, full-row expanded cards, compact typography, subtle shadows and reduced-motion-aware transitions; presentation only.",
+      "reviewed_sha256": "aad9789bc4faf53d9601f9824b9a5525bc87a6cd58c4c8a7ec12b8f6e0409537"
+    },
+    {
+      "path": "web/tests/joint-charts.test.cjs",
+      "reason": "2026-11-10 validates gap-preserving gradient areas and expand/restore without changing pause, selection, time window or acquisition ownership; updates the shortened empty-state label.",
+      "reviewed_sha256": "bacfa3b9cdfb66894e3ee8fdcae7646df47a8444e52641dc2fb10bac41f69909"
+    },
+    {
+      "path": "web/prototype/joint-feedback.js",
+      "reason": "2026-11-10 requested compact read-only table: default five primary columns, optional fields collapsed, shorter labels and unit headings. All measurements, fifteen joints, reference fixture, filtering and full CSV data preserved.",
+      "reviewed_sha256": "35234f5cf993e9703cc52a6222153d396851c3b61d03b53540c70a0b2a9a82b7"
+    },
+    {
+      "path": "web/prototype/joint-feedback.css",
+      "reason": "2026-11-10 requested smaller servo feedback card, typography and controls, light selection and dividers, bounded scroll region and mobile five-column layout; presentation only.",
+      "reviewed_sha256": "bda845baecdadf2df2dbd59263e9f428be4350c04cf4b09671ddc9e3bd37dca9"
+    },
+    {
+      "path": "web/prototype/single-joint-chart.css",
+      "reason": "2026-11-10 requested compact single-joint chart card, controls, legends and spacing; presentation only.",
+      "reviewed_sha256": "aa86c3da0ba8483e197eef71860e271a53b43bd5b95392a133c5543186edcaf5"
+    },
+    {
+      "path": "web/prototype/single-joint-chart.js",
+      "reason": "2026-11-10 requested single-joint plot height reduced from 480/340 to 240/220 px on desktop/mobile. Data paths, units, pause and acquisition behavior unchanged.",
+      "reviewed_sha256": "dd916b4458a0e3be307c3bc2e74b29975b0509551e36deed3251ef4fa6632fd3"
     }
   ],
   "preserved_regions": [

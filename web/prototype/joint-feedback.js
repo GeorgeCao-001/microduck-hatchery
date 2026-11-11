@@ -15,13 +15,13 @@
   const groups = { all: null, left: '左腿', right: '右腿', head: '头颈' };
   const fields = [
     ['actual', '原始位置', 'raw'], ['goal', '目标回读', 'raw'], ['error', '跟踪误差', 'raw'],
-    ['encoderAngle', '编码器参考', '°'], ['centerAngle', '中位参考', '°'], ['goalEncoderAngle', '目标参考', '°'],
-    ['load', '负载', 'raw load'], ['volt', '电压', 'V'], ['temp', '温度', '°C'],
+    ['encoderAngle', '编码器参考', '°', true], ['centerAngle', '中位参考', '°', true], ['goalEncoderAngle', '目标参考', '°', true],
+    ['load', '负载', 'raw load', true], ['volt', '电压', 'V', true], ['temp', '温度', '°C', true],
     ['angle', '实际关节', '°', true], ['zero', '校准零位', 'raw', true],
     ['min', '实机最小', '°', true], ['max', '实机最大', '°', true], ['enabled', '使能', '', true]
   ];
   const stateLabels = { sample: '样例', reference: 'HD参考样例', missing: '缺测', stale: '陈旧样例', offline: '离线' };
-  let filter = 'all', query = '', expanded = true, scrollTop = 0, scrollLeft = 0;
+  let filter = 'all', query = '', expanded = false, scrollTop = 0, scrollLeft = 0;
   let referenceMode = false, referenceFixture = null;
   let container = null, context = null;
 
@@ -125,7 +125,7 @@
 
   function render(options) {
     const rows = activeRows(options);
-    return `<section class="panel joint-feedback-panel" aria-labelledby="joint-feedback-title"><div class="feedback-heading"><h2 id="joint-feedback-title">全部关节反馈 <span class="badge example" data-feedback-mode-label>${modeLabel()}</span></h2><button type="button" data-feedback-export>↓ CSV 快照</button></div><div class="feedback-toolbar"><div class="feedback-filters" role="group" aria-label="反馈分组">${[['all', '全部关节'], ['left', '左腿'], ['right', '右腿'], ['head', '头颈与嘴部']].map(([value, label]) => `<button type="button" data-feedback-filter="${value}" aria-pressed="${filter === value}">${label}</button>`).join('')}</div><label class="feedback-extra-toggle"><input type="checkbox" data-feedback-columns ${expanded ? 'checked' : ''}>校准与使能列</label><label class="feedback-reference-toggle"><input type="checkbox" data-feedback-reference ${referenceMode ? 'checked' : ''}>HD counts 参考样例</label><label class="feedback-search"><span class="visually-hidden">搜索关节名称或 ID</span><input type="search" data-feedback-search value="${escape(query)}" placeholder="搜索 ID / 关节" aria-label="搜索 ID 或关节"></label></div><div class="feedback-table-scroll" tabindex="0" role="region" aria-label="15 个关节反馈表，可独立滚动"><table class="feedback-table"><thead><tr><th scope="col">关节 / ID</th><th scope="col">反馈状态</th>${fields.map(([, label, unit, extra]) => `<th scope="col" ${extra ? `data-feedback-extra ${expanded ? '' : 'hidden'}` : ''}>${label}${unit ? `<small ${unit === 'raw' ? 'data-feedback-unit' : ''}>${unit === 'raw' ? referenceMode ? 'counts' : 'ticks（样例）' : unit}</small>` : ''}</th>`).join('')}</tr></thead><tbody>${rows.map(row => rowMarkup(row, options.jointId)).join('')}</tbody></table><p class="feedback-empty" data-feedback-empty ${rows.some(row => matches(row, filter, query)) ? 'hidden' : ''}>没有匹配的关节。</p></div><div class="feedback-footnote"><span data-feedback-count>${rows.filter(row => matches(row, filter, query)).length} / 15 个关节</span><span data-feedback-mode-note>${modeNote()}</span><span data-feedback-notice role="status">CSV 导出当前筛选的只读快照。</span></div></section>`;
+    return `<section class="panel joint-feedback-panel" aria-labelledby="joint-feedback-title"><div class="feedback-heading"><h2 id="joint-feedback-title">全部关节反馈 <span class="badge example" data-feedback-mode-label>${modeLabel()}</span></h2><button type="button" data-feedback-export>↓ CSV 快照</button></div><div class="feedback-toolbar"><div class="feedback-filters" role="group" aria-label="反馈分组">${[['all', '全部关节'], ['left', '左腿'], ['right', '右腿'], ['head', '头颈与嘴部']].map(([value, label]) => `<button type="button" data-feedback-filter="${value}" aria-pressed="${filter === value}">${label}</button>`).join('')}</div><label class="feedback-extra-toggle"><input type="checkbox" data-feedback-columns ${expanded ? 'checked' : ''}>更多字段</label><label class="feedback-reference-toggle"><input type="checkbox" data-feedback-reference ${referenceMode ? 'checked' : ''}>HD counts 参考样例</label><label class="feedback-search"><span class="visually-hidden">搜索关节名称或 ID</span><input type="search" data-feedback-search value="${escape(query)}" placeholder="搜索 ID / 关节" aria-label="搜索 ID 或关节"></label></div><div class="feedback-table-scroll" tabindex="0" role="region" aria-label="15 个关节反馈表，可独立滚动"><table class="feedback-table"><thead><tr><th scope="col">关节 / ID</th><th scope="col">反馈状态</th>${fields.map(([, label, unit, extra]) => `<th scope="col" ${extra ? `data-feedback-extra ${expanded ? '' : 'hidden'}` : ''}>${label}${unit ? `<small ${unit === 'raw' ? 'data-feedback-unit' : ''}>${unit === 'raw' ? referenceMode ? 'counts' : 'ticks' : unit}</small>` : ''}</th>`).join('')}</tr></thead><tbody>${rows.map(row => rowMarkup(row, options.jointId)).join('')}</tbody></table><p class="feedback-empty" data-feedback-empty ${rows.some(row => matches(row, filter, query)) ? 'hidden' : ''}>没有匹配的关节。</p></div><div class="feedback-footnote"><span data-feedback-count>${rows.filter(row => matches(row, filter, query)).length} / 15 个关节</span><span data-feedback-mode-note>${modeNote()}</span><span data-feedback-notice role="status">CSV 导出当前筛选的只读快照。</span></div></section>`;
   }
 
   function paint() {
@@ -157,7 +157,7 @@
     container.querySelector('[data-feedback-mode-label]').textContent = modeLabel();
     container.querySelector('[data-feedback-mode-note]').textContent = modeNote();
     container.querySelector('[data-feedback-reference]').checked = referenceMode;
-    container.querySelectorAll('[data-feedback-unit]').forEach(element => { element.textContent = referenceMode ? 'counts' : 'ticks（样例）'; });
+    container.querySelectorAll('[data-feedback-unit]').forEach(element => { element.textContent = referenceMode ? 'counts' : 'ticks'; });
   }
 
   function click(event) {

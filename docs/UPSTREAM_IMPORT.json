@@ -4032,7 +4032,7 @@
       },
       {
         "path": "web/prototype/device-workspace.js",
-        "installed_sha256": "a1b6dca7de3098f1cd227fc58acf690417ce01480599e269b5c3244ada793ae7"
+        "installed_sha256": "da4042393ecddc868e9dcdc1937ce82d0692f0ad8b1e586c94fb951d0abd2def"
       }
     ]
   },
@@ -4069,7 +4069,7 @@
       },
       {
         "path": "web/prototype/console-workspace.js",
-        "installed_sha256": "907e7664af0d195266bfec557e9bdb18947d5d17a7caa51f68cb79e353a03cc8"
+        "installed_sha256": "63e7db227e05807258c3b169da143a9eeb677caaf55a53ecd665ed7542f03890"
       }
     ]
   },
@@ -4119,7 +4119,7 @@
       },
       {
         "path": "web/prototype/joint-charts.js",
-        "installed_sha256": "41d97389afdcedbfdd70516fc33a83b999af59cb16f053b570db83fd76cacc89"
+        "installed_sha256": "a615f5910e2eec66ccefc6561484b3c566e521078f4e83a81159621772fc4dd5"
       },
       {
         "path": "web/prototype/joint-viewer-model.js",
@@ -4127,7 +4127,7 @@
       },
       {
         "path": "web/prototype/joint-viewer.js",
-        "installed_sha256": "7a932c703d8aaa8c6f7d9125af46e37b4e211f52847a04b2df42c384ec7f53f4"
+        "installed_sha256": "11edd91b941ce3f2c94369929bb7a43e63acf645196f98179a1edfb2ea311abb"
       },
       {
         "path": "web/prototype/sensor-camera.js",

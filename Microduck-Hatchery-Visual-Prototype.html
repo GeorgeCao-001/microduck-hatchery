@@ -125,13 +125,13 @@
 
 </style>
 <style>
-/* Large, unit-separated readonly charts; selectors are separate from draft scope. */
+/* Compact, unit-separated readonly charts; selectors are separate from draft scope. */
 .large-chart-panel{min-width:0;overflow:hidden;container-type:inline-size}
-.large-chart-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:20px 22px;border-bottom:1px solid var(--line)}
+.large-chart-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:14px 16px;border-bottom:1px solid var(--line)}
 .large-chart-heading h2{font-size:20px;margin:0}
 .large-chart-heading p{margin:6px 0 0;font-size:12px;color:var(--muted)}
 .chart-selection-tools{border-bottom:1px solid var(--line);background:#f7f7f0}
-.chart-selection-tools>summary{cursor:pointer;padding:14px 22px;font-size:14px;font-weight:600;color:var(--ink);line-height:1.7}
+.chart-selection-tools>summary{cursor:pointer;padding:10px 16px;font-size:12px;font-weight:600;color:var(--ink);line-height:1.7}
 .chart-selection-tools[open]>summary{border-bottom:1px solid var(--line)}
 .chart-picker-row{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 14px;background:#f7f7f0}
 .chart-picker-row fieldset{margin:0;padding:0;border:0;min-width:0}
@@ -150,35 +150,43 @@
 .chart-picker-actions{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
 .chart-picker-actions button,.large-chart-toolbar button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:5px;padding:7px 12px;font:13px var(--body);cursor:pointer;min-height:34px}
 .chart-picker-actions span{font-size:13px;color:var(--muted)}
-.large-chart-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 22px 0;font-size:12px}
+.large-chart-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px 0;font-size:12px}
 .large-chart-toolbar label{display:flex;align-items:center;gap:8px}
 .large-chart-toolbar select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:5px;padding:6px;font:12px var(--body);min-height:32px}
 .large-chart-toolbar span{font-size:11px;color:var(--muted)}
 .large-chart-toolbar output{margin-left:auto;font:12px var(--mono);color:var(--muted)}
-.chart-source-status{margin:10px 22px 0;padding:9px 12px;background:var(--accent-soft);border-left:3px solid var(--accent);font-size:11px;color:var(--ink)}
-[data-chart-plots]{padding:6px 22px 14px;min-width:0}
-.large-chart-track{padding:16px 0 12px;border-bottom:1px solid var(--line);min-width:0}
-.large-chart-track:last-child{border-bottom:0}
-.chart-track-heading{display:flex;align-items:baseline;gap:12px;justify-content:space-between;margin-bottom:8px}
+.chart-source-status{margin:10px 16px 0;font-size:11px;color:var(--muted);line-height:1.6}
+[data-chart-plots]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px;padding:14px 16px;min-width:0}
+.large-chart-track{padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:0 2px 5px color-mix(in srgb,var(--ink) 3%,transparent),0 6px 16px color-mix(in srgb,var(--ink) 2%,transparent);min-width:0;transition:box-shadow 160ms ease,border-color 160ms ease}
+.large-chart-track:hover{border-color:color-mix(in srgb,var(--moss) 32%,var(--line));box-shadow:0 3px 8px color-mix(in srgb,var(--ink) 4%,transparent),0 8px 20px color-mix(in srgb,var(--ink) 3%,transparent)}
+.large-chart-track.is-expanded{grid-column:1/-1;order:-1}
+.chart-track-heading{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:6px}
 .chart-track-heading h3{font-size:13px;font-weight:700;margin:0}
-.chart-track-heading>span{font:10px var(--mono);color:var(--muted);text-align:right}
+.chart-track-actions{display:flex;align-items:center;gap:8px;flex:none}
+.chart-track-actions>span{font:10px var(--mono);color:var(--muted)}
+.chart-expand-button{display:grid;place-items:center;width:26px;height:26px;padding:0;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--muted);cursor:pointer;transition:background-color 140ms ease,border-color 140ms ease,color 140ms ease}
+.chart-expand-button:hover,.chart-expand-button[aria-pressed=true]{background:color-mix(in srgb,var(--moss) 7%,var(--surface));border-color:var(--line);color:var(--moss)}
+.chart-expand-button:focus-visible,.large-chart-legend:focus-visible{outline:2px solid var(--moss);outline-offset:2px}
 .large-chart-svg{display:block;width:100%;height:var(--chart-height);overflow:visible}
 .large-chart-svg text{font:11px var(--mono);fill:var(--muted)}
-.large-chart-svg .chart-grid-line{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
-.large-chart-legend{display:flex;flex-wrap:wrap;align-items:center;gap:7px 16px;margin-top:10px;font-size:10px;color:var(--muted)}
+.large-chart-svg .chart-grid-line{stroke:var(--line);stroke-width:1;stroke-dasharray:3 5;opacity:.65;vector-effect:non-scaling-stroke}
+.large-chart-legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;max-height:72px;overflow:auto;scrollbar-width:thin;margin-top:8px;font-size:10px;color:var(--muted)}
 .large-chart-legend>span{display:inline-flex;align-items:center;gap:6px;line-height:1.7}
-.large-chart-legend i{display:inline-block;width:17px;height:0;border-top:3px solid var(--joint-chart-color);flex:none}
+.large-chart-legend i{display:inline-block;width:15px;height:0;border-top:2px solid var(--joint-chart-color);flex:none}
 .large-chart-legend i.goal{border-top-style:dashed}
 .large-chart-legend b{font:10px var(--mono);color:var(--ink)}
 .chart-missing{margin:8px 0 0;font-size:10px;line-height:1.7;color:var(--muted);overflow-wrap:anywhere}
-.chart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:230px;padding:26px 14px;color:var(--muted);background:#f7f7f0;border:1px dashed var(--line);margin:16px 0}
+.chart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;grid-column:1/-1;min-height:200px;padding:20px 14px;color:var(--muted);background:color-mix(in srgb,var(--moss) 2%,var(--surface));border:1px dashed var(--line);border-radius:5px;margin:0}
 .chart-empty strong{font-size:14px;color:var(--ink)}
 .chart-empty p{font-size:12px;line-height:1.7;margin:8px 0 0}
 .chart-empty-track{min-height:var(--chart-height);margin:0}
-.large-chart-footnote{border-top:1px solid var(--line);padding:13px 22px;margin:0;font-size:10px;line-height:1.8;color:var(--muted)}
+.large-chart-footnote{border-top:1px solid var(--line);padding:10px 16px;margin:0;font-size:10px;line-height:1.8;color:var(--muted)}
+@container (min-width:1280px){[data-chart-plots]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:680px){[data-chart-plots]{grid-template-columns:minmax(0,1fr)}}
 @container (min-width:400px){.chart-joint-groups{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container (max-width:299px){.chart-joint-groups{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.large-chart-heading{padding:16px}.chart-selection-tools>summary{padding:14px 16px}.chart-picker-row{padding:12px 14px;gap:12px}.large-chart-toolbar{padding:12px 16px 0;gap:8px}.large-chart-toolbar>span{flex-basis:100%;order:3}.large-chart-toolbar output{margin-left:auto}.chart-source-status{margin:10px 16px 0;font-size:10px}[data-chart-plots]{padding:4px 10px 12px}.large-chart-svg{height:var(--chart-height)}.chart-track-heading{padding:0 5px}.chart-track-heading h3{font-size:12px}.chart-track-heading>span{max-width:44%;font-size:9px}.large-chart-legend,.chart-missing{padding:0 5px}.large-chart-footnote{padding:12px 16px}.large-chart-empty{min-height:200px}}
+@media(max-width:760px){.chart-picker-row{padding:12px 14px;gap:12px}.large-chart-toolbar{gap:8px}.large-chart-toolbar>span{flex-basis:100%;order:3}.large-chart-toolbar output{margin-left:auto}.chart-source-status{font-size:10px}[data-chart-plots]{padding:12px 10px;gap:12px}.large-chart-track{padding:10px}.chart-track-heading h3{font-size:12px}.chart-expand-button{width:32px;height:32px}.large-chart-footnote{padding:10px 16px}}
+@media(prefers-reduced-motion:reduce){.large-chart-track,.chart-expand-button{transition:none}}
 
 </style>
 <style>
@@ -242,67 +250,67 @@
 <style>
 /* Feedback inspection shares the existing paper, surface and accent palette. */
 .joint-feedback-panel{min-width:0;overflow:hidden}
-.feedback-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line)}
-.feedback-heading h2{display:flex;align-items:center;gap:10px;font-size:20px;flex-wrap:wrap}
-.feedback-heading button{border:0;background:none;color:var(--moss);font-size:14px;padding:6px 0;white-space:nowrap}
-.feedback-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
-.feedback-filters{display:flex;flex-wrap:wrap;gap:3px;padding:3px;border:1px solid var(--line);border-radius:5px}
-.feedback-filters button{padding:6px 10px;border:0;border-radius:3px;background:none;color:var(--muted);font-size:14px;white-space:nowrap}
-.feedback-filters button[aria-pressed=true]{background:var(--accent-soft);color:var(--ink);font-weight:700}
-.feedback-extra-toggle,.feedback-reference-toggle{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:14px;white-space:nowrap}
-.feedback-extra-toggle input,.feedback-reference-toggle input{accent-color:var(--moss);width:16px;height:16px}
+.feedback-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.feedback-heading h2{display:flex;align-items:center;gap:8px;font-size:16px;flex-wrap:wrap}
+.feedback-heading button{border:0;background:none;color:var(--moss);font-size:11px;padding:6px 0;white-space:nowrap}
+.feedback-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.feedback-filters{display:flex;flex-wrap:wrap;gap:3px;padding:2px;background:var(--paper);border-radius:5px}
+.feedback-filters button{padding:5px 8px;border:0;border-radius:3px;background:none;color:var(--muted);font-size:12px;white-space:nowrap}
+.feedback-filters button[aria-pressed=true]{background:var(--surface);color:var(--moss);box-shadow:0 1px 3px color-mix(in srgb,var(--ink) 7%,transparent);font-weight:600}
+.feedback-extra-toggle,.feedback-reference-toggle{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:11px;white-space:nowrap}
+.feedback-extra-toggle input,.feedback-reference-toggle input{accent-color:var(--moss);width:14px;height:14px}
 .feedback-reference-toggle:has(input:checked){color:var(--ink)}
 .feedback-search{margin-left:auto;min-width:0}
-.feedback-search input{width:190px;max-width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);font-size:14px}
-.feedback-table-scroll{max-height:520px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-color:#aeb6a5 var(--paper)}
-.feedback-table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap;font-size:14px;line-height:1.4}
-.feedback-table th,.feedback-table td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:right}
-.feedback-table thead th{position:sticky;top:0;z-index:2;background:#e9ece3;color:var(--muted);font-weight:500;font-family:var(--body)}
-.feedback-table thead th small{display:block;font:12px/1.2 var(--mono)}
-.feedback-table th:first-child{position:sticky;left:0;z-index:1;background:var(--surface);min-width:145px;text-align:left}
-.feedback-table thead th:first-child{z-index:3;background:#e9ece3}
+.feedback-search input{width:150px;max-width:100%;padding:5px 8px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);font-size:12px;height:28px}
+.feedback-table-scroll{max-height:300px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.feedback-table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap;font-size:12px;line-height:1.4}
+.feedback-table th,.feedback-table td{border-bottom:1px solid color-mix(in srgb,var(--line) 50%,var(--surface));padding:7px 12px;text-align:right}
+.feedback-table thead th{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--moss) 3%,var(--surface));color:var(--muted);font-weight:500;font-family:var(--body)}
+.feedback-table thead th small{display:block;font:10px/1.2 var(--mono)}
+.feedback-table th:first-child{position:sticky;left:0;z-index:1;background:var(--surface);min-width:130px;text-align:left}
+.feedback-table thead th:first-child{z-index:3;background:color-mix(in srgb,var(--moss) 3%,var(--surface))}
 .feedback-table th:nth-child(2),.feedback-table td:nth-child(2){text-align:left}
 .feedback-table td{font-family:var(--mono);font-variant-numeric:tabular-nums;min-width:58px}
-.feedback-table td:nth-child(2){font-family:var(--body);min-width:88px}
-.feedback-table tr.selected td,.feedback-table tr.selected th{background:var(--accent-soft)}
-.feedback-table tr.selected th{box-shadow:inset 3px 0 var(--accent)}
+.feedback-table td:nth-child(2){font-family:var(--body);min-width:60px}
+.feedback-table tr.selected td,.feedback-table tr.selected th{background:color-mix(in srgb,var(--moss) 5%,var(--surface))}
+.feedback-table tr.selected th{box-shadow:inset 2px 0 var(--moss)}
 .feedback-table tr[hidden],.feedback-table [hidden],.feedback-empty[hidden]{display:none}
 .feedback-table tbody th button{display:flex;align-items:center;gap:8px;width:100%;padding:0;border:0;background:none;text-align:left;color:var(--ink)}
-.feedback-table tbody th strong{font-size:14px;font-weight:700}
-.feedback-id{display:inline-flex;justify-content:center;align-items:center;min-width:28px;height:22px;border:1px solid var(--line);border-radius:4px;font:14px var(--mono);color:var(--moss)}
-.feedback-state{font-size:14px;color:var(--muted)}
+.feedback-table tbody th strong{font-size:12px;font-weight:600}
+.feedback-id{display:inline-flex;justify-content:center;align-items:center;min-width:20px;font:11px var(--mono);color:var(--muted)}
+.feedback-state{font-size:11px;color:var(--muted)}
 .feedback-state.sample,.feedback-state.reference{color:var(--moss)}
 .feedback-state.stale{color:#80551b}.feedback-state.offline{color:var(--danger)}
 .feedback-empty{padding:28px;text-align:center;margin:0;color:var(--muted);font-size:14px}
-.feedback-footnote{display:flex;flex-wrap:wrap;gap:4px 12px;padding:6px 14px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+.feedback-footnote{display:flex;flex-wrap:wrap;gap:4px 12px;padding:7px 12px;color:var(--muted);font-size:10px;border-top:1px solid var(--line)}
 .feedback-footnote span:last-child{margin-left:auto}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:760px){.feedback-heading{padding:14px}.feedback-heading h2{font-size:18px;gap:6px}.feedback-toolbar{padding:10px 14px;gap:8px}.feedback-filters{width:100%}.feedback-filters button{flex:1;padding:6px 7px}.feedback-search{flex:1;min-width:140px}.feedback-search input{width:100%;padding:8px 10px}.feedback-table-scroll{max-height:380px}.feedback-table tbody th,.feedback-table tbody td{padding-top:7px;padding-bottom:7px}.feedback-footnote{padding:6px 12px}.feedback-footnote span:last-child{margin-left:0}}
+@media(max-width:760px){.feedback-filters{width:100%}.feedback-filters button{flex:1;min-height:32px}.feedback-search{flex:1;min-width:100px}.feedback-search input{width:100%;height:32px}.feedback-table-scroll{max-height:280px}.feedback-table th,.feedback-table td{padding:7px 6px;min-width:40px}.feedback-table th:first-child{min-width:100px}.feedback-table td:nth-child(2){min-width:40px}.feedback-footnote span:last-child{margin-left:0}}
 
 </style>
 <style>
-.single-joint-chart{min-width:0;overflow:hidden;height:100%}
-.single-chart-heading{padding:16px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.single-chart-heading h2{font-size:18px;color:var(--muted)}
+.single-joint-chart{min-width:0;overflow:hidden}
+.single-chart-heading{padding:10px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.single-chart-heading h2{font-size:13px;color:var(--muted)}
 .single-chart-heading h2 span{display:inline-block;margin-left:9px;color:var(--ink)}
-.single-chart-heading select,.single-chart-toolbar select{padding:7px 9px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--ink);font-size:14px;max-width:100%}
-.single-chart-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;font-size:14px}
+.single-chart-heading select,.single-chart-toolbar select{padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);font-size:12px;max-width:100%;min-height:28px}
+.single-chart-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;font-size:11px}
 .single-chart-toolbar label{display:flex;align-items:center;gap:8px;color:var(--muted)}
-.single-chart-toolbar button{padding:6px 10px;border:1px solid var(--line);border-radius:5px;color:var(--ink);background:var(--surface);font-size:14px}
-.single-chart-toolbar a{margin-left:auto;font-size:14px;color:var(--moss)}
+.single-chart-toolbar button{padding:4px 8px;border:1px solid var(--line);border-radius:4px;color:var(--ink);background:var(--surface);font-size:12px;min-height:28px}
+.single-chart-toolbar a{margin-left:auto;font-size:11px;color:var(--moss)}
 [data-single-plot]{margin:0 16px;min-width:0}
 .single-chart-svg{display:block;width:100%;height:var(--single-plot-height);overflow:visible}
 .single-chart-svg text{fill:var(--muted);font:11px var(--mono)}
 .single-chart-svg line{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
 .single-line{fill:none;stroke:var(--moss);stroke-width:2.5;vector-effect:non-scaling-stroke}
 .single-line.goal{stroke:var(--accent);stroke-dasharray:7 5}.single-dot.actual{fill:var(--moss)}.single-dot.goal{fill:var(--accent)}
-.single-chart-legend{display:flex;gap:10px 20px;flex-wrap:wrap;padding:8px 3px 16px;font-size:14px;color:var(--muted)}
-.single-chart-legend i{display:inline-block;width:18px;border-top:3px solid var(--moss);margin-right:6px;vertical-align:middle}
+.single-chart-legend{display:flex;gap:6px 16px;flex-wrap:wrap;padding:6px 3px 10px;font-size:11px;color:var(--muted)}
+.single-chart-legend i{display:inline-block;width:15px;border-top:2px solid var(--moss);margin-right:6px;vertical-align:middle}
 .single-chart-legend i.goal{border-color:var(--accent);border-top-style:dashed}.single-chart-legend b{font-family:var(--mono);color:var(--ink)}
-.single-chart-source{padding:10px 20px;margin:0;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+.single-chart-source{padding:8px 12px;margin:0;font-size:10px;color:var(--muted);border-top:1px solid var(--line)}
 .single-plot-empty{min-height:var(--single-plot-height);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;padding:24px}
-.single-plot-empty strong{font-size:18px}.single-plot-empty p{font-size:14px;color:var(--muted);margin:0}
-@media(max-width:760px){.single-chart-heading{padding:14px}.single-chart-heading h2{font-size:16px}.single-chart-toolbar{padding:10px 14px;gap:8px}.single-chart-toolbar a{margin-left:0}[data-single-plot]{margin:0 8px}.single-chart-source{padding:10px 14px}.single-chart-legend{font-size:14px}}
+.single-plot-empty strong{font-size:13px}.single-plot-empty p{font-size:11px;color:var(--muted);margin:0}
+@media(max-width:760px){.single-chart-heading select,.single-chart-toolbar :is(select,button){min-height:32px}.single-chart-toolbar{gap:8px}.single-chart-toolbar a{margin-left:0}[data-single-plot]{margin:0 8px}}
 
 </style>
 <style>
@@ -436,34 +444,172 @@
 
 </style>
 <style>
-/* Console arrangement; color tokens remain owned by the existing visual theme. */
-.console-layout{padding:28px 32px 40px}
-.console-layout .console-heading{gap:24px;margin-bottom:24px;align-items:center}
-.console-layout .console-heading .eyebrow{margin-bottom:8px;font-size:12px}
-.console-layout .console-heading h1{font-size:28px}
-.console-layout .console-heading p{margin:6px 0 0;font-size:14px}
-.console-layout .console-heading>div:last-child{gap:12px}
-.console-layout .console-heading .button{min-height:44px;padding:10px 18px}
-.console-layout .design-state-select{min-height:42px;font-size:14px}
-.console-layout .devicebar{padding:18px 22px;margin-bottom:20px;gap:24px;flex-wrap:wrap}
-.console-layout .device-icon{display:inline-flex;align-items:center;justify-content:center;flex:none}
-.console-layout .device-id{gap:16px;flex-wrap:wrap;min-width:0;max-width:100%}
-.console-layout .device-id>div{display:block;min-width:0;max-width:100%}
-.console-layout .device-id p{margin:4px 0 0;font-size:13px;overflow-wrap:anywhere}
-.console-layout .device-id strong{font-size:16px}
-.console-layout .device-stats{gap:28px;font-size:14px;flex-wrap:wrap;min-width:0}
-.console-layout .device-stats>div{display:block;min-width:0}
-.console-layout .device-stats strong{display:block;margin-top:5px;font-size:14px;overflow-wrap:anywhere}
-.console-layout .status-banner{margin-bottom:20px;padding:12px 20px;font-size:14px;line-height:1.6}
-.console-layout .console-navigation-tools{margin-bottom:20px}
-.console-layout .console-navigation-tools button{min-height:42px;padding:10px 16px}
-.console-layout .console-grid .console-sidebar:not([hidden]){width:180px;padding-right:22px}
-.console-layout .console-sidebar .console-navigation a{font-size:16px;padding:12px 14px}
-.console-layout .console-sidebar .console-nav-children a{font-size:15px;padding:10px 12px}
-.console-layout .console-navigation p{font-size:14px;line-height:1.7}
-.console-layout .console-grid.console-layout-grid{grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:start}
-.console-layout .console-grid.console-layout-grid.sidebar-collapsed{grid-template-columns:minmax(0,1fr)}
-.joint-workspace,.single-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;min-width:0}
+/* Compact maker workbench; use the existing paper, moss and mustard tokens. */
+body:has(.console-layout)>.site-header{height:68px;max-width:1880px;padding:0 24px}
+.console-layout{display:grid;grid-template-columns:184px minmax(0,1fr);grid-template-areas:"sidebar toolbar" "sidebar workspace";grid-template-rows:auto minmax(0,1fr);column-gap:22px;row-gap:16px;align-items:start;min-height:calc(100dvh - 68px);padding:18px 24px 28px;font-size:13px;line-height:1.55}
+.console-layout>.console-grid.console-layout-grid{display:contents}
+.console-layout .console-page-content{grid-area:workspace;min-width:0}
+.console-layout:has(.console-grid.sidebar-collapsed){grid-template-columns:minmax(0,1fr);grid-template-areas:"toolbar" "workspace"}
+.console-layout>.console-navigation-tools{grid-area:toolbar;display:flex;align-items:center;gap:10px;min-height:44px;margin:0;padding:0 0 12px;border-bottom:1px solid var(--line);font-size:12px}
+.console-layout .console-navigation-tools>button{flex:none;min-height:28px;padding:4px 8px;border-radius:4px;font-size:11px}
+.console-workspace-identity{display:flex;align-items:center;gap:8px;min-width:0}
+.console-workspace-identity strong{font-size:15px;color:var(--ink);white-space:nowrap}
+.console-workspace-index{font:11px var(--mono);color:var(--moss);padding:2px 5px;border:1px solid var(--line);border-radius:3px}
+.console-layout .console-navigation-tools>[data-device-online]{font-size:11px;white-space:nowrap;border-radius:4px;padding:3px 7px}
+.console-layout .console-navigation-tools>[data-device-online]:before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:middle}
+.console-toolbar-actions{display:flex;flex:1;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
+.console-toolbar-actions>label{font-size:11px;white-space:nowrap}
+.console-layout .console-toolbar-actions .button,.console-layout .console-toolbar-actions select{min-height:30px;padding:4px 9px;font-size:12px;border-radius:4px}
+.console-layout .console-grid .console-sidebar:not([hidden]){grid-area:sidebar;display:flex;flex-direction:column;position:sticky;top:16px;align-self:start;width:auto;height:calc(100dvh - 100px);min-height:0;padding:0 16px 8px 0;overflow-y:auto;overscroll-behavior:contain;border-right:1px solid var(--line);border-bottom:0;background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 8px) right top/4px 100% no-repeat}
+.console-sidebar-label{padding:2px 10px 18px;display:flex;flex-direction:column;gap:3px}
+.console-sidebar-label>span{font:10px var(--mono);letter-spacing:2px;color:var(--muted)}
+.console-sidebar-label>strong{font-size:14px;letter-spacing:.04em}
+.console-layout .console-sidebar .console-navigation{display:flex;flex:1;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:3px;min-height:0}
+.console-layout .console-sidebar .console-navigation a{font-size:13px;padding:9px 10px;border-radius:4px;white-space:normal}
+.console-layout .console-sidebar .console-navigation a.active{box-shadow:inset 2px 0 var(--moss)}
+.console-layout .console-navigation .console-nav-group{display:block;margin:3px 0}
+.console-layout .console-navigation .console-nav-children{display:block;margin:3px 0 0 8px;padding-left:5px;border-left:1px solid var(--line)}
+.console-layout .console-sidebar .console-nav-children a{font-size:12px;padding:7px 9px}
+.console-layout .console-navigation .divider{display:block;margin:16px 0 6px;margin-top:auto}
+.console-layout .coordination-workspace{grid-template-columns:minmax(280px,.8fr) minmax(460px,1.2fr);gap:18px}
+/* Fine rules and corner marks give the cards an instrument-panel character. */
+.console-layout .panel{border-radius:6px;box-shadow:0 2px 6px color-mix(in srgb,var(--ink) 4%,transparent),0 8px 22px color-mix(in srgb,var(--ink) 3%,transparent);transition:box-shadow 180ms ease}
+.console-layout .panel:hover{box-shadow:0 3px 8px color-mix(in srgb,var(--ink) 5%,transparent),0 10px 26px color-mix(in srgb,var(--ink) 4%,transparent)}
+.console-layout :is(.button,.console-navigation a){transition:background-color 140ms ease,border-color 140ms ease,color 140ms ease}
+.console-layout :is(.device-chart-area svg>path[fill=none],.single-line,.sensor-plot svg>path[fill=none]){stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.console-layout :is(.device-chart-grid,.single-chart-svg>line,.sensor-plot svg>line){opacity:.65}
+@media(prefers-reduced-motion:reduce){.console-layout .panel,.console-layout :is(.button,.console-navigation a){transition:none}}
+.console-layout :is(.panel-title,.joint-viewer-heading,.sensor-card-header,.device-panel-heading){position:relative;padding:12px 16px;background:linear-gradient(90deg,color-mix(in srgb,var(--moss) 4%,var(--surface)),var(--surface) 45%)}
+.console-layout :is(.panel-title,.joint-viewer-heading,.sensor-card-header,.device-panel-heading):before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:2px;background:var(--moss);pointer-events:none}
+.console-layout :is(.panel-title,.joint-viewer-heading,.sensor-card-header,.device-panel-heading):after{content:'';position:absolute;right:14px;bottom:0;width:49px;height:3px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 8px);pointer-events:none}
+.console-layout :is(.panel-title h2,.joint-viewer-heading h2,.sensor-card-header h3,.device-panel-heading h3){font-size:17px}
+.console-layout .badge{border-radius:4px;font-size:11px}
+.console-layout :is(.button,select){font-size:12px}
+.console-layout :is(.device-symbol,.button .device-symbol){width:16px;height:16px}
+.console-layout :is(progress,meter,[role=progressbar]){height:5px}
+/* Keep a usable input hit area; size the rail and handle independently. */
+.console-layout input[type=range]{appearance:none;-webkit-appearance:none;height:24px;min-height:24px;padding:0;border:0;background:transparent;cursor:pointer}
+.console-layout input[type=range]::-webkit-slider-runnable-track{height:3px;border:0;border-radius:2px;background:var(--line)}
+.console-layout input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:10px;height:10px;margin-top:-3.5px;border:1px solid var(--moss);border-radius:50%;background:var(--surface)}
+.console-layout input[type=range]::-moz-range-track{height:3px;border:0;border-radius:2px;background:var(--line)}
+.console-layout input[type=range]::-moz-range-progress{height:3px;border-radius:2px;background:var(--moss)}
+.console-layout input[type=range]::-moz-range-thumb{width:10px;height:10px;box-sizing:border-box;border:1px solid var(--moss);border-radius:50%;background:var(--surface)}
+.console-layout input[type=range]:hover::-webkit-slider-thumb{background:var(--moss)}
+.console-layout input[type=range]:hover::-moz-range-thumb{background:var(--moss)}
+.console-layout input[type=range]:focus-visible{outline:1px solid var(--accent);outline-offset:1px;border-radius:3px}
+.console-layout input[type=range]:disabled{cursor:default;opacity:.5}
+.console-layout input[type=range]:disabled::-webkit-slider-thumb{border-color:var(--muted);background:var(--surface)}
+.console-layout input[type=range]:disabled::-moz-range-thumb{border-color:var(--muted);background:var(--surface)}
+.console-layout .joint-limb h3{padding:7px 12px;font-size:12px;letter-spacing:.03em;background:transparent;color:var(--muted)}
+.console-layout .joint-limb h3 span{font:11px var(--mono)}
+.console-layout .joint-limb+.joint-limb{margin-top:8px;border-top:0}
+.console-layout .joint-servo-row{font-size:12px;grid-template-columns:138px minmax(0,1fr);padding:7px 12px;row-gap:3px;border-color:color-mix(in srgb,var(--line) 50%,var(--surface))}
+.console-layout .joint-servo-row.selected{background:color-mix(in srgb,var(--moss) 5%,var(--surface));box-shadow:inset 2px 0 var(--moss)}
+.console-layout .joint-servo-row input[type=checkbox]{width:14px;height:14px;accent-color:var(--moss)}
+.console-layout .joint-servo-row .joint-select,.console-layout .joint-servo-row .joint-select strong{font-size:12px}
+.console-layout .joint-servo-row .joint-select span{padding:0;font-size:10px;border:0;background:none;color:var(--muted)}
+.console-layout .joint-row-feedback{font-size:11px;line-height:1.5;gap:2px 12px;padding-left:21px}
+.console-layout .joint-row-feedback :is(strong,.mono){font-size:11px;font-weight:500}
+.console-layout .joint-row-feedback small{font-size:10px}
+.console-layout .joint-row-feedback>[hidden]{display:none}
+.console-layout .joint-row-telemetry{font-size:11px}
+.console-layout .joint-row-telemetry summary{cursor:pointer;color:var(--moss)}
+.console-layout .joint-row-telemetry[open]{flex-basis:100%}
+.console-layout .joint-servo-row:not(.selected) .joint-row-telemetry:not([open]){display:none}
+.console-layout .joint-telemetry-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;padding:8px 0 3px;font-size:11px}
+.console-layout :is(.joint-inline-result,.joint-inline-result p,.joint-row-attention){font-size:11px}
+.console-layout .coordination-board{max-height:400px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.console-layout .coordination-board:focus-visible{outline:1px solid var(--moss);outline-offset:-2px}
+.console-layout .coordination-panel .panel-title{padding:10px 12px}
+.console-layout .coordination-panel .panel-title h2{font-size:16px}
+.console-layout .joint-toolbar{padding:9px 12px;gap:7px 10px}
+.console-layout :is(.joint-toolbar,.joint-toolbar-line,.joint-extra-tools,.joint-pose-tools,.joint-toolbar-note){font-size:11px}
+.console-layout .joint-toolbar :is(.button,select,input[type=text]){font-size:12px;min-height:28px;padding:4px 8px}
+.console-layout .joint-toolbar .small{font-size:11px}
+.console-layout .joint-extra-tools>summary{padding:2px 0}
+.console-layout .joint-batch-box{padding:8px 12px;background:transparent;font-size:11px;line-height:1.5}
+.console-layout .joint-batch-box p{margin-bottom:3px}
+.console-layout .joint-batch-box details{font-size:11px}
+.console-layout .joint-panel-footer{padding:8px 12px;gap:8px}
+.console-layout .joint-panel-footer .button{min-height:28px;padding:4px 8px;font-size:11px}
+.console-layout .joint-draft-controls{grid-template-columns:minmax(70px,1fr) 108px;gap:10px}
+.console-layout .joint-slider-track{background:repeating-linear-gradient(90deg,transparent 0,transparent calc(12.5% - 1px),var(--line) calc(12.5% - 1px),var(--line) 12.5%) left bottom/100% 4px no-repeat}
+.console-layout .joint-number-controls input,.console-layout .joint-number-controls button{font-size:12px;border-radius:4px;height:28px;min-height:28px}
+.console-layout .joint-number-controls input{width:52px;padding:3px 5px;border-color:color-mix(in srgb,var(--line) 65%,var(--surface))}
+.console-layout .joint-number-controls button{width:24px;min-width:24px;padding:2px;border-color:transparent;background:transparent;color:var(--muted)}
+.console-layout .joint-number-controls button:hover{border-color:var(--line);background:var(--paper);color:var(--ink)}
+.console-layout .joint-number-controls :is(input,button):focus-visible{outline:1px solid var(--moss);outline-offset:1px}
+.console-layout .joint-table{font-size:12px}
+.console-layout .joint-table :is(th,td){padding-top:9px;padding-bottom:9px}
+.console-layout .joint-table .joint-select strong{font-size:12px}
+.console-layout .joint-viewer-tools{padding:8px 12px;font-size:11px}
+.console-layout .joint-viewer-tools button{font-size:12px;min-height:28px;min-width:28px;padding:4px 8px}
+.console-layout .joint-viewer-source{font-size:11px;padding:0 12px 8px}
+.console-layout .joint-viewer-heading{padding:10px 12px}
+.console-layout .joint-viewer-heading h2{font-size:16px;margin:0}
+.console-layout .joint-viewer-heading :is(label,select){font-size:11px}
+.console-layout .joint-viewer-heading select{padding:4px 6px}
+.console-layout .joint-viewer-stage{height:clamp(260px,34vh,340px)}
+.console-layout :is(.joint-viewer-missing,.joint-viewer-notes){padding:7px 12px;font-size:11px}
+.console-layout .joint-viewer-notes p{font-size:11px}
+.console-layout .runtime-joint-panel .joint-list-scroll{max-height:320px;overflow:auto;scrollbar-width:thin}
+.console-layout .runtime-joint-panel .panel-title h3{font-size:16px}
+.console-layout[data-console-page] .runtime-joint-panel .joint-table :is(th,td,span,strong){font-size:12px}
+.console-layout .joint-viewer-stage:after{content:'';position:absolute;inset:12px;pointer-events:none;background:linear-gradient(var(--line),var(--line)) left top/20px 1px no-repeat,linear-gradient(var(--line),var(--line)) left top/1px 20px no-repeat,linear-gradient(var(--line),var(--line)) right top/20px 1px no-repeat,linear-gradient(var(--line),var(--line)) right top/1px 20px no-repeat,linear-gradient(var(--line),var(--line)) left bottom/20px 1px no-repeat,linear-gradient(var(--line),var(--line)) left bottom/1px 20px no-repeat,linear-gradient(var(--line),var(--line)) right bottom/20px 1px no-repeat,linear-gradient(var(--line),var(--line)) right bottom/1px 20px no-repeat}
+/* Smaller readings and status controls, without shrinking the camera preview. */
+.console-layout .device-profile{padding:16px 18px;gap:16px}
+.console-layout .device-portrait{flex-basis:56px;height:68px;border-radius:5px}
+.console-layout .device-portrait>span{left:3px;bottom:3px;padding:1px 3px;font-size:10px;white-space:nowrap}
+.console-layout .device-profile-copy h2{font-size:22px;margin-bottom:6px}
+.console-layout .device-profile-copy>p{font-size:12px;margin-bottom:8px}
+.console-layout .device-health{padding:10px 12px;gap:10px;min-width:170px;max-width:260px;border-radius:5px}
+.console-layout .device-health-icon{width:26px;height:26px}
+.console-layout .device-health h3{font-size:13px;margin-bottom:3px}
+.console-layout .device-health p{font-size:11px;line-height:1.6}
+.console-layout .device-quick-status>div{padding:9px 12px;font-size:12px}
+.console-layout .device-workspace,.console-layout .device-dashboard-grid{gap:16px}
+.console-layout .device-gauges{padding:12px 14px 8px}
+.console-layout .device-gauge{padding:8px 3px;border-radius:5px}
+.console-layout .device-gauge-visual{width:76px;height:76px}
+.console-layout .device-gauge-track,.console-layout .device-gauge-fill{stroke-width:4}
+.console-layout .device-gauge-value strong{font-size:20px;letter-spacing:0}
+.console-layout .device-gauge-title{font-size:12px;margin-top:6px}
+.console-layout .device-gauge-caption{font-size:10px;margin-top:3px}
+.console-layout .device-temperature .device-gauge-visual{width:76px}
+.console-layout .device-temperature .device-gauge-visual>svg{width:28px}
+.console-layout .connections-tabs{margin:0 16px}
+.console-layout .connections-tabs button{font-size:12px;padding:9px 12px;gap:6px}
+.console-layout .connections-toolbar{padding:14px 18px 12px}
+.console-layout .connections-toolbar strong{font-size:14px}
+.console-layout .connections-switch{width:36px;height:21px;padding:3px}
+.console-layout .connections-switch i{width:15px;height:15px}
+.console-layout .connections-switch[aria-checked=true] i{transform:translateX(15px)}
+.console-layout .connections-row{padding:10px 8px;gap:10px}
+.console-layout .connections-row-copy strong{font-size:12px}
+.console-layout .connections-list{min-height:120px}
+.console-layout .connections-bottom{padding:10px 18px;min-height:42px}
+.console-layout .robot-runtime-hero{padding:14px 16px}
+.console-layout .robot-runtime-hero h2{font-size:18px;margin:0 0 4px}
+.console-layout .robot-runtime-hero p{font-size:12px}
+.console-layout .robot-runtime-grid h3{font-size:15px}
+.console-layout .robot-runtime-value{padding:14px 16px 4px}
+.console-layout .robot-runtime-value strong{font-size:24px}
+.console-layout .robot-runtime-value strong.robot-policy-name{font-size:18px}
+.console-layout .robot-runtime-health{font-size:15px;padding:14px 16px 4px}
+.console-layout .sensor-page-heading{margin-bottom:12px;gap:12px}
+.console-layout .sensor-page-heading h2{font-size:16px}
+.console-layout .sensor-angles strong{font-size:20px}
+.console-layout .sensor-angles span{font-size:12px}
+.console-layout .sensor-attitude-row{grid-template-columns:112px minmax(0,1fr);gap:14px}
+.console-layout .sensor-attitude svg{width:112px;height:112px}
+.console-layout .sensor-distance-summary strong{font-size:21px}
+.console-layout .large-chart-heading h2{font-size:18px}
+.console-layout .large-chart-footnote{font-size:11px}
+.console-layout .device-trend-heading>div>span{display:none}
+.console-inline-help{border-bottom:1px solid var(--line);padding:7px 12px;font-size:11px;color:var(--muted)}
+.console-inline-help>summary{cursor:pointer}
+.console-layout .console-inline-help .joint-edit-legend{font-size:11px;border:0;padding:8px 0 0}
+.joint-workspace,.single-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0}
 .console-layout #joint-feedback{min-width:0}
 .maintenance-summary{padding:20px 24px;border-bottom:1px solid var(--line)}
 .maintenance-summary p{margin:0 0 12px;color:var(--muted);font-size:14px}
@@ -474,42 +620,71 @@
 .maintenance-grid p{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 18px}
 .maintenance-grid section>div{display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:760px){.maintenance-grid{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}.maintenance-summary{padding:18px}}
-.single-detail-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch;min-width:0;scroll-margin-top:20px}
+.single-detail-grid{display:grid;grid-template-columns:minmax(320px,.9fr) minmax(0,1.1fr);gap:18px;align-items:start;min-width:0;scroll-margin-top:20px}
 #single-joint-chart,.single-workbench{min-width:0}
 .single-workbench{overflow:hidden}
-.single-workbench .command-box{padding:0;border:0}
-.workbench-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
-.workbench-heading h2{font-size:20px}
-.workbench-position{padding:16px 20px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.85fr) minmax(0,.85fr);gap:16px;align-items:end;border-bottom:1px solid var(--line)}
-.workbench-position label,.workbench-position>div>span{display:block;font-size:14px;color:var(--muted)}
-.workbench-position select{display:block;width:100%;min-width:0;margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font-size:14px}
-.workbench-position strong{display:block;font:26px/1.6 var(--mono);color:var(--ink)}
-.workbench-measurements{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:14px 20px;gap:10px;border-bottom:1px solid var(--line)}
-.workbench-measurements span{display:block;font-size:13px;color:var(--muted)}
-.workbench-measurements small{display:block;font:11px var(--mono)}
-.workbench-measurements strong{display:block;font:16px/1.8 var(--mono)}
-.workbench-section{padding:16px 20px;border-bottom:1px solid var(--line)}
-.workbench-section-heading{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap}
-.workbench-section-heading h3{font-size:16px}
-.workbench-section-heading h3 small{font:12px var(--mono);color:var(--muted);margin-left:6px}
-.workbench-section-heading>span{font-size:12px;color:var(--muted)}
-.workbench-target .joint-draft-controls{grid-template-columns:minmax(100px,1fr) 152px;gap:16px}
-.workbench-target .joint-slider-track input[type=range]{height:36px}
-.workbench-target .joint-number-controls input{min-height:36px;font-size:16px}
-.workbench-target .joint-number-controls button{min-height:36px;min-width:32px}
-.workbench-hint{font-size:12px;color:var(--muted);margin:8px 0 0}
-.workbench-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.workbench-actions .button{min-height:36px;padding:7px 12px}
-.workbench-calibration{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0}
-.workbench-calibration dt{font-size:13px;color:var(--muted);margin-bottom:8px}
-.workbench-calibration dd{margin:0;border:1px solid var(--line);border-radius:5px;background:var(--paper);padding:8px 10px;font:16px var(--mono)}
-.workbench-details{padding:12px 20px;font-size:14px}
+.single-workbench .command-box{padding:0;border:0;background:var(--surface)}
+.workbench-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.workbench-heading h2{font-size:16px}
+.workbench-position{padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;border-bottom:1px solid var(--line)}
+.workbench-position label,.workbench-position>div>span{display:block;font-size:11px;color:var(--muted)}
+.workbench-position select{display:block;width:100%;min-width:0;margin-top:5px;padding:5px 8px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);font-size:12px;height:30px}
+.workbench-position strong{display:block;font:20px/1.5 var(--mono);color:var(--ink)}
+.workbench-measurements{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:10px 12px;gap:8px;border-bottom:1px solid var(--line)}
+.workbench-measurements span{display:block;font-size:11px;color:var(--muted)}
+.workbench-measurements small{display:inline;margin-left:3px;font:10px var(--mono)}
+.workbench-measurements strong{display:block;font:13px/1.7 var(--mono)}
+.workbench-section{padding:12px;border-bottom:1px solid var(--line)}
+.workbench-section-heading{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap}
+.workbench-section-heading h3{font-size:13px;margin:0}
+.workbench-section-heading h3 small{font:10px var(--mono);color:var(--muted);margin-left:6px}
+.workbench-section-heading>span{font-size:11px;color:var(--muted)}
+.console-layout .workbench-target .joint-draft-controls{grid-template-columns:minmax(70px,1fr) 108px;gap:12px}
+.workbench-hint{font-size:11px;color:var(--muted);margin:6px 0 0}
+.single-workbench .workbench-hint{font-size:11px;margin-top:6px}
+.workbench-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.workbench-actions .button{min-height:28px;padding:4px 8px;font-size:12px}
+.workbench-calibration{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 0}
+.workbench-calibration dt{font-size:11px;color:var(--muted);margin-bottom:4px}
+.workbench-calibration dd{margin:0;font:12px var(--mono)}
+.workbench-reference{font-size:11px;color:var(--muted);margin-top:12px}
+.workbench-reference strong{font:12px var(--mono);color:var(--ink)}
+.workbench-details{padding:9px 12px;font-size:11px}
+.workbench-mapping{border-bottom:1px solid var(--line)}
+.workbench-mapping>summary>span{font-size:10px;float:right}
 .workbench-details summary{cursor:pointer;color:var(--muted)}
-.workbench-details .joint-index-list{margin:12px 0}
-.workbench-details p{font-size:13px;color:var(--muted);margin:10px 0 0}
-@media(max-width:1240px){.console-layout .console-grid.console-layout-grid{grid-template-columns:minmax(0,1fr)}.console-layout .console-grid .console-sidebar:not([hidden]){grid-column:1/-1;width:auto;padding:0 0 12px;border-right:0;border-bottom:1px solid var(--line)}.console-layout .console-heading>div:last-child{margin-top:0}}
+.workbench-details .joint-index-list{margin:10px 0;font-size:11px}
+.workbench-details p{font-size:11px;color:var(--muted);margin:8px 0 0}
+@media(max-width:1160px){.console-layout{grid-template-columns:176px minmax(0,1fr);column-gap:20px;padding-left:20px;padding-right:20px}.console-layout .coordination-workspace{grid-template-columns:minmax(0,1fr)}.console-layout .joint-viewer-slot{position:static}}
 @media(max-width:1000px){.single-detail-grid{grid-template-columns:minmax(0,1fr)}.console-layout .device-stats{gap:16px 24px}}
-@media(max-width:760px){.console-layout{padding:24px 18px 32px}.console-layout .console-heading{display:flex;flex-wrap:wrap;align-items:start}.console-layout .console-heading h1{font-size:26px}.console-layout .console-heading>div:last-child{flex-wrap:wrap;justify-content:flex-start;gap:10px}.console-layout .devicebar{padding:16px}.console-layout .device-icon{display:none}.console-layout .device-id{gap:12px;justify-content:flex-start}.console-layout .device-id>div{flex:1 1 100%}.console-layout .device-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;border-top:1px solid var(--line);padding-top:14px;margin-top:14px;gap:14px}.console-layout .device-stats>div:last-child{grid-column:1/-1}.console-layout .status-banner{padding:12px 16px;font-size:14px}.console-layout .console-sidebar .console-navigation a{padding:10px 12px}.console-layout .console-grid.console-layout-grid{gap:20px}.single-workspace,.joint-workspace,.single-detail-grid{gap:20px}.workbench-heading,.workbench-section{padding:14px}.workbench-position{padding:14px;gap:10px;grid-template-columns:1fr 1fr}.workbench-position label{grid-column:1/-1}.workbench-measurements{padding:12px 14px;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.workbench-calibration{grid-template-columns:1fr 1fr}.workbench-target .joint-draft-controls{grid-template-columns:minmax(70px,1fr) 138px;gap:10px}.workbench-details{padding:12px 14px}}
+@media(max-width:760px){
+body:has(.console-layout)>.site-header{height:60px;padding:0 16px}
+body:has(.console-layout) .site-nav{top:60px}
+.console-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"toolbar" "sidebar" "workspace";grid-template-rows:auto auto minmax(0,1fr);min-height:calc(100dvh - 60px);padding:14px 16px;gap:14px}
+.console-layout>.console-navigation-tools{flex-wrap:wrap;gap:8px;padding-bottom:10px}
+.console-workspace-identity strong{font-size:14px}
+.console-toolbar-actions{flex-basis:100%;justify-content:flex-start;flex-wrap:wrap;padding-top:2px}
+.console-layout .console-toolbar-actions .button,.console-layout .console-toolbar-actions select{min-height:34px}
+.console-layout input[type=range]{height:32px;min-height:32px}
+.console-layout .console-grid .console-sidebar:not([hidden]){position:static;height:auto;padding:0 0 12px;border-right:0;border-bottom:1px solid var(--line);background:none}
+.console-sidebar-label{padding:0 10px 10px}
+.console-layout .console-navigation .divider{margin-top:12px}
+.console-layout .console-sidebar .console-navigation a{padding:9px 10px}
+.single-workspace,.joint-workspace,.single-detail-grid{gap:14px}
+.workbench-position{gap:12px}
+.workbench-measurements{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.workbench-calibration{grid-template-columns:1fr 1fr}
+.console-layout .joint-servo-row{grid-template-columns:minmax(0,1fr)}
+.console-layout .joint-draft-controls,.console-layout .workbench-target .joint-draft-controls{grid-template-columns:minmax(60px,1fr) 116px;gap:10px}
+.console-layout .joint-number-controls button{width:28px;min-width:28px}
+.console-layout .joint-number-controls :is(input,button){height:32px;min-height:32px}
+.console-layout .joint-toolbar .button,.workbench-actions .button{min-height:32px}
+.console-layout .joint-viewer-stage{height:260px}
+.console-layout .coordination-board{max-height:380px}
+.console-layout .device-profile{padding:14px;gap:12px}
+.console-layout .device-profile-copy h2{font-size:20px}
+.console-layout .device-health{max-width:none;min-width:0}
+}
 
 </style>
 <style>
@@ -1918,6 +2093,20 @@
     return path;
   }
 
+  // Fill each continuous run independently, preserving the line's missing-data gaps.
+  function areaFor(points, x, y, baseline, maxGap = 0.65) {
+    const runs = []; let run = [], previous = null;
+    points.forEach(point => {
+      if (!finite(point.t) || !finite(point.value)) { if (run.length) runs.push(run); run = []; previous = null; return; }
+      if (previous && (point.t <= previous.t || point.t - previous.t > maxGap)) { runs.push(run); run = []; }
+      run.push(point); previous = point;
+    });
+    if (run.length) runs.push(run);
+    return runs.filter(points => points.length > 1).map(points => pathFor(points, x, y, maxGap)
+      + 'L' + x(points.at(-1).t).toFixed(2) + ',' + baseline.toFixed(2)
+      + 'L' + x(points[0].t).toFixed(2) + ',' + baseline.toFixed(2) + 'Z').join('');
+  }
+
   function extentFor(series, key) {
     const values = series.flatMap(function (item) {
       return item.points.filter(function (point) { return finite(point.value); })
@@ -1938,6 +2127,8 @@
   let visibleChannels = new Set(['position', 'error']);
   let windowSeconds = 10, paused = false, frozenFrames = null;
   let selectionExpanded = false;
+  const expandedChannels = new Set();
+  let resizeObserver = null, lastPlotWidth = null;
   let container = null, unsubscribe = null;
 
   function selectionMarkup() {
@@ -1965,7 +2156,7 @@
 
   function render(options) {
     if (options) setContext(options);
-    return `<section class="panel large-chart-panel" aria-labelledby="large-chart-title"><div class="large-chart-heading"><div><h2 id="large-chart-title">实时曲线</h2><p>选择要一起观察的关节和数据；切换舵机页面后继续采集。</p></div><span class="badge example">${runtime() ? "后端反馈 · 只读" : "只读样例"}</span></div>${selectionMarkup()}<div class="large-chart-toolbar"><label>时间窗 <select data-chart-window aria-label="曲线时间窗"><option value="10" ${windowSeconds === 10 ? 'selected' : ''}>最近 10 秒</option><option value="30" ${windowSeconds === 30 ? 'selected' : ''}>最近 30 秒</option></select></label><button type="button" data-chart-pause>${paused ? '恢复显示' : '暂停显示'}</button><span data-chart-follow>${paused ? '显示已暂停，继续采集' : runtime() ? '跟随最新反馈' : '跟随最新样例'}</span><output data-chart-relative-time>${displayTime().toFixed(1)} s</output></div><p class="chart-source-status" data-chart-source-status>${contextText()}</p><div data-chart-plots>${plotsMarkup()}</div><p class="large-chart-footnote">${runtime() ? "按后端关节名称映射；实测、目标均使用 robotd 弧度值。未提供的逐关节电压、温度保留缺测。断线或会话重启清空旧反馈。" : "仅左膝 #23 有生成的位置样例；温度 32 °C、电压 7.8 V 为常量样例。其他 14 个关节没有反馈，raw load 尚无数据。横轴是本调试台样例会话的单调相对时间，不是设备 Unix 时间；暂停仅暂停显示，不执行任何控制。"}</p></section>`;
+    return `<section class="panel large-chart-panel" aria-labelledby="large-chart-title"><div class="large-chart-heading"><div><h2 id="large-chart-title">实时曲线</h2><p>选择要一起观察的关节和数据；切换舵机页面后继续采集。</p></div><span class="badge example">${runtime() ? "后端反馈 · 只读" : "只读样例"}</span></div>${selectionMarkup()}<div class="large-chart-toolbar"><label>时间窗 <select data-chart-window aria-label="曲线时间窗"><option value="10" ${windowSeconds === 10 ? 'selected' : ''}>最近 10 秒</option><option value="30" ${windowSeconds === 30 ? 'selected' : ''}>最近 30 秒</option></select></label><button type="button" data-chart-pause>${paused ? '恢复显示' : '暂停显示'}</button><span data-chart-follow>${paused ? '显示已暂停，继续采集' : runtime() ? '跟随最新反馈' : '跟随最新样例'}</span><output data-chart-relative-time title="单调相对时间，不是设备 Unix 时间">${displayTime().toFixed(1)} s</output></div><p class="chart-source-status" data-chart-source-status>${contextText()}</p><div data-chart-plots>${plotsMarkup()}</div><p class="large-chart-footnote">${runtime() ? "robotd · rad · 缺测留空，断线清空。" : "样例：仅左膝位置；32 °C / 7.8 V 为常量，其余缺测。横轴为样例会话秒。"}</p></section>`;
   }
 
   function plotsMarkup() {
@@ -1984,6 +2175,10 @@
 
   function plotMarkup(key, frames, start, end, axisStart, axisEnd) {
     const channel = channelFor(key), series = [];
+    const expanded = expandedChannels.has(key), height = expanded ? 320 : 200;
+    const label = { position:'位置', error:'跟踪误差', load:runtime()?'关节电流':'负载', volt:'电压', temp:'温度' }[key];
+    const heading = `<div class="chart-track-heading"><h3 title="${escape(channel.title)}">${label}</h3><div class="chart-track-actions"><span data-chart-unit>${channel.unit}</span><button type="button" class="chart-expand-button" data-chart-expand="${key}" aria-pressed="${expanded}" aria-label="${label}${expanded?'还原':'放大'}" title="${expanded?'还原卡片':'放大至整行'}"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">${expanded?'<path d="M6 1v5H1m9 9v-5h5M6 6 1 1m9 9 5 5"/>':'<path d="M2 6V2h4m4 12h4v-4M2 2l4 4m8 8-4-4"/>'}</svg></button></div></div>`;
+    const open = `<section class="large-chart-track chart-${key}${expanded?' is-expanded':''}" data-chart-track="${key}">${heading}<div data-chart-body>`;
     const selectedJoints = joints.filter(function (joint) { return visibleJointIds.has(joint.id); });
     selectedJoints.forEach(function (joint) {
       channel.keys.forEach(function (measurement) {
@@ -1997,16 +2192,22 @@
         return item.joint.id === joint.id && item.points.some(function (point) { return finite(point.value); });
       });
     });
-    const missingMarkup = missing.length ? `<p class="chart-missing" data-chart-missing="${key}">${missing.map(function (joint) { return escape(joint.name) + ' ' + jointLabel(joint.id); }).join('、')}：无${key === 'load' ? ' raw load' : ''}数据</p>` : '';
-    const legend = `<div class="large-chart-legend">${series.map(function (item, index) {
+    const missingMarkup = missing.length ? `<p class="chart-missing" data-chart-missing="${key}" title="${missing.map(joint => escape(joint.name) + ' ' + jointLabel(joint.id)).join('、')}：无数据">缺测 ${missing.length} / ${selectedJoints.length}</p>` : '';
+    const legend = `<div class="large-chart-legend" tabindex="0" aria-label="${label}曲线图例">${series.map(function (item, index) {
       const suffix = item.key === 'goal' ? '目标回读' : item.key === 'actual' ? '实测' : '';
       return `<span data-chart-legend-joint="${item.joint.id}"><i class="${item.key === 'goal' ? 'goal' : ''}" style="--joint-chart-color:${colorFor(item.joint.id)}" aria-hidden="true"></i>${escape(item.joint.name)} ${jointLabel(item.joint.id)}${suffix ? ' · ' + suffix : ''}<b>${numberText(latestValues[index])}</b></span>`;
     }).join('')}</div>`;
-    if (!extent) return `<section class="large-chart-track chart-${key}" data-chart-track="${key}"><div class="chart-track-heading"><h3>${channel.title}</h3><span>${channel.unit}</span></div><div class="chart-empty chart-empty-track" style="--chart-height:${channel.height}px"><strong>暂无可绘制数据</strong><p>缺测保留为空，不生成替代值。</p></div>${legend}${missingMarkup}</section>`;
+    if (!extent) return `${open}<div class="chart-empty chart-empty-track" style="--chart-height:${height}px"><strong>暂无数据</strong></div>${legend}${missingMarkup}</div></section>`;
     const plotElement = container && container.querySelector('[data-chart-plots]');
-    const innerWidth = plotElement ? plotElement.getBoundingClientRect().width - 44 : 900;
-    const width = Math.max(320, Math.round(innerWidth)), height = channel.height;
-    const left = width < 500 ? 46 : 64, right = 18, top = 22, bottom = 34;
+    const style = plotElement && root.getComputedStyle ? root.getComputedStyle(plotElement) : null;
+    const innerWidth = plotElement ? plotElement.getBoundingClientRect().width - (parseFloat(style?.paddingLeft)||0) - (parseFloat(style?.paddingRight)||0) : 1000;
+    const columns = style?.gridTemplateColumns?.split(/\s+/).filter(v=>/px$/.test(v)).length || (innerWidth < 680 ? 1 : innerWidth >= 1250 ? 3 : 2);
+    const cardWidth = expanded ? innerWidth : (innerWidth - (parseFloat(style?.columnGap)||14) * (columns-1)) / columns;
+    const track = plotElement?.querySelector?.('[data-chart-track]');
+    const trackStyle = track && root.getComputedStyle ? root.getComputedStyle(track) : null;
+    const inset = trackStyle ? ['paddingLeft','paddingRight','borderLeftWidth','borderRightWidth'].reduce((sum,key)=>sum+(parseFloat(trackStyle[key])||0),0) : 26;
+    const width = Math.max(160, Math.round(cardWidth - inset));
+    const left = width < 500 ? 44 : 56, right = 12, top = 16, bottom = 28;
     const x = function (t) { return left + (t - axisStart) / (axisEnd - axisStart) * (width - left - right); };
     const y = function (value) { return height - bottom - (value - extent[0]) / (extent[1] - extent[0]) * (height - top - bottom); };
     let grid = '';
@@ -2014,24 +2215,50 @@
       const value = extent[0] + (extent[1] - extent[0]) * i / 4;
       grid += `<line x1="${left}" x2="${width - right}" y1="${y(value)}" y2="${y(value)}" class="chart-grid-line"/><text x="${left - 9}" y="${y(value) + 4}" text-anchor="end">${numberText(value)}</text>`;
     }
-    for (let i = 0; i <= 5; i += 1) {
-      const t = axisStart + windowSeconds * i / 5;
+    const ticks = width < 400 ? 3 : 5;
+    for (let i = 0; i <= ticks; i += 1) {
+      const t = axisStart + windowSeconds * i / ticks;
       grid += `<text x="${x(t)}" y="${height - 8}" text-anchor="middle">${numberText(t)} s</text>`;
     }
     const paths = series.map(function (item) {
       const path = pathFor(item.points, x, y, 0.65, item.key === 'goal');
       const only = item.points.filter(function (point) { return finite(point.value); });
-      const dot = only.length === 1 ? `<circle cx="${x(only[0].t)}" cy="${y(only[0].value)}" r="3" fill="${colorFor(item.joint.id)}"/>` : '';
-      return `<path data-chart-line-joint="${item.joint.id}" data-chart-measurement="${item.key}" d="${path}" fill="none" stroke="${colorFor(item.joint.id)}" stroke-width="2.5" ${item.key === 'goal' ? 'stroke-dasharray="7 5"' : ''} vector-effect="non-scaling-stroke"/>${dot}`;
+      const dot = only.length === 1 ? `<circle cx="${x(only[0].t)}" cy="${y(only[0].value)}" r="2.2" fill="${colorFor(item.joint.id)}"/>` : '';
+      const area = item.key !== 'goal' && selectedJoints.length <= 3 ? areaFor(item.points,x,y,height-bottom) : '';
+      const fill = area ? `<path class="chart-area-fill" d="${area}" fill="url(#chart-fill-${key}-${item.joint.id})"/>` : '';
+      return `${fill}<path data-chart-line-joint="${item.joint.id}" data-chart-measurement="${item.key}" d="${path}" fill="none" stroke="${colorFor(item.joint.id)}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${item.key === 'goal' ? 'stroke-dasharray="4 4"' : ''} vector-effect="non-scaling-stroke"/>${dot}`;
     }).join('');
-    const notCurrent = runtime() ? !root.RuntimeFeedback.snapshot().fresh : context.state === 'offline' || context.state === 'stale';
-    return `<section class="large-chart-track chart-${key}" data-chart-track="${key}"><div class="chart-track-heading"><h3>${channel.title}</h3><span>${channel.unit}${notCurrent ? ' · 当前缺测，仅保留历史样例' : ''}</span></div><svg class="large-chart-svg" style="--chart-height:${height}px" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escape(channel.title)}，${selectedJoints.map(function (joint) { return escape(joint.name); }).join('、')}，${runtime() ? 'robotd 只读反馈' : '浏览器生成的只读样例'}"><text x="${left}" y="12">${channel.unit}</text>${grid}${paths}</svg>${legend}${missingMarkup}</section>`;
+    const gradients = selectedJoints.map(joint=>`<linearGradient id="chart-fill-${key}-${joint.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${colorFor(joint.id)}" stop-opacity=".12"/><stop offset="1" stop-color="${colorFor(joint.id)}" stop-opacity=".01"/></linearGradient>`).join('');
+    return `${open}<svg class="large-chart-svg" style="--chart-height:${height}px" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escape(channel.title)}，${selectedJoints.map(function (joint) { return escape(joint.name); }).join('、')}，${runtime() ? 'robotd 只读反馈' : '浏览器生成的只读样例'}"><defs>${gradients}</defs>${grid}${paths}</svg>${legend}${missingMarkup}</div></section>`;
+  }
+
+  function paintPlots() {
+    const plots = container?.querySelector('[data-chart-plots]');
+    if (!plots) return;
+    const markup = plotsMarkup();
+    if (!root.document?.createElement || !plots.querySelectorAll) { plots.innerHTML = markup; return; }
+    const template = root.document.createElement('template'); template.innerHTML = markup;
+    const oldCards = [...plots.querySelectorAll('[data-chart-track]')], newCards = [...template.content.querySelectorAll('[data-chart-track]')];
+    if (!newCards.length || oldCards.length !== newCards.length || oldCards.some((card,i)=>card.dataset.chartTrack!==newCards[i].dataset.chartTrack)) { plots.replaceChildren(template.content); return; }
+    oldCards.forEach((card,i)=>{
+      const next = newCards[i], button = card.querySelector('[data-chart-expand]'), newButton = next.querySelector('[data-chart-expand]');
+      const legend = card.querySelector('.large-chart-legend'), scroll = legend?.scrollTop || 0;
+      const legendFocused = legend === root.document.activeElement;
+      card.className = next.className;
+      card.querySelector('h3').textContent = next.querySelector('h3').textContent;
+      card.querySelector('[data-chart-unit]').textContent = next.querySelector('[data-chart-unit]').textContent;
+      for (const name of ['aria-pressed','aria-label','title']) button.setAttribute(name,newButton.getAttribute(name));
+      button.innerHTML = newButton.innerHTML;
+      card.querySelector('[data-chart-body]').replaceChildren(...next.querySelector('[data-chart-body]').childNodes);
+      const nextLegend = card.querySelector('.large-chart-legend');
+      nextLegend.scrollTop = scroll;
+      if (legendFocused) nextLegend.focus({preventScroll:true});
+    });
   }
 
   function paint() {
     if (!container || !container.isConnected) return;
-    const plots = container.querySelector('[data-chart-plots]');
-    if (plots && !paused) plots.innerHTML = plotsMarkup();
+    if (!paused) paintPlots();
     const status = container.querySelector('[data-chart-source-status]');
     if (status) status.textContent = contextText();
     const relative = container.querySelector('[data-chart-relative-time]');
@@ -2045,7 +2272,7 @@
 
   function handleFrame() {
     if (!container || !container.isConnected) { unmount(); return; }
-    if (runtime()) { const epoch=root.RuntimeFeedback.snapshot().epoch; if(epoch!==runtimeEpoch){frozenFrames=null;runtimeEpoch=epoch;const plots=container.querySelector('[data-chart-plots]');if(plots)plots.innerHTML=plotsMarkup();} }
+    if (runtime()) { const epoch=root.RuntimeFeedback.snapshot().epoch; if(epoch!==runtimeEpoch){frozenFrames=null;runtimeEpoch=epoch;paintPlots();} }
     else context.state = session.snapshot().state;
     paint();
   }
@@ -2057,14 +2284,19 @@
     if (count) count.textContent = '已选 ' + visibleJointIds.size + ' / 15';
     const summary = container.querySelector('[data-chart-selection-summary]');
     if (summary) summary.textContent = selectionSummary();
-    const plots = container.querySelector('[data-chart-plots]');
-    if (plots) plots.innerHTML = plotsMarkup();
+    paintPlots();
   }
 
   function handleClick(event) {
     const button = event.target.closest('button');
     if (!button || !container.contains(button)) return;
-    if (button.matches('[data-chart-all-joints]')) { visibleJointIds = new Set(joints.map(function (joint) { return joint.id; })); updateSelectionControls(); }
+    if (button.matches('[data-chart-expand]')) {
+      const key = button.dataset.chartExpand;
+      if (!channels[key]) return;
+      if (expandedChannels.has(key)) expandedChannels.delete(key); else expandedChannels.add(key);
+      paintPlots();
+    }
+    else if (button.matches('[data-chart-all-joints]')) { visibleJointIds = new Set(joints.map(function (joint) { return joint.id; })); updateSelectionControls(); }
     else if (button.matches('[data-chart-clear-joints]')) { visibleJointIds.clear(); updateSelectionControls(); }
     else if (button.matches('[data-chart-pause]')) {
       paused = !paused;
@@ -2123,11 +2355,16 @@
       container.addEventListener('toggle', handleToggle, true);
     }
     if (!unsubscribe) { if(runtime()){root.RuntimeFeedback.start();unsubscribe=root.RuntimeFeedback.subscribe(handleFrame);}else unsubscribe = session.subscribe(handleFrame); }
+    if (!resizeObserver && root.ResizeObserver) {
+      const plots = container.querySelector('[data-chart-plots]');
+      if (plots) { resizeObserver = new root.ResizeObserver(entries=>{const width=entries[0].contentRect.width;if(width!==lastPlotWidth){lastPlotWidth=width;paintPlots();}});resizeObserver.observe(plots); }
+    }
     paint();
     return true;
   }
 
   function unmount() {
+    resizeObserver?.disconnect(); resizeObserver=null; lastPlotWidth=null;
     if (unsubscribe) unsubscribe();
     unsubscribe = null;
     if (container) {
@@ -2146,6 +2383,7 @@
       channels: Object.keys(channels).filter(function (key) { return visibleChannels.has(key); }),
       windowSeconds: windowSeconds, paused: paused, state: context.state,
       selectionExpanded: selectionExpanded,
+      expandedChannels: Object.keys(channels).filter(key=>expandedChannels.has(key)),
       focusedJointId: context.jointId, mounted: container !== null,
       running: session.snapshot().running, frames: history.frames()
     };
@@ -2154,7 +2392,7 @@
   return Object.freeze({
     channels: channels, createBuffer: session.createBuffer, createRelativeClock: session.createRelativeClock,
     normalizeFrame: session.normalizeFrame, sampleFrame: session.sampleFrame, seriesFor: seriesFor,
-    pathFor: pathFor, extentFor: extentFor,
+    pathFor: pathFor, areaFor: areaFor, extentFor: extentFor,
     render: render, mount: mount, unmount: unmount, setContext: setContext,
     ingest: session.ingest, snapshot: snapshot
   });
@@ -2250,7 +2488,7 @@ window.JointConsole = (() => {
     return `<div data-joint-row="${id}" class="joint-servo-row ${id === activeId ? 'selected' : ''}">
       <div class="joint-row-heading"><input type="checkbox" data-joint-select="${id}" aria-label="选择${joint.name}" ${selected(id) ? 'checked' : ''}><button class="joint-select" data-joint="${id}" aria-pressed="${id === activeId}" title="${joint.raw}"><strong>${joint.name}</strong><span title="参数与标定关联草稿；关节键 ${id}">#${deviceId(id)}</span></button></div>
       ${draftEditor(joint, mode)}
-      <div class="joint-row-feedback"><span>实测 <strong class="mono" data-joint-feedback="${id}">${numberText(feedback.value)}</strong></span><span title="旧演示 ticks 无 HD profile，不推算关节角">参考 <strong class="mono" data-joint-reference-angle="${id}">${angleText(referenceAngles(feedback).actual.encoderDeg)}</strong>°</span><span title="目标回读，ticks" aria-label="目标回读，ticks">回读 <strong class="mono" data-joint-measurement="goal">${numberText(feedback.goal)}</strong></span><span title="负载原始值，raw load" aria-label="负载原始值，raw load">负载 <strong class="mono" data-joint-measurement="load">${numberText(feedback.load)}</strong></span><span><strong class="mono" data-joint-measurement="volt">${numberText(feedback.volt)}</strong> V</span><span><strong class="mono" data-joint-measurement="temp">${numberText(feedback.temp)}</strong> °C</span><span data-joint-age="${id}">${escape(feedback.available || mode === 'offline' ? feedback.ageLabel : '')}</span><span data-joint-feedback-state="${id}">${feedbackMarker(id, mode).state}</span><details class="joint-inline-result" data-joint-result-details ${result ? '' : 'hidden'}><summary data-joint-result="${id}" class="joint-result ${result?.status || ''}">${result ? compactStatusText[result.status] : ''}</summary><p data-joint-result-reason="${id}">${escape(result?.reason || '')}</p></details><span data-joint-result-empty ${result ? 'hidden' : ''}>尚未检查</span></div>
+      <div class="joint-row-feedback"><span data-joint-primary-feedback ${feedback.available ? '' : 'hidden'}>实测 <strong class="mono" data-joint-feedback="${id}">${numberText(feedback.value)}</strong> <small>ticks</small></span><span data-joint-feedback-state="${id}">${feedbackMarker(id, mode).state}</span><details class="joint-inline-result" data-joint-result-details ${result ? '' : 'hidden'}><summary data-joint-result="${id}" class="joint-result ${result?.status || ''}">${result ? compactStatusText[result.status] : ''}</summary><p data-joint-result-reason="${id}">${escape(result?.reason || '')}</p></details><details class="joint-row-telemetry"><summary>更多反馈</summary><div class="joint-telemetry-values"><span title="旧演示 ticks 无 HD profile，不推算关节角">编码器参考 <strong class="mono" data-joint-reference-angle="${id}">${angleText(referenceAngles(feedback).actual.encoderDeg)}</strong>°</span><span>目标回读 <strong class="mono" data-joint-measurement="goal">${numberText(feedback.goal)}</strong> ticks</span><span>负载 <strong class="mono" data-joint-measurement="load">${numberText(feedback.load)}</strong> raw</span><span>电压 <strong class="mono" data-joint-measurement="volt">${numberText(feedback.volt)}</strong> V</span><span>温度 <strong class="mono" data-joint-measurement="temp">${numberText(feedback.temp)}</strong> °C</span><span data-joint-age="${id}">${escape(feedback.available || mode === 'offline' ? feedback.ageLabel : '')}</span></div></details></div>
       <div class="joint-row-attention" data-joint-draft-state="${id}" ${draftNeedsAttention(id) ? '' : 'hidden'}>${draftStatus(id, true)}</div>
     </div>`;
   }
@@ -2261,9 +2499,9 @@ window.JointConsole = (() => {
       <div class="panel-title"><div><h2 id="coordination-title">关节联调</h2></div><span class="badge example">本地样例 · 未连接</span></div>
       <div class="joint-toolbar">
         <div class="joint-toolbar-line"><label for="joint-selection-range">应用范围</label><select id="joint-selection-range">${[['all', '全部关节'], ['left', '左腿'], ['right', '右腿'], ['head', '头颈与嘴部'], ['none', '取消全选'], ['custom', '自定义']].map(([value, label]) => `<option value="${value}" ${value === scope ? 'selected' : ''}>${label}</option>`).join('')}</select><span id="joint-selection-count" class="small muted">已选 ${store.selectedIds().length} / 15</span></div>
-        <div class="joint-toolbar-line joint-apply-controls"><button id="joint-apply-example" class="button primary" ${store.selectedIds().length ? '' : 'disabled'}>样例应用已选草稿</button><button id="joint-fill-feedback" class="button secondary">反馈填入已选草稿</button><button id="joint-apply-hardware" class="button secondary" disabled>实机应用</button></div>
-        <div class="joint-toolbar-line joint-hardware-controls"><button class="button secondary" disabled title="未连接设备，真实使能状态未知">全部使能</button><button class="button secondary" disabled title="未连接设备；关闭使能不等同于停止或急停">全部关闭使能</button><button id="joint-refresh-feedback" class="button ghost">刷新样例反馈</button></div>
-        <details class="joint-extra-tools" ${extraToolsExpanded ? 'open' : ''}><summary>姿态草稿与镜像</summary>
+        <div class="joint-toolbar-line joint-apply-controls"><button id="joint-apply-example" class="button primary" ${store.selectedIds().length ? '' : 'disabled'}>样例检查已选草稿</button><button id="joint-fill-feedback" class="button secondary">反馈填入草稿</button></div>
+        <details class="joint-extra-tools" ${extraToolsExpanded ? 'open' : ''}><summary>更多操作与姿态</summary>
+        <div class="joint-toolbar-line joint-hardware-controls"><button id="joint-apply-hardware" class="button secondary" disabled>实机应用</button><button class="button secondary" disabled title="未连接设备，真实使能状态未知">全部使能</button><button class="button secondary" disabled title="未连接设备；关闭使能不等同于停止或急停">全部关闭使能</button><button id="joint-refresh-feedback" class="button ghost">刷新样例反馈</button></div>
         <div class="joint-toolbar-line"><label class="joint-mirror-label"><input id="joint-mirror" type="checkbox" disabled aria-describedby="joint-mirror-reason">左右镜像</label></div>
         <p id="joint-mirror-reason" class="joint-toolbar-note">镜像不可用：缺少已验证的方向、零位、比例与镜像符号，不直接复制 ticks。</p>
         <details class="joint-pose-tools" ${poseExpanded ? 'open' : ''}><summary>姿态草稿 · 保存与加载（仅改草稿）</summary>
@@ -2272,9 +2510,9 @@ window.JointConsole = (() => {
         <p class="joint-toolbar-note">姿态保留映射、单位与样例校准版本；仅存在本页面会话中，刷新后清空。加载只改草稿。</p></details></details>
       </div>
       <div class="joint-edit-legend"><span>滑块：目标草稿</span><span><i class="joint-marker-key" aria-hidden="true"></i>三角：实测 ticks</span><span>回读：目标回读 ticks · 负载：raw load</span><span>演示 ticks 无角度换算 · 编辑不发送</span><a href="#console/servos/parameters">HD 参数与标定</a></div>
-      <div id="joint-coordination-scroll" class="coordination-board" role="region" aria-label="15关节联调面板，全部展开，无内部滚动">${rows}</div>
+      <div id="joint-coordination-scroll" class="coordination-board" tabindex="0" role="region" aria-label="15 关节联调列表，可滚动">${rows}</div>
       <div class="joint-batch-box"><p id="joint-batch-result" role="status" aria-live="polite">${escape(store.snapshot().lastBatch?.summary || '尚未应用样例草稿；没有发送设备请求。')}</p><p id="joint-operation-notice" role="status" aria-live="polite">${escape(notice)}</p><details id="joint-operation-details" ${noticeItems.length ? '' : 'hidden'}><summary>逐关节草稿操作结果</summary><ul>${noticeItems.map(item => `<li>${escape(item)}</li>`).join('')}</ul></details></div>
-      <div class="joint-panel-footer"><p class="joint-note">15 关节完整保留，样例检查不代表命令确认；实测超范围隐藏标记，完整原因可在逐项结果中展开。</p><a id="joint-open-single" class="button secondary" href="#console/servos/single">查看 <span data-joint-current-name>${escape(model.metadata.find(joint => joint.id === activeId)?.name || '')}</span> · 单舵机详情</a><a class="button secondary" href="#console/charts">打开曲线页</a></div>
+      <div class="joint-panel-footer"><a id="joint-open-single" class="button secondary" href="#console/servos/single">查看 <span data-joint-current-name>${escape(model.metadata.find(joint => joint.id === activeId)?.name || '')}</span> · 单舵机详情</a><a class="button secondary" href="#console/charts">多关节曲线 ↗</a></div>
     </section>`;
   }
 
@@ -2289,17 +2527,17 @@ window.JointConsole = (() => {
       error: Number.isFinite(feedback.value) && Number.isFinite(feedback.goal) ? feedback.value - feedback.goal : null };
     return `<div class="command-box workbench-content" data-joint-row="${id}">
       <div class="workbench-heading"><h2>关节工作台</h2><span class="badge draft">实机校准未知</span></div>
-      <div class="workbench-position"><label>选择关节<select data-workbench-joint aria-label="工作台关节">${['左腿', '右腿', '头颈'].map(group => `<optgroup label="${group === '头颈' ? '头颈与嘴部' : group}">${model.metadata.filter(item => item.group === group).map(item => `<option value="${item.id}" ${item.id === id ? 'selected' : ''}>${deviceId(item.id)} · ${item.name}</option>`).join('')}</optgroup>`).join('')}</select></label><div><span>样例实测 / ticks</span><strong data-workbench-value="actual">${numberText(measurements.actual)}</strong></div><div><span>编码器参考 / °</span><strong data-workbench-value="encoderRef">${angleText(references.actual.encoderDeg)}</strong></div></div>
-      <div class="workbench-measurements">${[['goal', '目标回读', 'ticks'], ['error', '跟踪误差', 'ticks'], ['load', '负载原始值', 'raw load'], ['volt', '电压', 'V'], ['temp', '温度', '°C']].map(([key, name, unit]) => `<div><span>${name} <small>${unit}</small></span><strong data-workbench-value="${key}">${numberText(measurements[key])}</strong></div>`).join('')}</div>
-      <section class="workbench-section workbench-target"><div class="workbench-section-heading"><h3>目标草稿 <small>ticks</small></h3><span data-detail-draft-state>${draftStatus(id)}</span></div>${draftEditor(joint, mode)}<p class="workbench-hint">演示范围 ${range.min}–${range.max} ticks · 黄色三角为样例实测 · 编辑不发送</p><div class="workbench-actions"><button class="button primary" disabled>发送目标</button><button class="button secondary" disabled>关闭使能</button><button class="button secondary" disabled>停止序列</button></div></section>
-      <section class="workbench-section"><div class="workbench-section-heading"><h3>参数与标定映射</h3><span>只读 · 实机未确认</span></div><dl class="workbench-calibration">${[['实际舵机 ID',deviceId(id)],['参考位置 / counts',configuration(id)?.calibration.zeroCounts],['参考姿态 / °',configuration(id)?.calibration.referenceDeg],['机械方向',configuration(id)?.calibration.direction],['机械最小角 / °',configuration(id)?.calibration.minDeg],['机械最大角 / °',configuration(id)?.calibration.maxDeg]].map(([name,value]) => `<div><dt>${name}</dt><dd>${numberText(value)}</dd></div>`).join('')}</dl><p class="workbench-hint">读取参数与标定的当前配置草稿；演示 ticks 不用于推算实机关节角。<a href="#console/servos/parameters">前往参数与标定修改</a></p></section>
+      <div class="workbench-position"><label>选择关节<select data-workbench-joint aria-label="工作台关节">${['左腿', '右腿', '头颈'].map(group => `<optgroup label="${group === '头颈' ? '头颈与嘴部' : group}">${model.metadata.filter(item => item.group === group).map(item => `<option value="${item.id}" ${item.id === id ? 'selected' : ''}>${deviceId(item.id)} · ${item.name}</option>`).join('')}</optgroup>`).join('')}</select></label><div><span>样例实测 / ticks</span><strong data-workbench-value="actual">${numberText(measurements.actual)}</strong></div></div>
+      <div class="workbench-measurements">${[['goal', '目标回读', 'ticks'], ['error', '跟踪误差', 'ticks'], ['load', '负载', 'raw load'], ['volt', '电压', 'V'], ['temp', '温度', '°C']].map(([key, name, unit]) => `<div><span>${name} <small>${unit}</small></span><strong data-workbench-value="${key}">${numberText(measurements[key])}</strong></div>`).join('')}</div>
+      <section class="workbench-section workbench-target"><div class="workbench-section-heading"><h3>目标草稿 <small>ticks</small></h3><span data-detail-draft-state>${draftStatus(id)}</span></div>${draftEditor(joint, mode)}<p class="workbench-hint">样例范围 ${range.min}–${range.max} ticks · 编辑不发送</p><div class="workbench-actions"><button class="button primary" disabled>发送目标</button><button class="button secondary" disabled>关闭使能</button><button class="button secondary" disabled>停止序列</button></div></section>
+      <details class="workbench-details workbench-mapping"><summary>参数与标定映射 <span>只读</span></summary><div class="workbench-reference">编码器参考 <strong data-workbench-value="encoderRef">${angleText(references.actual.encoderDeg)}</strong> °</div><dl class="workbench-calibration">${[['实际舵机 ID',deviceId(id)],['参考位置 / counts',configuration(id)?.calibration.zeroCounts],['参考姿态 / °',configuration(id)?.calibration.referenceDeg],['机械方向',configuration(id)?.calibration.direction],['机械最小角 / °',configuration(id)?.calibration.minDeg],['机械最大角 / °',configuration(id)?.calibration.maxDeg]].map(([name,value]) => `<div><dt>${name}</dt><dd>${numberText(value)}</dd></div>`).join('')}</dl><p class="workbench-hint">当前配置草稿 · 实机未确认 · 演示 ticks 不推算关节角。<a href="#console/servos/parameters">前往参数与标定</a></p></details>
       <details class="workbench-details"><summary>索引与执行结果</summary><dl class="joint-index-list"><div><dt>显示序号</dt><dd>${joint.displayOrder}</dd></div><div><dt>物理运行时索引</dt><dd>${joint.runtimeIndex}</dd></div><div><dt>策略索引</dt><dd>${joint.policyIndex === null ? '无 · 嘴部独立控制' : joint.policyIndex}</dd></div></dl><p data-detail-result>${result ? statusText[result.status] + '：' + escape(result.reason) : '尚无样例检查结果；未发送设备命令。'}</p><p>关闭使能、停止序列与停止记录分别定义；release 不是停止或硬件急停。</p></details>
     </div>`;
   }
 
   function applySidebarLayout(grid, sidebar, button) {
     if (!grid || !sidebar || !button) return;
-    const collapsed = sidebarPreference ?? window.innerWidth <= 1120;
+    const collapsed = sidebarPreference ?? window.innerWidth <= 760;
     sidebar.hidden = collapsed;
     grid.classList.toggle('sidebar-collapsed', collapsed);
     button.setAttribute('aria-expanded', String(!collapsed));
@@ -2350,11 +2588,11 @@ window.JointConsole = (() => {
   }
 
   function rememberScroll() {
-    scrollPositions[currentMode] = document.querySelector('.joint-list-scroll')?.scrollTop || 0;
+    scrollPositions[currentMode] = document.querySelector('.coordination-board,.joint-list-scroll')?.scrollTop || 0;
   }
 
   function restoreScroll() {
-    const list = document.querySelector('.joint-list-scroll');
+    const list = document.querySelector('.coordination-board,.joint-list-scroll');
     if (list) list.scrollTop = scrollPositions[currentMode];
   }
 
@@ -2385,6 +2623,8 @@ window.JointConsole = (() => {
       if (checkbox) checkbox.checked = selected(id);
       const feedbackValue = rowElement.querySelector('[data-joint-feedback]');
       if (feedbackValue) feedbackValue.textContent = feedback.available ? numberText(feedback.value) : '—';
+      const primaryFeedback = rowElement.querySelector('[data-joint-primary-feedback]');
+      if (primaryFeedback) primaryFeedback.hidden = !feedback.available;
       const reference = rowElement.querySelector('[data-joint-reference-angle]');
       if (reference) reference.textContent = angleText(referenceAngles(feedback).actual.encoderDeg);
       const temperature = rowElement.querySelector('[data-joint-temperature]');
@@ -2413,6 +2653,16 @@ window.JointConsole = (() => {
       if (resultEmpty) resultEmpty.hidden = Boolean(result);
       rowElement.classList.toggle('selected', id === activeId);
       rowElement.querySelector('[data-joint]')?.setAttribute('aria-pressed', String(id === activeId));
+    }
+    const board = document.querySelector('.coordination-board');
+    if (board && board.dataset.selectedJoint !== String(activeId)) {
+      const row = board.querySelector(`[data-joint-row="${activeId}"]`);
+      if (row) {
+        const bounds = board.getBoundingClientRect(), selectedBounds = row.getBoundingClientRect();
+        if (selectedBounds.top < bounds.top) board.scrollTop += selectedBounds.top - bounds.top;
+        else if (selectedBounds.bottom > bounds.bottom) board.scrollTop += selectedBounds.bottom - bounds.bottom;
+      }
+      board.dataset.selectedJoint = String(activeId);
     }
     const count = document.querySelector('#joint-selection-count');
     if (count) count.textContent = `已选 ${snapshot.selectedIds.length} / 15`;
@@ -2833,7 +3083,7 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
 
   function render() {
     if (runtime()) mode = 'runtime';
-    return `<section class="panel joint-viewer-panel" aria-labelledby="joint-viewer-title"><div class="joint-viewer-heading"><div><h2 id="joint-viewer-title">3D 姿态</h2><span class="badge example">${runtime() ? "后端弧度 · 参考外形" : "参考模型 · 样例映射"}</span></div><label>显示 <select data-viewer-mode aria-label="3D 姿态来源" ${runtime() ? "disabled" : ""}>${runtime() ? '<option value="runtime">后端反馈</option>' : ""}<option value="draft" ${mode === 'draft' ? 'selected' : ''}>目标草稿</option><option value="feedback" ${mode === 'feedback' ? 'selected' : ''}>样例反馈</option></select></label></div><div class="joint-viewer-stage" data-viewer-stage><p class="joint-viewer-message" data-viewer-message role="status">正在加载本地 3D 资源…</p></div><div class="joint-viewer-tools"><button type="button" data-viewer-reset>复位视角</button><button type="button" data-viewer-zoom="in" aria-label="放大模型">＋</button><button type="button" data-viewer-zoom="out" aria-label="缩小模型">−</button><span>拖动旋转 · 滚轮缩放 · 点击关节选中</span></div><p class="joint-viewer-source" data-viewer-source role="status">只读姿态展示；没有实机命令。</p><details class="joint-viewer-missing" data-viewer-missing hidden><summary>缺测与参考姿态</summary><ul></ul></details><details class="joint-viewer-notes"><summary>模型与映射说明</summary><p>参考外形来自 Pollen Microduck，经 microduck_rl 与复刻仓库转换；嘴部 #34 的铰链位置为估计。它未匹配本机 Radxa / FT 装配。${runtime() ? "使用 robotd 已发布的关节弧度，按关节名称对应模型铰链；不推算 FT 编码器或装机校准。" : "当前 ticks 仅按 UI 样例范围映射演示角度，不表示真实校准或运动限位。"}</p><p>模型：CC BY-NC-SA 4.0。<a href="https://github.com/fanhao375/microduck-replica/tree/b5381d86b68d2e4f4606170d54d1f3f46d249ffc/tools/servo-web/model" target="_blank" rel="noopener">来源与署名</a></p></details></section>`;
+    return `<section class="panel joint-viewer-panel" aria-labelledby="joint-viewer-title"><div class="joint-viewer-heading"><div><h2 id="joint-viewer-title">3D 姿态</h2><span class="badge example">${runtime() ? "后端弧度 · 参考外形" : "参考模型 · 样例映射"}</span></div><label>显示 <select data-viewer-mode aria-label="3D 姿态来源" ${runtime() ? "disabled" : ""}>${runtime() ? '<option value="runtime">后端反馈</option>' : ""}<option value="draft" ${mode === 'draft' ? 'selected' : ''}>目标草稿</option><option value="feedback" ${mode === 'feedback' ? 'selected' : ''}>样例反馈</option></select></label></div><div class="joint-viewer-stage" data-viewer-stage><p class="joint-viewer-message" data-viewer-message role="status">正在加载本地 3D 资源…</p></div><div class="joint-viewer-tools"><button type="button" data-viewer-reset>复位视角</button><button type="button" data-viewer-zoom="in" aria-label="放大模型">＋</button><button type="button" data-viewer-zoom="out" aria-label="缩小模型">−</button><span>拖动旋转 · 滚轮缩放 · 点击关节选中</span></div><p class="joint-viewer-source" data-viewer-source role="status">只读 · 等待姿态</p><details class="joint-viewer-missing" data-viewer-missing hidden><summary>缺测与参考姿态</summary><ul></ul></details><details class="joint-viewer-notes"><summary>模型与映射说明</summary><p>参考外形来自 Pollen Microduck，经 microduck_rl 与复刻仓库转换；嘴部 #34 的铰链位置为估计。它未匹配本机 Radxa / FT 装配。${runtime() ? "使用 robotd 已发布的关节弧度，按关节名称对应模型铰链；不推算 FT 编码器或装机校准。" : "当前 ticks 仅按 UI 样例范围映射演示角度，不表示真实校准或运动限位。"}</p><p>模型：CC BY-NC-SA 4.0。<a href="https://github.com/fanhao375/microduck-replica/tree/b5381d86b68d2e4f4606170d54d1f3f46d249ffc/tools/servo-web/model" target="_blank" rel="noopener">来源与署名</a></p></details></section>`;
   }
 
   function embeddedAssets() { return root.HatcheryStandaloneViewer || null; }
@@ -2923,8 +3173,8 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
     detail.hidden = missing.length === 0;
     detail.querySelector('summary').textContent = `缺测 ${pose.summary.missing} · 陈旧 ${pose.summary.stale} / 15`;
     detail.querySelector('ul').innerHTML = missing.map(joint => `<li>${mode === "runtime" ? escape(joint.raw) : "#" + (root.ServoParameters?.mappingFor(joint.id)?.deviceId ?? joint.id)} ${escape(joint.name)}：${escape(joint.reason)}</li>`).join('');
-    instance.container.querySelector('[data-viewer-source]').textContent = `${mode === 'draft' ? '目标草稿' : '样例反馈'} · 可显示 ${pose.summary.available} / 15${pose.summary.stale ? ' · 含陈旧样例' : ''}；灰色透明关节保留中性参考姿态，不代表实测。当前配置 ID #${root.ServoParameters?.mappingFor(instance.options.jointId)?.deviceId ?? instance.options.jointId}。`;
-    if(mode === 'runtime') instance.container.querySelector('[data-viewer-source]').textContent = `robotd 弧度反馈 · 可显示 ${pose.summary.available} / 15；灰色关节缺测。外形为参考模型，关节角度来自后端。`;
+    instance.container.querySelector('[data-viewer-source]').textContent = `${mode === 'draft' ? '目标草稿' : '样例反馈'} · ${pose.summary.available} / 15 · 样例映射${pose.summary.stale ? ' · 含陈旧反馈' : ''}`;
+    if(mode === 'runtime') instance.container.querySelector('[data-viewer-source]').textContent = `robotd · ${pose.summary.available} / 15 · rad${pose.summary.missing ? " · 灰色为缺测" : ""}`;
     instance.pose = pose;
     schedule(instance);
   }
@@ -3096,13 +3346,13 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
   const groups = { all: null, left: '左腿', right: '右腿', head: '头颈' };
   const fields = [
     ['actual', '原始位置', 'raw'], ['goal', '目标回读', 'raw'], ['error', '跟踪误差', 'raw'],
-    ['encoderAngle', '编码器参考', '°'], ['centerAngle', '中位参考', '°'], ['goalEncoderAngle', '目标参考', '°'],
-    ['load', '负载', 'raw load'], ['volt', '电压', 'V'], ['temp', '温度', '°C'],
+    ['encoderAngle', '编码器参考', '°', true], ['centerAngle', '中位参考', '°', true], ['goalEncoderAngle', '目标参考', '°', true],
+    ['load', '负载', 'raw load', true], ['volt', '电压', 'V', true], ['temp', '温度', '°C', true],
     ['angle', '实际关节', '°', true], ['zero', '校准零位', 'raw', true],
     ['min', '实机最小', '°', true], ['max', '实机最大', '°', true], ['enabled', '使能', '', true]
   ];
   const stateLabels = { sample: '样例', reference: 'HD参考样例', missing: '缺测', stale: '陈旧样例', offline: '离线' };
-  let filter = 'all', query = '', expanded = true, scrollTop = 0, scrollLeft = 0;
+  let filter = 'all', query = '', expanded = false, scrollTop = 0, scrollLeft = 0;
   let referenceMode = false, referenceFixture = null;
   let container = null, context = null;
 
@@ -3206,7 +3456,7 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
 
   function render(options) {
     const rows = activeRows(options);
-    return `<section class="panel joint-feedback-panel" aria-labelledby="joint-feedback-title"><div class="feedback-heading"><h2 id="joint-feedback-title">全部关节反馈 <span class="badge example" data-feedback-mode-label>${modeLabel()}</span></h2><button type="button" data-feedback-export>↓ CSV 快照</button></div><div class="feedback-toolbar"><div class="feedback-filters" role="group" aria-label="反馈分组">${[['all', '全部关节'], ['left', '左腿'], ['right', '右腿'], ['head', '头颈与嘴部']].map(([value, label]) => `<button type="button" data-feedback-filter="${value}" aria-pressed="${filter === value}">${label}</button>`).join('')}</div><label class="feedback-extra-toggle"><input type="checkbox" data-feedback-columns ${expanded ? 'checked' : ''}>校准与使能列</label><label class="feedback-reference-toggle"><input type="checkbox" data-feedback-reference ${referenceMode ? 'checked' : ''}>HD counts 参考样例</label><label class="feedback-search"><span class="visually-hidden">搜索关节名称或 ID</span><input type="search" data-feedback-search value="${escape(query)}" placeholder="搜索 ID / 关节" aria-label="搜索 ID 或关节"></label></div><div class="feedback-table-scroll" tabindex="0" role="region" aria-label="15 个关节反馈表，可独立滚动"><table class="feedback-table"><thead><tr><th scope="col">关节 / ID</th><th scope="col">反馈状态</th>${fields.map(([, label, unit, extra]) => `<th scope="col" ${extra ? `data-feedback-extra ${expanded ? '' : 'hidden'}` : ''}>${label}${unit ? `<small ${unit === 'raw' ? 'data-feedback-unit' : ''}>${unit === 'raw' ? referenceMode ? 'counts' : 'ticks（样例）' : unit}</small>` : ''}</th>`).join('')}</tr></thead><tbody>${rows.map(row => rowMarkup(row, options.jointId)).join('')}</tbody></table><p class="feedback-empty" data-feedback-empty ${rows.some(row => matches(row, filter, query)) ? 'hidden' : ''}>没有匹配的关节。</p></div><div class="feedback-footnote"><span data-feedback-count>${rows.filter(row => matches(row, filter, query)).length} / 15 个关节</span><span data-feedback-mode-note>${modeNote()}</span><span data-feedback-notice role="status">CSV 导出当前筛选的只读快照。</span></div></section>`;
+    return `<section class="panel joint-feedback-panel" aria-labelledby="joint-feedback-title"><div class="feedback-heading"><h2 id="joint-feedback-title">全部关节反馈 <span class="badge example" data-feedback-mode-label>${modeLabel()}</span></h2><button type="button" data-feedback-export>↓ CSV 快照</button></div><div class="feedback-toolbar"><div class="feedback-filters" role="group" aria-label="反馈分组">${[['all', '全部关节'], ['left', '左腿'], ['right', '右腿'], ['head', '头颈与嘴部']].map(([value, label]) => `<button type="button" data-feedback-filter="${value}" aria-pressed="${filter === value}">${label}</button>`).join('')}</div><label class="feedback-extra-toggle"><input type="checkbox" data-feedback-columns ${expanded ? 'checked' : ''}>更多字段</label><label class="feedback-reference-toggle"><input type="checkbox" data-feedback-reference ${referenceMode ? 'checked' : ''}>HD counts 参考样例</label><label class="feedback-search"><span class="visually-hidden">搜索关节名称或 ID</span><input type="search" data-feedback-search value="${escape(query)}" placeholder="搜索 ID / 关节" aria-label="搜索 ID 或关节"></label></div><div class="feedback-table-scroll" tabindex="0" role="region" aria-label="15 个关节反馈表，可独立滚动"><table class="feedback-table"><thead><tr><th scope="col">关节 / ID</th><th scope="col">反馈状态</th>${fields.map(([, label, unit, extra]) => `<th scope="col" ${extra ? `data-feedback-extra ${expanded ? '' : 'hidden'}` : ''}>${label}${unit ? `<small ${unit === 'raw' ? 'data-feedback-unit' : ''}>${unit === 'raw' ? referenceMode ? 'counts' : 'ticks' : unit}</small>` : ''}</th>`).join('')}</tr></thead><tbody>${rows.map(row => rowMarkup(row, options.jointId)).join('')}</tbody></table><p class="feedback-empty" data-feedback-empty ${rows.some(row => matches(row, filter, query)) ? 'hidden' : ''}>没有匹配的关节。</p></div><div class="feedback-footnote"><span data-feedback-count>${rows.filter(row => matches(row, filter, query)).length} / 15 个关节</span><span data-feedback-mode-note>${modeNote()}</span><span data-feedback-notice role="status">CSV 导出当前筛选的只读快照。</span></div></section>`;
   }
 
   function paint() {
@@ -3238,7 +3488,7 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
     container.querySelector('[data-feedback-mode-label]').textContent = modeLabel();
     container.querySelector('[data-feedback-mode-note]').textContent = modeNote();
     container.querySelector('[data-feedback-reference]').checked = referenceMode;
-    container.querySelectorAll('[data-feedback-unit]').forEach(element => { element.textContent = referenceMode ? 'counts' : 'ticks（样例）'; });
+    container.querySelectorAll('[data-feedback-unit]').forEach(element => { element.textContent = referenceMode ? 'counts' : 'ticks'; });
   }
 
   function click(event) {
@@ -3319,7 +3569,7 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
     const extent = root.JointCharts.extentFor(series, channel);
     const plot = container?.querySelector('[data-single-plot]');
     const width = plot ? Math.max(120, Math.round(plot.clientWidth)) : 640;
-    const height = root.innerWidth <= 760 ? 340 : 480;
+    const height = root.innerWidth <= 760 ? 220 : 240;
     if (!extent) return `<div class="single-plot-empty" style="--single-plot-height:${height}px"><strong>该关节暂无${channel === 'load' ? ' raw load' : ''}数据</strong><p>缺测不补零；当前仅左膝 #23 有浏览器位置样例。</p></div>`;
     const left = width < 460 ? 44 : 58, right = 20, top = 24, bottom = 34;
     const x = t => left + (t - axisStart) / windowSeconds * (width - left - right);
@@ -5248,7 +5498,7 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
     put('identity',`${id?.hostname||'主机待识别'}${data&&!live?' · 上次连接':''}`);
     put('endpoint',endpoint());put('path',preferences.paths[endpoint()]&&preferences.paths[endpoint()]!=='unknown'?routes[preferences.paths[endpoint()]]+' · 备注':'查看设备页');
     put('bus',live?busText(live.service):'待确认');
-    const online=host.querySelector('[data-device-online]');if(online){online.textContent=status.label;online.className='badge '+(snapshot.fresh?'readonly':snapshot.data?'stale':'draft');}
+    const online=host.querySelector('[data-device-online]');if(online){online.textContent=snapshot.available?status.label:'静态预览';online.title=banner(snapshot);online.className='badge '+(snapshot.fresh?'readonly':snapshot.data?'stale':'draft');}
     const notice=host.querySelector('[data-device-banner]');if(notice){notice.textContent=banner(snapshot);notice.className='status-banner'+(snapshot.available&&!snapshot.fresh&&snapshot.status!=='connecting'?' offline':'');}
     root.DeviceOverview.paint(snapshot,{name,endpoint:endpoint(),sshUser:sshUser()});
     const field=host.querySelector('[data-device-remote-name]'),button=host.querySelector('[data-device-rename]');
@@ -5522,7 +5772,7 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
       grid.querySelectorAll('.joint-panel,.console-detail').forEach(element => element.remove());
       const content = root.document.createElement('div');
       content.className = 'console-page-content single-workspace';
-      content.innerHTML = `<div id="joint-feedback">${root.JointFeedback.render({ ...options, store: root.JointConsole.store })}</div><div class="single-detail-grid"><div id="single-joint-chart">${root.SingleJointChart.render(options)}</div><section class="panel single-workbench" id="joint-workbench">${root.JointConsole.detailControls(options.jointId, options.state)}</section></div>`;
+      content.innerHTML = `<div class="single-detail-grid"><section class="panel single-workbench" id="joint-workbench">${root.JointConsole.detailControls(options.jointId, options.state)}</section><div id="single-joint-chart">${root.SingleJointChart.render(options)}</div></div><div id="joint-feedback">${root.JointFeedback.render({ ...options, store: root.JointConsole.store })}</div>`;
       grid.append(content);
       if(runtime) content.innerHTML = `${root.RuntimeJoints.render()}<div id="joint-charts">${root.JointCharts.render({...options,onlyJoint:true})}</div>`;
     }
@@ -5548,6 +5798,43 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
       else content.innerHTML = placeholder(view);
       grid.append(content);
     }
+    // Keep the existing controls and status hooks in one workbench toolbar.
+    const tools = wrap.querySelector('.console-navigation-tools');
+    const heading = wrap.querySelector('.console-heading');
+    const actions = heading.lastElementChild;
+    actions.className = 'console-toolbar-actions';
+    const identity = root.document.createElement('div');
+    identity.className = 'console-workspace-identity';
+    const pageNumber = { overview:'01', device:'02', joint:'03', single:'04', parameters:'05', charts:'06', sensors:'07', logs:'08' }[view];
+    identity.innerHTML = `<span class="console-workspace-index" aria-hidden="true">${pageNumber}</span><strong>${titles[view]}</strong>`;
+    identity.title = tools.querySelector('span').textContent;
+    const online = wrap.querySelector('[data-device-online]') || root.document.createElement('span');
+    online.dataset.deviceOnline = '';
+    online.className = 'badge draft';
+    online.textContent = '等待连接';
+    tools.replaceChildren(tools.querySelector('button'), identity, online, actions);
+    tools.setAttribute('role', 'region');
+    tools.setAttribute('aria-label', '调试台工具栏');
+    heading.remove();
+    wrap.querySelector('.devicebar')?.remove();
+    wrap.querySelector('[data-device-banner]')?.remove();
+    wrap.querySelector('.console-navigation > p')?.remove();
+    wrap.querySelector('.console-page-intro')?.remove();
+    wrap.querySelector('.sensor-page-heading p')?.remove();
+    wrap.querySelector('.large-chart-heading p')?.remove();
+    const legend = wrap.querySelector('.joint-edit-legend');
+    if (legend) {
+      const help = root.document.createElement('details');
+      help.className = 'console-inline-help';
+      const summary = root.document.createElement('summary');
+      summary.textContent = '图例与单位';
+      legend.before(help);
+      help.append(summary, legend);
+    }
+    const sidebarLabel = root.document.createElement('div');
+    sidebarLabel.className = 'console-sidebar-label';
+    sidebarLabel.innerHTML = '<span>HATCHERY</span><strong>设备工作区</strong>';
+    wrap.querySelector('.console-sidebar').prepend(sidebarLabel);
     return template.innerHTML;
   }
 

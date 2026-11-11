@@ -86,7 +86,7 @@ window.JointConsole = (() => {
     return `<div data-joint-row="${id}" class="joint-servo-row ${id === activeId ? 'selected' : ''}">
       <div class="joint-row-heading"><input type="checkbox" data-joint-select="${id}" aria-label="选择${joint.name}" ${selected(id) ? 'checked' : ''}><button class="joint-select" data-joint="${id}" aria-pressed="${id === activeId}" title="${joint.raw}"><strong>${joint.name}</strong><span title="参数与标定关联草稿；关节键 ${id}">#${deviceId(id)}</span></button></div>
       ${draftEditor(joint, mode)}
-      <div class="joint-row-feedback"><span>实测 <strong class="mono" data-joint-feedback="${id}">${numberText(feedback.value)}</strong></span><span title="旧演示 ticks 无 HD profile，不推算关节角">参考 <strong class="mono" data-joint-reference-angle="${id}">${angleText(referenceAngles(feedback).actual.encoderDeg)}</strong>°</span><span title="目标回读，ticks" aria-label="目标回读，ticks">回读 <strong class="mono" data-joint-measurement="goal">${numberText(feedback.goal)}</strong></span><span title="负载原始值，raw load" aria-label="负载原始值，raw load">负载 <strong class="mono" data-joint-measurement="load">${numberText(feedback.load)}</strong></span><span><strong class="mono" data-joint-measurement="volt">${numberText(feedback.volt)}</strong> V</span><span><strong class="mono" data-joint-measurement="temp">${numberText(feedback.temp)}</strong> °C</span><span data-joint-age="${id}">${escape(feedback.available || mode === 'offline' ? feedback.ageLabel : '')}</span><span data-joint-feedback-state="${id}">${feedbackMarker(id, mode).state}</span><details class="joint-inline-result" data-joint-result-details ${result ? '' : 'hidden'}><summary data-joint-result="${id}" class="joint-result ${result?.status || ''}">${result ? compactStatusText[result.status] : ''}</summary><p data-joint-result-reason="${id}">${escape(result?.reason || '')}</p></details><span data-joint-result-empty ${result ? 'hidden' : ''}>尚未检查</span></div>
+      <div class="joint-row-feedback"><span data-joint-primary-feedback ${feedback.available ? '' : 'hidden'}>实测 <strong class="mono" data-joint-feedback="${id}">${numberText(feedback.value)}</strong> <small>ticks</small></span><span data-joint-feedback-state="${id}">${feedbackMarker(id, mode).state}</span><details class="joint-inline-result" data-joint-result-details ${result ? '' : 'hidden'}><summary data-joint-result="${id}" class="joint-result ${result?.status || ''}">${result ? compactStatusText[result.status] : ''}</summary><p data-joint-result-reason="${id}">${escape(result?.reason || '')}</p></details><details class="joint-row-telemetry"><summary>更多反馈</summary><div class="joint-telemetry-values"><span title="旧演示 ticks 无 HD profile，不推算关节角">编码器参考 <strong class="mono" data-joint-reference-angle="${id}">${angleText(referenceAngles(feedback).actual.encoderDeg)}</strong>°</span><span>目标回读 <strong class="mono" data-joint-measurement="goal">${numberText(feedback.goal)}</strong> ticks</span><span>负载 <strong class="mono" data-joint-measurement="load">${numberText(feedback.load)}</strong> raw</span><span>电压 <strong class="mono" data-joint-measurement="volt">${numberText(feedback.volt)}</strong> V</span><span>温度 <strong class="mono" data-joint-measurement="temp">${numberText(feedback.temp)}</strong> °C</span><span data-joint-age="${id}">${escape(feedback.available || mode === 'offline' ? feedback.ageLabel : '')}</span></div></details></div>
       <div class="joint-row-attention" data-joint-draft-state="${id}" ${draftNeedsAttention(id) ? '' : 'hidden'}>${draftStatus(id, true)}</div>
     </div>`;
   }
@@ -97,9 +97,9 @@ window.JointConsole = (() => {
       <div class="panel-title"><div><h2 id="coordination-title">关节联调</h2></div><span class="badge example">本地样例 · 未连接</span></div>
       <div class="joint-toolbar">
         <div class="joint-toolbar-line"><label for="joint-selection-range">应用范围</label><select id="joint-selection-range">${[['all', '全部关节'], ['left', '左腿'], ['right', '右腿'], ['head', '头颈与嘴部'], ['none', '取消全选'], ['custom', '自定义']].map(([value, label]) => `<option value="${value}" ${value === scope ? 'selected' : ''}>${label}</option>`).join('')}</select><span id="joint-selection-count" class="small muted">已选 ${store.selectedIds().length} / 15</span></div>
-        <div class="joint-toolbar-line joint-apply-controls"><button id="joint-apply-example" class="button primary" ${store.selectedIds().length ? '' : 'disabled'}>样例应用已选草稿</button><button id="joint-fill-feedback" class="button secondary">反馈填入已选草稿</button><button id="joint-apply-hardware" class="button secondary" disabled>实机应用</button></div>
-        <div class="joint-toolbar-line joint-hardware-controls"><button class="button secondary" disabled title="未连接设备，真实使能状态未知">全部使能</button><button class="button secondary" disabled title="未连接设备；关闭使能不等同于停止或急停">全部关闭使能</button><button id="joint-refresh-feedback" class="button ghost">刷新样例反馈</button></div>
-        <details class="joint-extra-tools" ${extraToolsExpanded ? 'open' : ''}><summary>姿态草稿与镜像</summary>
+        <div class="joint-toolbar-line joint-apply-controls"><button id="joint-apply-example" class="button primary" ${store.selectedIds().length ? '' : 'disabled'}>样例检查已选草稿</button><button id="joint-fill-feedback" class="button secondary">反馈填入草稿</button></div>
+        <details class="joint-extra-tools" ${extraToolsExpanded ? 'open' : ''}><summary>更多操作与姿态</summary>
+        <div class="joint-toolbar-line joint-hardware-controls"><button id="joint-apply-hardware" class="button secondary" disabled>实机应用</button><button class="button secondary" disabled title="未连接设备，真实使能状态未知">全部使能</button><button class="button secondary" disabled title="未连接设备；关闭使能不等同于停止或急停">全部关闭使能</button><button id="joint-refresh-feedback" class="button ghost">刷新样例反馈</button></div>
         <div class="joint-toolbar-line"><label class="joint-mirror-label"><input id="joint-mirror" type="checkbox" disabled aria-describedby="joint-mirror-reason">左右镜像</label></div>
         <p id="joint-mirror-reason" class="joint-toolbar-note">镜像不可用：缺少已验证的方向、零位、比例与镜像符号，不直接复制 ticks。</p>
         <details class="joint-pose-tools" ${poseExpanded ? 'open' : ''}><summary>姿态草稿 · 保存与加载（仅改草稿）</summary>
@@ -108,9 +108,9 @@ window.JointConsole = (() => {
         <p class="joint-toolbar-note">姿态保留映射、单位与样例校准版本；仅存在本页面会话中，刷新后清空。加载只改草稿。</p></details></details>
       </div>
       <div class="joint-edit-legend"><span>滑块：目标草稿</span><span><i class="joint-marker-key" aria-hidden="true"></i>三角：实测 ticks</span><span>回读：目标回读 ticks · 负载：raw load</span><span>演示 ticks 无角度换算 · 编辑不发送</span><a href="#console/servos/parameters">HD 参数与标定</a></div>
-      <div id="joint-coordination-scroll" class="coordination-board" role="region" aria-label="15关节联调面板，全部展开，无内部滚动">${rows}</div>
+      <div id="joint-coordination-scroll" class="coordination-board" tabindex="0" role="region" aria-label="15 关节联调列表，可滚动">${rows}</div>
       <div class="joint-batch-box"><p id="joint-batch-result" role="status" aria-live="polite">${escape(store.snapshot().lastBatch?.summary || '尚未应用样例草稿；没有发送设备请求。')}</p><p id="joint-operation-notice" role="status" aria-live="polite">${escape(notice)}</p><details id="joint-operation-details" ${noticeItems.length ? '' : 'hidden'}><summary>逐关节草稿操作结果</summary><ul>${noticeItems.map(item => `<li>${escape(item)}</li>`).join('')}</ul></details></div>
-      <div class="joint-panel-footer"><p class="joint-note">15 关节完整保留，样例检查不代表命令确认；实测超范围隐藏标记，完整原因可在逐项结果中展开。</p><a id="joint-open-single" class="button secondary" href="#console/servos/single">查看 <span data-joint-current-name>${escape(model.metadata.find(joint => joint.id === activeId)?.name || '')}</span> · 单舵机详情</a><a class="button secondary" href="#console/charts">打开曲线页</a></div>
+      <div class="joint-panel-footer"><a id="joint-open-single" class="button secondary" href="#console/servos/single">查看 <span data-joint-current-name>${escape(model.metadata.find(joint => joint.id === activeId)?.name || '')}</span> · 单舵机详情</a><a class="button secondary" href="#console/charts">多关节曲线 ↗</a></div>
     </section>`;
   }
 
@@ -125,17 +125,17 @@ window.JointConsole = (() => {
       error: Number.isFinite(feedback.value) && Number.isFinite(feedback.goal) ? feedback.value - feedback.goal : null };
     return `<div class="command-box workbench-content" data-joint-row="${id}">
       <div class="workbench-heading"><h2>关节工作台</h2><span class="badge draft">实机校准未知</span></div>
-      <div class="workbench-position"><label>选择关节<select data-workbench-joint aria-label="工作台关节">${['左腿', '右腿', '头颈'].map(group => `<optgroup label="${group === '头颈' ? '头颈与嘴部' : group}">${model.metadata.filter(item => item.group === group).map(item => `<option value="${item.id}" ${item.id === id ? 'selected' : ''}>${deviceId(item.id)} · ${item.name}</option>`).join('')}</optgroup>`).join('')}</select></label><div><span>样例实测 / ticks</span><strong data-workbench-value="actual">${numberText(measurements.actual)}</strong></div><div><span>编码器参考 / °</span><strong data-workbench-value="encoderRef">${angleText(references.actual.encoderDeg)}</strong></div></div>
-      <div class="workbench-measurements">${[['goal', '目标回读', 'ticks'], ['error', '跟踪误差', 'ticks'], ['load', '负载原始值', 'raw load'], ['volt', '电压', 'V'], ['temp', '温度', '°C']].map(([key, name, unit]) => `<div><span>${name} <small>${unit}</small></span><strong data-workbench-value="${key}">${numberText(measurements[key])}</strong></div>`).join('')}</div>
-      <section class="workbench-section workbench-target"><div class="workbench-section-heading"><h3>目标草稿 <small>ticks</small></h3><span data-detail-draft-state>${draftStatus(id)}</span></div>${draftEditor(joint, mode)}<p class="workbench-hint">演示范围 ${range.min}–${range.max} ticks · 黄色三角为样例实测 · 编辑不发送</p><div class="workbench-actions"><button class="button primary" disabled>发送目标</button><button class="button secondary" disabled>关闭使能</button><button class="button secondary" disabled>停止序列</button></div></section>
-      <section class="workbench-section"><div class="workbench-section-heading"><h3>参数与标定映射</h3><span>只读 · 实机未确认</span></div><dl class="workbench-calibration">${[['实际舵机 ID',deviceId(id)],['参考位置 / counts',configuration(id)?.calibration.zeroCounts],['参考姿态 / °',configuration(id)?.calibration.referenceDeg],['机械方向',configuration(id)?.calibration.direction],['机械最小角 / °',configuration(id)?.calibration.minDeg],['机械最大角 / °',configuration(id)?.calibration.maxDeg]].map(([name,value]) => `<div><dt>${name}</dt><dd>${numberText(value)}</dd></div>`).join('')}</dl><p class="workbench-hint">读取参数与标定的当前配置草稿；演示 ticks 不用于推算实机关节角。<a href="#console/servos/parameters">前往参数与标定修改</a></p></section>
+      <div class="workbench-position"><label>选择关节<select data-workbench-joint aria-label="工作台关节">${['左腿', '右腿', '头颈'].map(group => `<optgroup label="${group === '头颈' ? '头颈与嘴部' : group}">${model.metadata.filter(item => item.group === group).map(item => `<option value="${item.id}" ${item.id === id ? 'selected' : ''}>${deviceId(item.id)} · ${item.name}</option>`).join('')}</optgroup>`).join('')}</select></label><div><span>样例实测 / ticks</span><strong data-workbench-value="actual">${numberText(measurements.actual)}</strong></div></div>
+      <div class="workbench-measurements">${[['goal', '目标回读', 'ticks'], ['error', '跟踪误差', 'ticks'], ['load', '负载', 'raw load'], ['volt', '电压', 'V'], ['temp', '温度', '°C']].map(([key, name, unit]) => `<div><span>${name} <small>${unit}</small></span><strong data-workbench-value="${key}">${numberText(measurements[key])}</strong></div>`).join('')}</div>
+      <section class="workbench-section workbench-target"><div class="workbench-section-heading"><h3>目标草稿 <small>ticks</small></h3><span data-detail-draft-state>${draftStatus(id)}</span></div>${draftEditor(joint, mode)}<p class="workbench-hint">样例范围 ${range.min}–${range.max} ticks · 编辑不发送</p><div class="workbench-actions"><button class="button primary" disabled>发送目标</button><button class="button secondary" disabled>关闭使能</button><button class="button secondary" disabled>停止序列</button></div></section>
+      <details class="workbench-details workbench-mapping"><summary>参数与标定映射 <span>只读</span></summary><div class="workbench-reference">编码器参考 <strong data-workbench-value="encoderRef">${angleText(references.actual.encoderDeg)}</strong> °</div><dl class="workbench-calibration">${[['实际舵机 ID',deviceId(id)],['参考位置 / counts',configuration(id)?.calibration.zeroCounts],['参考姿态 / °',configuration(id)?.calibration.referenceDeg],['机械方向',configuration(id)?.calibration.direction],['机械最小角 / °',configuration(id)?.calibration.minDeg],['机械最大角 / °',configuration(id)?.calibration.maxDeg]].map(([name,value]) => `<div><dt>${name}</dt><dd>${numberText(value)}</dd></div>`).join('')}</dl><p class="workbench-hint">当前配置草稿 · 实机未确认 · 演示 ticks 不推算关节角。<a href="#console/servos/parameters">前往参数与标定</a></p></details>
       <details class="workbench-details"><summary>索引与执行结果</summary><dl class="joint-index-list"><div><dt>显示序号</dt><dd>${joint.displayOrder}</dd></div><div><dt>物理运行时索引</dt><dd>${joint.runtimeIndex}</dd></div><div><dt>策略索引</dt><dd>${joint.policyIndex === null ? '无 · 嘴部独立控制' : joint.policyIndex}</dd></div></dl><p data-detail-result>${result ? statusText[result.status] + '：' + escape(result.reason) : '尚无样例检查结果；未发送设备命令。'}</p><p>关闭使能、停止序列与停止记录分别定义；release 不是停止或硬件急停。</p></details>
     </div>`;
   }
 
   function applySidebarLayout(grid, sidebar, button) {
     if (!grid || !sidebar || !button) return;
-    const collapsed = sidebarPreference ?? window.innerWidth <= 1120;
+    const collapsed = sidebarPreference ?? window.innerWidth <= 760;
     sidebar.hidden = collapsed;
     grid.classList.toggle('sidebar-collapsed', collapsed);
     button.setAttribute('aria-expanded', String(!collapsed));
@@ -186,11 +186,11 @@ window.JointConsole = (() => {
   }
 
   function rememberScroll() {
-    scrollPositions[currentMode] = document.querySelector('.joint-list-scroll')?.scrollTop || 0;
+    scrollPositions[currentMode] = document.querySelector('.coordination-board,.joint-list-scroll')?.scrollTop || 0;
   }
 
   function restoreScroll() {
-    const list = document.querySelector('.joint-list-scroll');
+    const list = document.querySelector('.coordination-board,.joint-list-scroll');
     if (list) list.scrollTop = scrollPositions[currentMode];
   }
 
@@ -221,6 +221,8 @@ window.JointConsole = (() => {
       if (checkbox) checkbox.checked = selected(id);
       const feedbackValue = rowElement.querySelector('[data-joint-feedback]');
       if (feedbackValue) feedbackValue.textContent = feedback.available ? numberText(feedback.value) : '—';
+      const primaryFeedback = rowElement.querySelector('[data-joint-primary-feedback]');
+      if (primaryFeedback) primaryFeedback.hidden = !feedback.available;
       const reference = rowElement.querySelector('[data-joint-reference-angle]');
       if (reference) reference.textContent = angleText(referenceAngles(feedback).actual.encoderDeg);
       const temperature = rowElement.querySelector('[data-joint-temperature]');
@@ -249,6 +251,16 @@ window.JointConsole = (() => {
       if (resultEmpty) resultEmpty.hidden = Boolean(result);
       rowElement.classList.toggle('selected', id === activeId);
       rowElement.querySelector('[data-joint]')?.setAttribute('aria-pressed', String(id === activeId));
+    }
+    const board = document.querySelector('.coordination-board');
+    if (board && board.dataset.selectedJoint !== String(activeId)) {
+      const row = board.querySelector(`[data-joint-row="${activeId}"]`);
+      if (row) {
+        const bounds = board.getBoundingClientRect(), selectedBounds = row.getBoundingClientRect();
+        if (selectedBounds.top < bounds.top) board.scrollTop += selectedBounds.top - bounds.top;
+        else if (selectedBounds.bottom > bounds.bottom) board.scrollTop += selectedBounds.bottom - bounds.bottom;
+      }
+      board.dataset.selectedJoint = String(activeId);
     }
     const count = document.querySelector('#joint-selection-count');
     if (count) count.textContent = `已选 ${snapshot.selectedIds.length} / 15`;
