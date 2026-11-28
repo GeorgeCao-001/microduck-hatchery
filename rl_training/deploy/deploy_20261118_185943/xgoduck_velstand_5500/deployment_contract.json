@@ -1,0 +1,253 @@
+{
+  "schema": "microduck-local-deployment/v1",
+  "task_id": "Mjlab-VelStand-Flat-XgoDuck",
+  "exported_at": "2026-11-18T11:04:34.163403+00:00",
+  "source": {
+    "checkpoint": "/home/renatus/microduck-sim-feetch-czq/logs/rsl_rl/xgoduck_velstand/2026-10-13_08-29-55_czq_xgoduck_tracking_refine_resume4000_4096env_6000iter_gpu1/model_5500.pt",
+    "iteration": 5500,
+    "checkpoint_sha256": "9f76544b297aa3854b641c9222077c415ad90d73d1638b9953a8bbd18f67bd40",
+    "effective_config_sha256": "63017360ee22bd190162935f9df18b37f2054f67b11de764fa24c1f43e0fa06c",
+    "run_id": "run-43a3199974a045448dc14ebab4eb9a17",
+    "training_state": "stopped"
+  },
+  "policy": {
+    "file": "policy.onnx",
+    "sha256": "a65196b3b86d34a65b68ff31f7162937e6dbf317ae2db4a8a3eea6057fe7af3b",
+    "input_name": "obs",
+    "output_name": "actions",
+    "input_shape": [
+      1,
+      61
+    ],
+    "output_shape": [
+      1,
+      14
+    ],
+    "dtype": "float32",
+    "normalization": "embedded_in_onnx_once",
+    "deterministic": true,
+    "teacher_runtime_required": false
+  },
+  "control_hz": 50.0,
+  "joint_names": [
+    "left_hip_yaw",
+    "left_hip_roll",
+    "left_hip_pitch",
+    "left_knee",
+    "left_ankle",
+    "neck_pitch",
+    "head_pitch",
+    "head_yaw",
+    "head_roll",
+    "right_hip_yaw",
+    "right_hip_roll",
+    "right_hip_pitch",
+    "right_knee",
+    "right_ankle"
+  ],
+  "default_joint_pos": [
+    0.0,
+    -0.0873,
+    -0.4188790204786391,
+    -0.0049,
+    0.4188790204786391,
+    0.3491,
+    0.3491,
+    0.0,
+    0.0,
+    0.0,
+    0.0873,
+    0.4188790204786391,
+    0.0049,
+    -0.4188790204786391
+  ],
+  "action_scale": 1.0,
+  "action_clip": null,
+  "action_mapping": "target_rad = default_joint_pos + action_scale * raw_action",
+  "previous_action": "previous raw_action, before adding HOME; initialize to zeros",
+  "observations": [
+    {
+      "name": "base_ang_vel",
+      "start": 0,
+      "stop": 3,
+      "meaning": "trunk/body-frame angular velocity, rad/s; align calibrated IMU to the training frame",
+      "training_function": "mjlab_microduck.tasks.mdp.base_ang_vel_imu_misaligned"
+    },
+    {
+      "name": "projected_gravity",
+      "start": 3,
+      "stop": 6,
+      "meaning": "unit downward gravity vector expressed in the same trunk/body frame; upright approximately [0,0,-1]",
+      "training_function": "mjlab_microduck.tasks.mdp.projected_gravity_imu_misaligned"
+    },
+    {
+      "name": "joint_pos",
+      "start": 6,
+      "stop": 20,
+      "meaning": "measured joint angles minus default_joint_pos, rad, in joint_names order",
+      "training_function": "mjlab.envs.mdp.observations.joint_pos_rel"
+    },
+    {
+      "name": "joint_vel",
+      "start": 20,
+      "stop": 34,
+      "meaning": "joint velocities minus default joint velocity (zero), rad/s, in joint_names order",
+      "training_function": "mjlab.envs.mdp.observations.joint_vel_rel"
+    },
+    {
+      "name": "actions",
+      "start": 34,
+      "stop": 48,
+      "meaning": "previous raw deterministic actor output, before HOME addition and servo conversion; zero at initialization",
+      "training_function": "mjlab.envs.mdp.observations.last_action"
+    },
+    {
+      "name": "command",
+      "start": 48,
+      "stop": 51,
+      "meaning": "task-specific twist/flag encoding below",
+      "training_function": "mjlab.envs.mdp.observations.generated_commands"
+    },
+    {
+      "name": "head_command",
+      "start": 51,
+      "stop": 55,
+      "meaning": "neck_pitch, head_pitch, head_yaw, head_roll command offsets in rad; default all zero",
+      "training_function": "mjlab.envs.mdp.observations.generated_commands"
+    },
+    {
+      "name": "body_command",
+      "start": 55,
+      "stop": 61,
+      "meaning": "body pose command x,y,z,roll,pitch,yaw; sitstand always six zeros; mixed default six zeros",
+      "training_function": "mjlab.envs.mdp.observations.generated_commands"
+    }
+  ],
+  "command": {
+    "encoding": "body_velocity",
+    "idle": [
+      0,
+      0,
+      0
+    ],
+    "twist": [
+      "vx_body_m_s",
+      "vy_body_m_s",
+      "yaw_rate_rad_s"
+    ],
+    "head_default": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "body_default": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "training_ranges": {
+      "ang_vel_z": [
+        -1.0,
+        1.0
+      ],
+      "heading": [
+        -3.141592653589793,
+        3.141592653589793
+      ],
+      "lin_vel_x": [
+        -0.4,
+        0.4
+      ],
+      "lin_vel_y": [
+        -0.3,
+        0.3
+      ]
+    },
+    "recovery": "same actor, no separate recovery flag or teacher process required"
+  },
+  "actuator_training_config": {
+    "armature": null,
+    "delay_hold_prob": 0.0,
+    "delay_max_lag": 6,
+    "delay_min_lag": 3,
+    "delay_per_env_phase": true,
+    "delay_update_period": 0,
+    "frictionloss": null,
+    "json_path": "/home/renatus/microduck-sim-feetch-czq/src/mjlab_microduck/robot/xgoduck/params/1910_m6.json",
+    "kp_fw": 5.0,
+    "model": null,
+    "motor_name": null,
+    "stiff_frictionloss": true,
+    "target_names_expr": [
+      "^(?!passive_).*"
+    ],
+    "transmission_type": "joint",
+    "vin": null,
+    "vin_drop_gain_range": [
+      0.0,
+      0.2
+    ],
+    "vin_min": 7.0,
+    "vin_range": [
+      7.4,
+      8.0
+    ],
+    "viscous_damping": null
+  },
+  "actuator_model": {
+    "parameter_path": "/home/renatus/microduck-sim-feetch-czq/src/mjlab_microduck/robot/xgoduck/params/1910_m6.json",
+    "parameters": {
+      "R": 4.910191564179625,
+      "actuator": "sts3215",
+      "alpha": 1.5220506664931566,
+      "armature": 0.0017819049974475338,
+      "command_delay": 0.006005265953265889,
+      "dtheta_stribeck": 0.946465692532126,
+      "error_gain_ratio": 1.321738701681577,
+      "friction_base": 0.015803365327573492,
+      "friction_stribeck": 0.009590058942953754,
+      "friction_viscous": 0.0003101648214055195,
+      "kt": 0.6237611235393989,
+      "load_friction_external": 0.15822186020023804,
+      "load_friction_external_quad": 0.0008854091803780388,
+      "load_friction_external_stribeck": 0.07862542939514451,
+      "load_friction_motor": 0.06851344455161522,
+      "load_friction_motor_quad": 0.001967982142115035,
+      "load_friction_motor_stribeck": 0.12202539397513879,
+      "max_velocity": 100.0,
+      "model": "m6",
+      "q_offset": 0.032748109622048015
+    },
+    "sha256": "ef2d51adfb1cc0831b9b02ca19aa9176fceecdf725148d084378d7d9a64afceb",
+    "source_commit": "326d77a1122870bdefa2c36403937502c958e69c"
+  },
+  "validation": {
+    "onnx_checker": "passed",
+    "cpu_execution": "passed",
+    "input_shape": [
+      1,
+      61
+    ],
+    "output_shape": [
+      1,
+      14
+    ],
+    "comparison_samples": 64,
+    "pytorch_actor_strict_load": true,
+    "normalizer_state_keys": [
+      "obs_normalizer._mean",
+      "obs_normalizer._var",
+      "obs_normalizer._std",
+      "obs_normalizer.count"
+    ],
+    "max_absolute_error": 9.5367431640625e-07,
+    "atol": 1e-05,
+    "rtol": 0.0001,
+    "simulation_rollout_performed": false,
+    "hardware_test_performed": false
+  }
+}

@@ -1,0 +1,849 @@
+{
+  "created_date": "2026-10-10",
+  "workspace": "/home/renatus/microduck-sim-feetch-czq",
+  "base_workspace": "/home/renatus/microduck-sim-clean-czq",
+  "base_declared_snapshot": "29e887e (as recorded in CLEAN_WORKSPACE.md; source workspace has no .git)",
+  "upstream_repository": "https://github.com/LuwuDynamics/xgoduck_rl",
+  "upstream_commit": "326d77a1122870bdefa2c36403937502c958e69c",
+  "task_id": "Mjlab-Velocity-Flat-XgoDuck",
+  "local_adaptations": [
+    "single workspace task registry, removing other automatically registered entries in the current process",
+    "flat-only factory extracted from upstream registry",
+    "shared launcher and /tmp smoke helper"
+  ],
+  "copied_base_files_sha256": {
+    "src/mjlab_microduck/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/mjlab_microduck/actuator/__init__.py": "181bfbec32115818720695915322f6e2c860fe87767570662a029f8e2d01f12d",
+    "src/mjlab_microduck/export.py": "ef4d851eee70ce0d1c896a0be14fd4a936a0d17e83649dfd572a5282ffcdf5b9",
+    "src/mjlab_microduck/hf_jobs.py": "792f28edf4607ab25670fb4e0c70eb8e1f865fba8094c5c125140e0d1f151816",
+    "src/mjlab_microduck/publish/__init__.py": "7768b41714b565cc97b5553a170b5d95cf17abafe6baa0f9a4be0b7e8cfec7bf",
+    "src/mjlab_microduck/publish/cli.py": "c89852eee96dc6267c8f3e18c0aff4a888edc650c06766be814b3c82b76c1b09",
+    "src/mjlab_microduck/publish/manifest.py": "dac0fd08c98882c2460d4167a823357c68651971376da83e951f9e0eaec471d6",
+    "src/mjlab_microduck/robot/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/mjlab_microduck/robot/microduck/add_backlash.py": "805a17ba4ad60f7a2ba20ff90879ad93a6db66013150c5ad9be3d31bc7b4252c",
+    "src/mjlab_microduck/robot/microduck/additional.xml": "958010af8e09a2ac7a79797d1aead327435e5201b3c4df0f2f7220f3c2c42941",
+    "src/mjlab_microduck/robot/microduck/allcollisions_contacts.xml": "8a5bd59e09c6469fa99036bb6cfa6e31972c363bb4ed065bec22f0eb465d6f16",
+    "src/mjlab_microduck/robot/microduck/apartment.xml": "a0d4503d3e086c1638a63aa0394efc9cd7276653c96cee38900f2f2540db3928",
+    "src/mjlab_microduck/robot/microduck/assets/ankle_l_v1.part": "f074c5b5cc3273d46142f382820b4446206c0c08e81a13104b61d8c07f4be75c",
+    "src/mjlab_microduck/robot/microduck/assets/ankle_l_v1.stl": "cf4407956caf05b2e9bb2c75764fa365d217f44efb5d365ed18ccfa62db3436f",
+    "src/mjlab_microduck/robot/microduck/assets/ankle_left.part": "29dfeff917970b424cdb166b388be6f9ef03cd78e07d80f757a807abf9878866",
+    "src/mjlab_microduck/robot/microduck/assets/ankle_left.stl": "2ec1bd89205b407efebaa9a8898ad9fea741389d87b80ecc5c96b21d1668119e",
+    "src/mjlab_microduck/robot/microduck/assets/ankle_r_v1.part": "a64063150d4f0c99eb124c2e7c091d2f78565a9db2467d506d5d81fde6d512cf",
+    "src/mjlab_microduck/robot/microduck/assets/ankle_r_v1.stl": "0ddd5d3135cde74bddbfbaf6469f50ac02ba44681b796853a052bf0d23751d1d",
+    "src/mjlab_microduck/robot/microduck/assets/ankle_right.part": "8591240d8c0329cad47b5eedc5efa5e8782fee250e41caa484308a1e776734f1",
+    "src/mjlab_microduck/robot/microduck/assets/ankle_right.stl": "f83f388ae00787415e76b8ecaab769f08f25b8c4e90c1937ff0fc4d68d81722e",
+    "src/mjlab_microduck/robot/microduck/assets/banana_pcb_locker.part": "88c2298109f8a3539a6814c50a68289332b389c0a98cb63129f3dfba3b72e0d0",
+    "src/mjlab_microduck/robot/microduck/assets/banana_pcb_locker.stl": "42ddde9d01bf5d91f88b99847017f14d97d2537ee27383c6d41dd8bf30a51134",
+    "src/mjlab_microduck/robot/microduck/assets/bearing_roll.part": "fd7c1e7a77a318e8c4dd4b342228a3aff35857f010ada545105040ff64a97de7",
+    "src/mjlab_microduck/robot/microduck/assets/bearing_roll.stl": "b5603a64b2d965ad75ea847767b5798130852e12a658fde7b5068fc457e2adcc",
+    "src/mjlab_microduck/robot/microduck/assets/bottom_head_shell.part": "a0dd8d96c6c0d19153dfd01709b642c929457affc8420bfa4248cc57b1bbae47",
+    "src/mjlab_microduck/robot/microduck/assets/bottom_head_shell.stl": "1820f7cf96646b0fc0c431f07da87b91b13111bfa9857ab1bf2b1fc3388f8da2",
+    "src/mjlab_microduck/robot/microduck/assets/elec_rpi_robot_hat_pcb.part": "1ef13cd35c7eae75e5609f2d0773c698bedefa566d0e7de915f9b61d599d974f",
+    "src/mjlab_microduck/robot/microduck/assets/elec_rpi_robot_hat_pcb.stl": "1a61582759d82b5b4df9b7d11099bf1bb3944fc77e6b74d3237adf24dd5d03d7",
+    "src/mjlab_microduck/robot/microduck/assets/face_part.part": "11c225acb4aae06b51850ade1f542a0c8fc2f3916cab592b78735eea2a72f11c",
+    "src/mjlab_microduck/robot/microduck/assets/face_part.stl": "d0e89a173e7bdc8038c4d413f458140d8f42f1a2f098f67a887c2388eff31718",
+    "src/mjlab_microduck/robot/microduck/assets/foot_left.part": "b5248b01d15c33316545773b4f2e892bb1a19625db67049ef6c1078e20096703",
+    "src/mjlab_microduck/robot/microduck/assets/foot_left.stl": "a1f5d43456d0f522bd60870153795f1e8112c1adf9b8b4373b59608d9545c044",
+    "src/mjlab_microduck/robot/microduck/assets/foot_right.part": "315d6ce39a4061f8c163e805d1555f4b140800f27f4a2394095571f43ffc9a08",
+    "src/mjlab_microduck/robot/microduck/assets/foot_right.stl": "54f97fa1f0e0e611d31329df9f3c3b17ffcca2d695c579d1d32cbe99e8a6c7ef",
+    "src/mjlab_microduck/robot/microduck/assets/hip_l.part": "0d07654fd3ef9a3ddb7b071362379fab813e87acb814843ebc90b9df3f3933cd",
+    "src/mjlab_microduck/robot/microduck/assets/hip_l.stl": "e175896932d76dc7648cf939aa39cb7b1d188b783d91745adb9a4cec65e9052c",
+    "src/mjlab_microduck/robot/microduck/assets/jaw.part": "257d1617ee2211e2724c3716523af391650711a1cc982209397b893aed9029ee",
+    "src/mjlab_microduck/robot/microduck/assets/jaw.stl": "45cdbd319a4583095d8daa0db07dee726522a743d59acb82d27d82ded500a1cf",
+    "src/mjlab_microduck/robot/microduck/assets/jaw_soft.part": "faa573ca64c9a98c65bd6288db990a0fa4d87ec2c8b52322dece28cd8f901faf",
+    "src/mjlab_microduck/robot/microduck/assets/jaw_soft.stl": "2d2ade4e86df4b37ce313bb9b96023109dd04bab39dba08b154e76d332fbce2e",
+    "src/mjlab_microduck/robot/microduck/assets/left_shell.part": "5f54088d4a0405eb667330f7ff0cdb0010ae48eaec47849b93cb31e0ec60234f",
+    "src/mjlab_microduck/robot/microduck/assets/left_shell.stl": "2abde8e2b79c9b011cdb11957c67ab4287b45d7301affd4235ab81141118e331",
+    "src/mjlab_microduck/robot/microduck/assets/leg.part": "a4cea64f7e43c6a3de2e0150b192d5177b1c96ed578560717a85420db483130b",
+    "src/mjlab_microduck/robot/microduck/assets/leg.stl": "9a91cc1ae31ecd9e0c1ba93f3bb2ad8a12e29bff24ec27d1ac66c0c3037d9fcf",
+    "src/mjlab_microduck/robot/microduck/assets/lens.part": "bd62583c7184c9d0cdadc25664b5d827dbde821b4695c58e8279517b40866854",
+    "src/mjlab_microduck/robot/microduck/assets/lens.stl": "b1c717432ff7666398de58adec6a1b7e03a7e45aa155dbfe27a6152ef19663e5",
+    "src/mjlab_microduck/robot/microduck/assets/m12_lens_holder.part": "a0a87aeb786c48c33a518b4dd7fed0b89def972dd049c14e61ea79efc4e76b11",
+    "src/mjlab_microduck/robot/microduck/assets/m12_lens_holder.stl": "031d5ffaf6247328cf6d020f6b6695ffb3f8d3f22cf923b85811351d89ecfd7c",
+    "src/mjlab_microduck/robot/microduck/assets/motor_support.part": "36335b45277d021772415ef85398cb3636699b2d462c452dfb480b28bb68b516",
+    "src/mjlab_microduck/robot/microduck/assets/motor_support.stl": "ce0aa5bef82c7474512d302568c341b9769b3005e0bdb91a19c2eaaba6dad480",
+    "src/mjlab_microduck/robot/microduck/assets/neck.part": "d80b9eb1be66d63a80e6d970f8c3ce1b9ff202590e8b52d421ba3d0402c39fda",
+    "src/mjlab_microduck/robot/microduck/assets/neck.stl": "b6e86b886153be8a8a776c1cb219c074ee9e89c8bd431117662a2d9e504d7cb5",
+    "src/mjlab_microduck/robot/microduck/assets/neck_pitch.part": "2eacfc6f3cd00271117bf60e2c804d36199514fceefcbf779d5a69e3fa9d9fb0",
+    "src/mjlab_microduck/robot/microduck/assets/neck_pitch.stl": "a685ce65348ae4d0d49417c69a7a8871f8bbd54a6e3419362be9c334abd5d2ae",
+    "src/mjlab_microduck/robot/microduck/assets/noenoeil.part": "a3efe21844d8356f9830e4208157d4708694596065e407feb74ed655fd80789a",
+    "src/mjlab_microduck/robot/microduck/assets/noenoeil.stl": "e1167b3d5ad7fbbe6e63296bcd0c6b61556611e6bc1367b15ecfd27e3abb72f5",
+    "src/mjlab_microduck/robot/microduck/assets/np_f970.part": "ef948d20413ed2e3e463041583755360f37dfb9189d1e13cf84048ff39a35c67",
+    "src/mjlab_microduck/robot/microduck/assets/np_f970.stl": "0e55a48281331b3b7b1a363d2e93b6012f37c52045b6dc922a149ca7c1b38388",
+    "src/mjlab_microduck/robot/microduck/assets/pcb__raspberry_pi_zero_2_w.part": "d940276bbba2831fa6ce6f512e090456b1247efbe87e882f26719075dd87aa1b",
+    "src/mjlab_microduck/robot/microduck/assets/pcb__raspberry_pi_zero_2_w.stl": "802cc66fc5447c67fc642d1339e55160df10f2ad04a65efd130e35fb7b2d3c90",
+    "src/mjlab_microduck/robot/microduck/assets/power_support.part": "9a82260d06d2e00976f2e4e916c4d4782b0a23679d07ee759ae8f9f182e3540b",
+    "src/mjlab_microduck/robot/microduck/assets/power_support.stl": "ee45e397d3f3422f34940a4b61156c3c11c7e8c2b240451ce5f9ddd1622a130e",
+    "src/mjlab_microduck/robot/microduck/assets/right_shell.part": "cbc6cb2889db13fa9a283fc29d275c47e50207ffa0616c8498a6addc38621fd1",
+    "src/mjlab_microduck/robot/microduck/assets/right_shell.stl": "3efba3e193cc6aa49d49a9c92cdded0504917397c9e2c5b8fe002a958e2f2d2b",
+    "src/mjlab_microduck/robot/microduck/assets/rim.part": "96648c282219239d1c1bba14c3d81949618759983674c15449776cb40d41c177",
+    "src/mjlab_microduck/robot/microduck/assets/rim.stl": "b3c9cc8ea50a1406d289060dc007894e009471f15b59baf443a5545bfc242c6f",
+    "src/mjlab_microduck/robot/microduck/assets/roller_blade.part": "add40a287e5f06d0fa704fc74795b7221940519653002aafa01e5e69accc9238",
+    "src/mjlab_microduck/robot/microduck/assets/roller_blade.stl": "cbdc755394d5046640db6045dd241921654ec17a313db9de8e851c14b918472f",
+    "src/mjlab_microduck/robot/microduck/assets/seeed_bearing__configuration__22x16x4.part": "5104963cc7ca63d44762ca762227f0528217d02d692a0ae9b1f397ba8c33a257",
+    "src/mjlab_microduck/robot/microduck/assets/seeed_bearing__configuration__22x16x4.stl": "295ee68ed9766c91fe06d3a2a49d39f7c2f56cc943395d293afdeb013123435e",
+    "src/mjlab_microduck/robot/microduck/assets/seeed_bearing__configuration_default.part": "7bcd749ad222a1f10049e2511cc083766747b23aa9dd4746c8311c4cfcc84dd9",
+    "src/mjlab_microduck/robot/microduck/assets/seeed_bearing__configuration_default.stl": "e815f3483a2e7b80844f3c0938a47e53db38b12faed9b2d364414c19e4322da4",
+    "src/mjlab_microduck/robot/microduck/assets/soft_mouth_top.part": "4bfa1f8ace9b9000ff76f2fd34e9cef278e6635b871c3291cb45e2e02e5fac4a",
+    "src/mjlab_microduck/robot/microduck/assets/soft_mouth_top.stl": "3c2b52b0b6e2ce944a1e1b5a0838e1216be1ad3a34c8cdf91be186e634aec57b",
+    "src/mjlab_microduck/robot/microduck/assets/sole_left.part": "b8ff505c92bfa8e89a9eb6db750dfe139fe8bb6606c532bc01d89f6088f619dc",
+    "src/mjlab_microduck/robot/microduck/assets/sole_left.stl": "e028c8b09fecd4cb354d042bf7fd95a1a1bc2d524d760d62137fa8d74093fc23",
+    "src/mjlab_microduck/robot/microduck/assets/sole_right.part": "62a129727a8d780a14099817444e62ad6b536ac2c8239774dab9dabaf50a3f05",
+    "src/mjlab_microduck/robot/microduck/assets/sole_right.stl": "3f5068872f3add10eb967327651445bdfca635f5a8a01befa0ef05e462b72b4c",
+    "src/mjlab_microduck/robot/microduck/assets/speaker.part": "9850f9fcdb8f3138f976ac822a0e2774439623345f131056c7d7ec98d3078592",
+    "src/mjlab_microduck/robot/microduck/assets/speaker.stl": "75a35f9bcf94cd8e52f99b3fd6ae667b48f52503f9075ee2f699eebe8e7b3ddf",
+    "src/mjlab_microduck/robot/microduck/assets/tire.part": "4efa94edfa0848c7eaada2624404f9b202467b6c646d1d8688fb511a4d8f878e",
+    "src/mjlab_microduck/robot/microduck/assets/tire.stl": "8aa460566e99afcccccd5c0507c883d3f6d1901e28ddd492cf0c7edc41067b54",
+    "src/mjlab_microduck/robot/microduck/assets/top_head_shell.part": "47b4394f5cc1fdc36861fe916be8a11aa3049760d4e563120588cc6cf3ab6cd6",
+    "src/mjlab_microduck/robot/microduck/assets/top_head_shell.stl": "6d01f396f514c9d2185cf6b8250b1d8382ac3fa0702eb525bcb284f706196291",
+    "src/mjlab_microduck/robot/microduck/assets/trunk_base.part": "3b459735741f8e0a9fab171ecd744c607999322228d045e6623282aa9eed3e9f",
+    "src/mjlab_microduck/robot/microduck/assets/trunk_base.stl": "aa4f853ae555a8b765e585ce4519c0bbff325ce298ec15a1437792c52a0beac1",
+    "src/mjlab_microduck/robot/microduck/assets/upper_leg_left.part": "61414442f6766fd7aaadd64d29e37c74d4f19de6d7e93153c43559382d24f497",
+    "src/mjlab_microduck/robot/microduck/assets/upper_leg_left.stl": "8cb1c12dfa6d366a318bb1ec16f585427b9a185afeb7738d0a6f41f5db46a07d",
+    "src/mjlab_microduck/robot/microduck/assets/upper_leg_right.part": "33ae62db8087c1c15213fcde56329240d0bd9b70c9919a085ba8705815037383",
+    "src/mjlab_microduck/robot/microduck/assets/upper_leg_right.stl": "5caf996cc3e151b01f393cdc6a6a6a940c1d86179d8b7c7f5f85cf1f1ac2fb63",
+    "src/mjlab_microduck/robot/microduck/assets/upper_leg_rigidity_plate.part": "9abdfc1874da369ed5953a32e8481242929da69b96461e6f42242288a5baa2e8",
+    "src/mjlab_microduck/robot/microduck/assets/upper_leg_rigidity_plate.stl": "231b3e5f1e24d146d735dc158cbcfec0c95a0d0ca8c500f61f04d15d0b665652",
+    "src/mjlab_microduck/robot/microduck/assets/xl330.part": "e611f8ad4068acadd8ef0ababd355bb8597becb7eddd1ba206df6bbd539624fd",
+    "src/mjlab_microduck/robot/microduck/assets/xl330.stl": "96238ed0d020ce0009cf1a5aa4b6926176c800840318ee65e4375be2298d2744",
+    "src/mjlab_microduck/robot/microduck/assets/yaw2roll.part": "bc0bd3f0c6551bf5eb35acc14b69fce0bbc0d335bf83026b18609f2c0c570d1b",
+    "src/mjlab_microduck/robot/microduck/assets/yaw2roll.stl": "6c8f193ec7cb40be0f48eeb5fba81bce2c87f12e1aab3f77f1bc4981386e1495",
+    "src/mjlab_microduck/robot/microduck/assets/yaw_roll_motion.part": "4189857fe1b3b8565b2654c3f7294f642ddf20732aad0f25dd93977ab7ffe277",
+    "src/mjlab_microduck/robot/microduck/assets/yaw_roll_motion.stl": "b0c9902dee19f06cdb7fa930292e0e1c91e2dc59baa971211495b58ff76c3c60",
+    "src/mjlab_microduck/robot/microduck/ball.xml": "54a455bf454a9b6167655381df91593bbca86695d8d71e29fb6af69454c7c865",
+    "src/mjlab_microduck/robot/microduck/config_mjcf_allcollisions.json": "a557bb21f6e38389450d448a02eb1b13ab7a679179e17e283d1fe79988ac9d9b",
+    "src/mjlab_microduck/robot/microduck/config_mjcf_groundcontact.json": "6e9d1efffa574f2f09ba40ae63e236d7bd8b7900b9d65c78231751d72b22f962",
+    "src/mjlab_microduck/robot/microduck/config_mjcf_groundcontact_backlash.json": "fd6e89d562d0ca92cb1e789ed273d14ceecbd95198c79da3ca2690e8e62ab204",
+    "src/mjlab_microduck/robot/microduck/config_mjcf_groundcontact_rollers.json": "7b3d837a2b15b92ff02a53cce3936f6b6871ef4cbf823c2b386be8cad4eae7af",
+    "src/mjlab_microduck/robot/microduck/config_mjcf_groundcontact_rollers_backlash.json": "9af2931a67955be82e76a2ee2fb9ca554c3e8cf87f964b2b770e1389c10382ff",
+    "src/mjlab_microduck/robot/microduck/config_mjcf_walk.json": "31fdf5bd061170fb41729b3a82a7780e772121ec566625c5a6bf849b890b31f9",
+    "src/mjlab_microduck/robot/microduck/config_mjcf_walk_backlash.json": "1f662b54138c30b135a451e1765da34045b6330bcb7c573d2719c51ef5f564a0",
+    "src/mjlab_microduck/robot/microduck/joints_properties.xml": "6a4481a9279ffd92139479e67515df7b3510799ceb648c18fde0d58c300eae86",
+    "src/mjlab_microduck/robot/microduck/robot_allcollisions.xml": "ec9d2f731596cfc847a7fc3898ef8b5e67a548928abc23216537f1da8af2729c",
+    "src/mjlab_microduck/robot/microduck/robot_groundcontact.xml": "99d23867e46e9d4748ff1398016b850f09fb6cf02a558c0272743b39ce3acf15",
+    "src/mjlab_microduck/robot/microduck/robot_groundcontact_backlash.xml": "8ddae05f00d321945220c632cca13445287c94fdbc1654573142347a5ac87d59",
+    "src/mjlab_microduck/robot/microduck/robot_groundcontact_rollers.xml": "e410e74978511fa2efdc9dcbe1488964c0c149ecca568a59dc73ef7f8844bf8b",
+    "src/mjlab_microduck/robot/microduck/robot_groundcontact_rollers_backlash.xml": "400fe547140354899774f72634a66fc446a96ab317e894c2a6fac5aa706a9967",
+    "src/mjlab_microduck/robot/microduck/robot_walk.xml": "80fc4424ed71e430ec4919110dfdb5c714dc1c4e1138e1832a16865cf31eb8c8",
+    "src/mjlab_microduck/robot/microduck/robot_walk_backlash.xml": "8c2f271948cf06a3c5720c48abaac35b909c53fcfc6f5c3d2cef15f732da74e9",
+    "src/mjlab_microduck/robot/microduck/scene.xml": "9a85461121ba8273083c482c166f27e143ca386993b3ec8f8d97eb09aa257d31",
+    "src/mjlab_microduck/robot/microduck/scene_allcollisions.xml": "0d2f58227a3e1c4caae4e847a368ae83516d0f398f428c4e96737b67dd894ef1",
+    "src/mjlab_microduck/robot/microduck/scene_apartment.xml": "f89da842d8972db257cb9a1a7c1804e21e1d0c01cc3388d6de6ac6fa1060f6e2",
+    "src/mjlab_microduck/robot/microduck/scene_backlash.xml": "2e8abed8258c0299859ca5403e44013da241f494065ed5bf184302923bd03c7d",
+    "src/mjlab_microduck/robot/microduck/scene_ball.xml": "3a6e69457fe68af692823c46da9e081021e3bf4be6c5381018446762acd20265",
+    "src/mjlab_microduck/robot/microduck/scene_rollers.xml": "9029044d5b605882c7f10b52b9bf90c9d5572fb25d79033d0d04026a269375ac",
+    "src/mjlab_microduck/robot/microduck/scene_walk.xml": "6e23146c1a5025473b55ec94cbe37b08104ca388b7eb005ea277f8230736c8be",
+    "src/mjlab_microduck/robot/microduck/scene_walk_backlash.xml": "bf71c93e90f5a70890f6f76f79f8ba25191cf7ef0a8de47b1dd24f629449150b",
+    "src/mjlab_microduck/robot/microduck/sensors.xml": "47854a0ab18261f069553e1572e0c329c4f39e4557dbdada71e0dc62af14ee20",
+    "src/mjlab_microduck/robot/microduck_constants.py": "1b741537d1e67615e5094d4330802db74f9621cee05d6bd7a5ac734cace78099",
+    "src/mjlab_microduck/robot/testbench_constants.py": "bf5e95376131471443e1daddf5abb0bc6326bc6b5c49bfb352774bcc6b011b9f",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/arm.part": "081b71065888ab6ccb90b601e21438a115d748a19164d0d1d0ac19fffbb3bbef",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/arm.stl": "2b5adeff9acddca7ca3f14ca502687bdccb0d5718ca5eee5ea8e0b7b92fe460e",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/axis.part": "e50bc0c3d0d0efc2c0389db3da6614b38d1ac3d63b586bd0c419c097be35a6d3",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/axis.stl": "435cdf37cd5cfd9cc7ce1202fcf075aebabffbf6cf1249a8e8d3a93d6350b244",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/bench_holder.part": "e54085f77346853620ce55bf8bac6c6ba1e5569bda857edf851890605ec96327",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/bench_holder.stl": "3a46df8b07b5b7eda4a0f68642cc90e4a557cb3f8678e49a2508b9225a26cba1",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/part_1.part": "e49e473f52d3f72fd8dcdffa16bece1dd019ecba220721a5c03fd42986901367",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/part_1.stl": "2b5adeff9acddca7ca3f14ca502687bdccb0d5718ca5eee5ea8e0b7b92fe460e",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/part_2.part": "b0c87058dda6e65b78ce252b0da49cc77f4e7101d6d9a1be1cfcff4ff8293208",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/part_2.stl": "6f57229eb624849885294536527402ebd6a2e4933e086ad80eda1604d3fbec0c",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/part_3.part": "f8021a43202b3a5b3af40455f4790a1fa85695ddec8dd38fb1ea8d6970a9bb30",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/part_3.stl": "3a46df8b07b5b7eda4a0f68642cc90e4a557cb3f8678e49a2508b9225a26cba1",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/part_4.part": "7bc00fb470725890737598e59ee990a2bb82c242994f671d92b3fa597e4234d5",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/part_4.stl": "4e5b08e92d99bb9fa2d0f4b00f9c1f25b98092f1594e9735c38caef76a4475a7",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/part_5.part": "e650c96517ea0fc724fc6042043a7fa9bcba94faa26f9d5cdfcc0fc4b519e930",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/part_5.stl": "435cdf37cd5cfd9cc7ce1202fcf075aebabffbf6cf1249a8e8d3a93d6350b244",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/spacer.part": "55d9bfc8ab9583b8f9967762d2e79821f27bdfe539790ac69968058b25fd4bbc",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/spacer.stl": "6f57229eb624849885294536527402ebd6a2e4933e086ad80eda1604d3fbec0c",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/weight.part": "612e03a44dc3d61747e6504a9df7b927117503dfeeba38fe132ca697870c2164",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/weight.stl": "4e5b08e92d99bb9fa2d0f4b00f9c1f25b98092f1594e9735c38caef76a4475a7",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/xl330.part": "e1e95b797098ec0e855db86c7d316b689dd04445d838c92a2bfc8d6a624efa50",
+    "src/mjlab_microduck/robot/xl330_test_bench/assets/xl330.stl": "c9f6bf7dd9d8b307a4174b40ff12517b3ea470e5535319a5b7dcce4ba52cdfe1",
+    "src/mjlab_microduck/robot/xl330_test_bench/config.json": "c66518cd6fade3bbe881be0ab9b6e1ac395ddfb41a9b3ce5b39dfdf58e3a0210",
+    "src/mjlab_microduck/robot/xl330_test_bench/joints_properties.xml": "5204d854ca41a08b752be733acc7abe238c279f6525cbf2c532792446b187458",
+    "src/mjlab_microduck/robot/xl330_test_bench/scene.xml": "711f1503b4cee29270f206bd538de38fbd9df18cb2c12ff6a012061fadce247c",
+    "src/mjlab_microduck/robot/xl330_test_bench/xl330_test_bench.xml": "b189f8c9d97b1e8fd11a67e8270f379042f863bca24d3af03970194c5e3451f2",
+    "src/mjlab_microduck/sim/__init__.py": "f13d4940266b9579529074bc60426353ed8fc6f49bf8f480691d30e8e4276e22",
+    "src/mjlab_microduck/sim/body_server.py": "83f6d71549fe6f4e897536aeb6bca2501ea6b68846d548aea23388654059ff82",
+    "src/mjlab_microduck/sim/tof.py": "2d8cf04c127f0cf923f1de362cd81e7a2b62b79ba1abfbd280dee2c723d87da5",
+    "src/mjlab_microduck/tasks/backlash.py": "35598c2a3db496527fb8835269b4e0ac0eddcc86e683a7af447933c7281d0e22",
+    "src/mjlab_microduck/tasks/mdp.py": "9397c57406469582cb97456f7aa8160e598df799568e9abdaade9bd5c42e3929",
+    "src/mjlab_microduck/tasks/microduck_ball_kick_env_cfg.py": "313180628c0d0364ea6d0f1843e7e3e10b76585491b90b0c1f0e301d9e5fd30c",
+    "src/mjlab_microduck/tasks/microduck_ground_pick_env_cfg.py": "9b68951e2c84fdccb5894701efa97e060438eb56c956a34c65e844ba3fa6185e",
+    "src/mjlab_microduck/tasks/microduck_roller_crouch_env_cfg.py": "745142fab9ffc4c43a6b7d367d6be37f5675f5fbf255ac4341a9e2a21a4062ee",
+    "src/mjlab_microduck/tasks/microduck_roller_slope_env_cfg.py": "92738df650e3527c8cbe194169f60fb2a232933b1eabbbaf7d4b7d2aa67e2b42",
+    "src/mjlab_microduck/tasks/microduck_roller_standup_env_cfg.py": "146e417c082823039b87d2ff350e96e84007df80c268d53984d7c160f25cdeee",
+    "src/mjlab_microduck/tasks/microduck_roulade_env_cfg.py": "5e923d9ba69946228062c72102fe2b97bce02b9fd6f52c2418a42bbd4f919b42",
+    "src/mjlab_microduck/tasks/microduck_sitstand_env_cfg.py": "4cb26df53b53beea7e98f995a13dfe3de31c8c0f46b963818a6e337c4a256ac2",
+    "src/mjlab_microduck/tasks/microduck_spin_env_cfg.py": "ba85e26407a29a208f871aa229bb2c7971eca6087f0740e7de6f898adbc5b395",
+    "src/mjlab_microduck/tasks/microduck_standup_env_cfg.py": "b20b8f3fac5a374dd602f371f0b500955b4dbcb4d3f7330bddfa15b327826873",
+    "src/mjlab_microduck/tasks/microduck_velocity_env_cfg.py": "555e490832f5b6c9e7eae5a042397cb53521b85e2d8016cb06f667e7cc01a3a3",
+    "src/mjlab_microduck/tasks/microduck_velocity_rollers_env_cfg.py": "53567a5ed91b4c70166b57c79fc31917fdcf41287128aff12d3b9ff678f4c38c",
+    "src/mjlab_microduck/tasks/microduck_velocity_swizzle_env_cfg.py": "75197c956afd77586f60e4b773033ace15e088179bb5912a88328862b0a10f49",
+    "src/mjlab_microduck/tasks/microduck_velstand_env_cfg.py": "0ccb20f3334d47afcb59dcdb9cda54fdd417b86f535fec8c73f5db6fe0d1c666",
+    "src/mjlab_microduck/tasks/slope_terrain.py": "1ce48eef8b4bd82cde94d7c9f50f19d2992f4dc8d3b5b5d314b7381bc572b8a0",
+    "src/mjlab_microduck/tasks/symmetry.py": "e37980389773f2f87b8f376df449af4d70e0c983744459f9a35a3ee7b686186b",
+    "src/mjlab_microduck/tasks/testbench_env_cfg.py": "d254218ca3f491e52d471ad033ebd1cb39a339f1f21394ea55e2bec4f3dc2776",
+    "src/mjlab_microduck/train_cli.py": "6c1e118d2bf65f86f6b932dd41b4ddff2a20a0633194a03072f700c7bfa8e372",
+    "src/mjlab_microduck/train_hook.py": "db1bcbceadd41d65077983eaadcb89dee146dc14ea9c9cc3df9d29c1cba20db5"
+  },
+  "copied_upstream_files_sha256": {
+    "src/mjlab_microduck/actuator/friction_dr_bam.py": "258c2c769f397e4da25c60ce69dd33cdc6fbd1ea715e9b09715d806ce30bb96b",
+    "src/mjlab_microduck/play_hook.py": "48201663dfe90fbee577eff9c46e48a1b29516a8d677ba9406b620533807541c",
+    "src/mjlab_microduck/robot/xgoduck/assets/head_pitch.stl": "aef526ce7a58f65e4efca3f6c4a0abcd6b4a2e54a51b3949502d325472fdfcb1",
+    "src/mjlab_microduck/robot/xgoduck/assets/head_roll.stl": "dcbe8ae093a842399e94eecc6f41a533575df9e8367f26690d737a9d38f8b327",
+    "src/mjlab_microduck/robot/xgoduck/assets/head_yaw.stl": "a509eadd3172b79826b635bdb1b239b567b71f1fcf6c665eb9d2d3fc455cebe1",
+    "src/mjlab_microduck/robot/xgoduck/assets/left_ankle.stl": "305c7e2900136c4d3e525ebdde4dd8b64c254ab3e92a4eb6c296ec1d84af0566",
+    "src/mjlab_microduck/robot/xgoduck/assets/left_hip_pitch.stl": "5948191de26a4f209b7dcc7d18e9b1928920c01b687368cf77769d14553fa356",
+    "src/mjlab_microduck/robot/xgoduck/assets/left_hip_roll.stl": "4745eb3c27645971c1a92a067cffafb024934660f0bd887415e73462f65440d4",
+    "src/mjlab_microduck/robot/xgoduck/assets/left_hip_yaw.stl": "34bcf92d98d9ca2fef20ee5ef70d05ca71e05079e88a08d30d7a791e208be508",
+    "src/mjlab_microduck/robot/xgoduck/assets/left_knee.stl": "0a879a561f2d46b8f91f201e4530cfa1b8de6fc6263f3dcf041b3479f14de832",
+    "src/mjlab_microduck/robot/xgoduck/assets/neck_pitch.stl": "48fd73c630b929a68dd7a192bee3920f5eed478d48948067f49223abb9297984",
+    "src/mjlab_microduck/robot/xgoduck/assets/right_ankle.stl": "1f2a6b317277be4b6f22802e6fa74b8f0ffab502cb8bd36dacb9e13ab0896a2f",
+    "src/mjlab_microduck/robot/xgoduck/assets/right_hip_pitch.stl": "e580ffa06a66c0143a0eebdb9f346304bde98c754dec1af2e9ad2318038f71a7",
+    "src/mjlab_microduck/robot/xgoduck/assets/right_hip_roll.stl": "6f709cd1e2caf44c9c6dde112a8e8d8ac0bf1ef97b3542801b9c9deed08cd09c",
+    "src/mjlab_microduck/robot/xgoduck/assets/right_hip_yaw.stl": "a27fa340a4f7ae5a6fbb0224feb2203cb1c62827a20db786da022cb9c9abd12d",
+    "src/mjlab_microduck/robot/xgoduck/assets/right_knee.stl": "644e3fcc3b9b4815f8a5185aa2c4597cc54afcfdc876e42d5f9f04c0838c830d",
+    "src/mjlab_microduck/robot/xgoduck/assets/trunk_base.stl": "7df63591596f4cf627c80e78ac5e37dff889c67f63c9f2a726e61899d3c358c3",
+    "src/mjlab_microduck/robot/xgoduck/convert_from_urdf.py": "bd66afff2f7aa161b6da2c47ea520e9843a768ba77e57659c64a7f3bf10aedae",
+    "src/mjlab_microduck/robot/xgoduck/params/1910_m6.json": "ef2d51adfb1cc0831b9b02ca19aa9176fceecdf725148d084378d7d9a64afceb",
+    "src/mjlab_microduck/robot/xgoduck/robot_allcollisions.xml": "a5fcfeedebc7c584a6b5722e49cb81bbc7b5f15df3ad1aa19f6f809c42c37fe4",
+    "src/mjlab_microduck/robot/xgoduck/robot_walk.xml": "da21739d9b19332ee5c010dcf015fae04a18f94eb90bab6a8bf2309d8c7ef15d",
+    "src/mjlab_microduck/robot/xgoduck/scene.xml": "672add611749d942e393f16c8ada76d5ef91c4b20aa23554c1a0f97df8a09e3b",
+    "src/mjlab_microduck/robot/xgoduck/scene_walk.xml": "4a498a6fbe1dc366525c982538a8a07b4162f8d103d1abc844494dea9a407dc2",
+    "src/mjlab_microduck/robot/xgoduck/urdf/XGODUCK.csv": "05f75e8c766cd006918ad2837504ec199b96a6ef13760374ca368acffc3f7b7f",
+    "src/mjlab_microduck/robot/xgoduck/urdf/XGODUCK.urdf": "230387bfa7f35d6bf720328c7da289a170c014ff17fe9f95b790374bb196effc",
+    "src/mjlab_microduck/robot/xgoduck/view.py": "48c48e2a298d1110d9136e3bf58ab7061a4d60f039f5fd18b226e406587521d9",
+    "src/mjlab_microduck/robot/xgoduck/view_collisions.py": "9f9d601c9baded0ed008f601080925122937c48769b08da4f65f82e1d7be0947",
+    "src/mjlab_microduck/robot/xgoduck_constants.py": "0ded144cc28fb447d659dfbc94410bacf53c599880f71fece9f536290aeef5f5"
+  },
+  "shared_bam_core_matches_upstream_vendor": {
+    "__init__.py": {
+      "sha256": "def3c0cf098a3aa9003a8c746efc7ad0305525df42ba6f380589f64ae415ac09",
+      "matches_shared": true
+    },
+    "mjlab.py": {
+      "sha256": "af3de252939ca868712423979c2ab52e198d382d7aca613b5b33c77d74baa440",
+      "matches_shared": true
+    },
+    "actuator.py": {
+      "sha256": "6927d7b2341cbaca0e5d872fae4ddce6200056885310d9ee5acaba1f34e09c13",
+      "matches_shared": true
+    },
+    "model.py": {
+      "sha256": "fed54ebf5ccdb1e15d1094e1a1b426a93c29a7dad5944e6861ff0cd023d900ed",
+      "matches_shared": true
+    },
+    "actuators.py": {
+      "sha256": "adb8b5c87b880d2c9931a8d70981f20526b1cc0a54d31d074460e29cf27a9db2",
+      "matches_shared": true
+    },
+    "feetech/actuator.py": {
+      "sha256": "ae099a23194795baee76842995b39814c950f76a7dbd0cc1f56f0301eb773805",
+      "matches_shared": true
+    }
+  },
+  "gpu_training_started": true,
+  "static_validation": {
+    "status": "passed",
+    "package_path": "/home/renatus/microduck-sim-feetch-czq/src/mjlab_microduck",
+    "project_task_count": 1,
+    "robot_mass_kg": 0.7999999893,
+    "actuator_count": 14,
+    "scene_entity_selectors_resolved": 19,
+    "bam_actuator_class": "STS3215Actuator",
+    "kp_fw": 5.0,
+    "vin_range": [
+      7.4,
+      8.0
+    ],
+    "physics_dt_s": 0.005,
+    "control_decimation": 4,
+    "physics_steps_executed": 0,
+    "gpu_training_started": false,
+    "cli_auto_discovery": "passed: 1 project task + 12 mjlab built-in tasks",
+    "list_envs_exit_code": 13,
+    "list_envs_exit_interpretation": "The installed console script exits with the number of listed tasks (list_environments returns idx)."
+  },
+  "runtime_validation": {
+    "date": "2026-10-10",
+    "status": "passed",
+    "scope": "short training smoke only; no walking convergence or hardware validation",
+    "task_id": "Mjlab-Velocity-Flat-XgoDuck",
+    "num_envs": 64,
+    "iterations": 5,
+    "total_environment_steps": 7680,
+    "process_exit_code": 0,
+    "actor_obs_dim": 61,
+    "critic_obs_dim": 76,
+    "action_dim": 14,
+    "physics_dt_s": 0.005,
+    "control_dt_s": 0.02,
+    "output_root": "/tmp/microduck-feetch-smoke-gpc4g_af",
+    "run_directory": "/tmp/microduck-feetch-smoke-gpc4g_af/logs/rsl_rl/xgoduck_velocity/2026-10-10_18-54-10_xgoduck",
+    "tensorboard_scalar_tags": 46,
+    "tensorboard_scalar_samples": 230,
+    "user_authorized_scope": "One short simulation training trial; no extra validation or long training.",
+    "nonfinite_scalar_count": 0,
+    "nan_state_metric_per_iteration": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "last_mean_reward": -0.5845873355865479,
+    "metrics_summary_file": "/tmp/microduck-feetch-smoke-gpc4g_af/smoke_summary.json",
+    "walking_convergence_validated": false,
+    "hardware_validated": false
+  },
+  "registry_validation": {
+    "date": "2026-10-10",
+    "status": "passed",
+    "registered_tasks": [
+      "Mjlab-Velocity-Flat-XgoDuck"
+    ],
+    "task_count": 1,
+    "list_environments_return_value": 1,
+    "training_config_load": "passed",
+    "play_config_load": "passed",
+    "runner_load": "passed",
+    "physics_steps_executed": 0,
+    "gpu_training_started": false,
+    "scope": "Current process using this workspace; shared package files unchanged."
+  },
+  "web_logging_integration": {
+    "schema": "/home/renatus/rl-training-ui/contracts/schemas/run-manifest.schema.json",
+    "hook_source": "/home/renatus/rl-training-ui/integration/run_manifest.py",
+    "local_hook": "src/mjlab_microduck/run_manifest.py",
+    "hook_sha256": "e331ada93aa70a1f4bd950ce446b4c77dec5d2203ce8e153b74c38c21455fbaa",
+    "entry_point": "scripts/train_velocity.py",
+    "cpu_validation": "passed using actual task config and original Web discover() reader",
+    "validation_output": "/tmp/xgoduck-web-manifest-check-do751k39"
+  },
+  "active_training_launch": {
+    "pid": 1708848,
+    "num_envs": 4096,
+    "planned_iterations": 10000,
+    "physical_gpu": 1,
+    "resume": false,
+    "metadata_file": "/home/renatus/microduck-sim-feetch-czq/run_logs/2026-10-10_11-19-23_czq_xgoduck_luwu_4096env_10000iter_gpu1_web.json",
+    "run_id": "run-9eecb5c476ed4009a457638de594db40",
+    "run_directory": "/home/renatus/microduck-sim-feetch-czq/logs/rsl_rl/xgoduck_velocity/2026-10-10_11-19-40_czq_xgoduck_luwu_4096env_10000iter_gpu1",
+    "state_note": "Read live manifest.json for current state; this is launch provenance."
+  },
+  "task_ids": [
+    "Mjlab-Velocity-Flat-XgoDuck",
+    "Mjlab-Velocity-Flat-Feetch",
+    "Mjlab-VelStand-Flat-XgoDuck",
+    "Mjlab-StandUp-Flat-XgoDuck-Teacher"
+  ],
+  "velstand_adaptation": {
+    "date": "2026-10-11",
+    "reference_commit": "94328f5b43c8ac825c90f0e564e7d1b926cd770d",
+    "task_id": "Mjlab-VelStand-Flat-XgoDuck",
+    "model": "robot_allcollisions.xml",
+    "actuator": "Luwu original BAM P5",
+    "training": "PPO; no matching stand teacher",
+    "warmstart": "actor and its normalizer only; new counters, critic and optimizer",
+    "local_files_sha256": {
+      "src/mjlab_microduck/tasks/xgoduck_velstand_env_cfg.py": "99e509d6063c9dd10afe368f5f5c2cf5660fa754719d3e6716a20386b7068d74",
+      "src/mjlab_microduck/tasks/xgoduck_velocity_env_cfg.py": "4df8771edbe00f52ef549ba4308f508016c8ca5ac98720157435098e295400b8",
+      "src/mjlab_microduck/tasks/mdp.py": "492ba8c28f667a632511f6545cd37037e2cbd6892750c2cae3632e2715d7a0a2",
+      "src/mjlab_microduck/tasks/__init__.py": "5e57c22e25af474e564047768b6fec7dad6c5c4e3f19b961138b54e62928a9b2",
+      "scripts/train_velocity.py": "35aa9fc034aaeb443baf655f6d073af6be14a779c82c8388ab5a68a875777826"
+    },
+    "validation": "CPU only; no new GPU job",
+    "validation_summary": "/tmp/xgoduck-velstand-cpu-rngaihdc/summary.json",
+    "reference_record": "recovery-reference-94328f5",
+    "source_provenance_path": "/home/renatus/microduck-sim-feetch-czq-archive/2026-10-11_rename_recovery_teacher/SOURCE_PROVENANCE.json"
+  },
+  "recovery_teacher_adaptation": {
+    "date": "2026-10-11",
+    "task_id": "Mjlab-StandUp-Flat-XgoDuck-Teacher",
+    "reference_commit": "94328f5b43c8ac825c90f0e564e7d1b926cd770d",
+    "approach": "separate recovery specialist first; future walk/recovery BC student not yet implemented",
+    "local_adaptations": [
+      "XgoDuck geometry and Luwu P5 BAM",
+      "class-conditioned success-gated reverse start curriculum",
+      "collision-clear CPU reset pose catalog",
+      "zero commands and deferred polish penalties"
+    ],
+    "reference_files_sha256": {
+      "rollover-plan.md": "fa602ac18076591d2db1d49a75f8c48bb255e4a0454e68001c7a983f3d7eb12a",
+      "standup.json": "6b34b41179a5568298fb4079d98ade5973fdd22210f48c17a95c0495831e8296",
+      "teacher-check.json": "df56a9bd539a32639d751793aac81d613e121159afb50440b6dad29570ff7828"
+    },
+    "local_files_sha256": {
+      "src/mjlab_microduck/tasks/xgoduck_recovery_teacher_env_cfg.py": "a1c15285a2a11f5ecb9b58bbe54d42df7551f739008771b5c198b9eaedc08979",
+      "scripts/build_recovery_reset_catalog.py": "8c08f70ba3a4c448d8cac4b06a7da9ae8221582d82563a7ceb50d7253e29665d",
+      "src/mjlab_microduck/robot/xgoduck/recovery_reset_catalog.json": "06d615faa962c9c0659309a9abbb1bb7a4c0b3f851c3addbac743837df4ce1b2",
+      "src/mjlab_microduck/tasks/mdp.py": "aac8e7a7e0ad4e2edc18521f2b644eeb6d4fb3240bc9b7c65d8850c8b454fa07",
+      "scripts/train_velocity.py": "cfead62fde3c5adbf48f3e3c149228f5d464c78f59dba5ae7f8d7b29f56dd888"
+    },
+    "failed_mixed_run": "run-69b05b4d2d6e4939a11a8f8c7b4401a3",
+    "failed_mixed_run_state": "stopped",
+    "cpu_validation_summary": "/tmp/xgoduck-recovery-teacher-check-20261011/summary.json",
+    "gpu_startup_smoke": "/tmp/xgoduck-recovery-teacher-gpu-smoke-e5bkzfah",
+    "gpu_startup_smoke_result": "64 environments, 5 iterations passed",
+    "reference_record": "recovery-reference-94328f5",
+    "source_provenance_path": "/home/renatus/microduck-sim-feetch-czq-archive/2026-10-11_rename_recovery_teacher/SOURCE_PROVENANCE.json"
+  },
+  "recovery_teacher_training_launch": {
+    "pid": 1061137,
+    "metadata_file": "/home/renatus/microduck-sim-feetch-czq/run_logs/2026-10-11_09-46-39-741237_czq_xgoduck_recovery_teacher_4096env_10000iter_gpu1_web.json",
+    "run_id": "run-9c6d8e07a89e4f2b8af8fc4d8dd891c2",
+    "task_id": "Mjlab-StandUp-Flat-XgoDuck-Teacher",
+    "physical_gpu": 1,
+    "num_envs": 4096,
+    "planned_iterations": 10000,
+    "run_directory": "/home/renatus/microduck-sim-feetch-czq/logs/rsl_rl/xgoduck_recovery_teacher/2026-10-11_09-46-55_czq_xgoduck_recovery_teacher_4096env_10000iter_gpu1",
+    "initialization": "random",
+    "state_note": "Read live manifest.json for lifecycle state"
+  },
+  "neutral_name_restart": {
+    "date": "2026-10-11",
+    "run_name": "czq_xgoduck_recovery_teacher_4096env_10000iter_gpu1",
+    "task_id": "Mjlab-StandUp-Flat-XgoDuck-Teacher",
+    "historical_archive": "/home/renatus/microduck-sim-feetch-czq-archive/2026-10-11_rename_recovery_teacher",
+    "training_logic_changed": false,
+    "local_files_sha256": {
+      "src/mjlab_microduck/tasks/xgoduck_recovery_teacher_env_cfg.py": "d6c201d97e5734db5cc1f18010d90ad2f78f2bacad5daaab993313adb4a12455",
+      "src/mjlab_microduck/tasks/xgoduck_velstand_env_cfg.py": "8ea44ffb3956c2ceb01a8e3fb6ea34f62a6099da03508ef616059cb9b56391ba",
+      "src/mjlab_microduck/tasks/mdp.py": "2f4c56d4b8dff5bece81879c5069aee2c1e3c39c28a430173ce613876cb82b06",
+      "scripts/train_velocity.py": "f2cf4532d673840b39c7d186f635c6192890d111ad37e71e95ea89626ad46589",
+      "scripts/start_training.py": "b81f38263d65bdadc40d183c3d32890ed2ba86d6a00d565fba2c2b247a40e7bd"
+    }
+  },
+  "recovery_teacher_curriculum_revision_20261012": {
+    "date": "2026-10-12",
+    "recipe_version": "2026-10-12-timed-early-success-late-pose-push",
+    "requested_changes": "two timed 2000-iteration stages; sampled success gates later; nonzero posture distributions; small pushes from start; stronger final DR",
+    "stages": [
+      {
+        "back_min_deg": 60,
+        "body_ranges": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -0.003,
+            0.003
+          ],
+          [
+            -0.05235987755982989,
+            0.05235987755982989
+          ],
+          [
+            -0.05235987755982989,
+            0.05235987755982989
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "domain_randomization": {
+          "armature_scale_range": [
+            0.9,
+            1.1
+          ],
+          "friction_scale_range": [
+            0.9,
+            1.1
+          ],
+          "head_com_range": 0.003,
+          "trunk_com_range": 0.003
+        },
+        "duration_iterations": 2000,
+        "head_ranges": [
+          [
+            -0.06,
+            0.06
+          ],
+          [
+            -0.08,
+            0.08
+          ],
+          [
+            -0.12,
+            0.12
+          ],
+          [
+            -0.04,
+            0.04
+          ]
+        ],
+        "probabilities": [
+          0.4,
+          0.4,
+          0.2,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "progression": "iterations",
+        "push_velocity": 0.04,
+        "thresholds": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "zero_command_prob": 0.3
+      },
+      {
+        "back_min_deg": 60,
+        "body_ranges": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -0.004,
+            0.003
+          ],
+          [
+            -0.06981317007977318,
+            0.06981317007977318
+          ],
+          [
+            -0.06981317007977318,
+            0.06981317007977318
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "domain_randomization": {
+          "armature_scale_range": [
+            0.9,
+            1.1
+          ],
+          "friction_scale_range": [
+            0.9,
+            1.1
+          ],
+          "head_com_range": 0.003,
+          "trunk_com_range": 0.003
+        },
+        "duration_iterations": 2000,
+        "head_ranges": [
+          [
+            -0.08,
+            0.08
+          ],
+          [
+            -0.1,
+            0.1
+          ],
+          [
+            -0.18,
+            0.18
+          ],
+          [
+            -0.05,
+            0.05
+          ]
+        ],
+        "probabilities": [
+          0.2,
+          0.25,
+          0.35,
+          0.1,
+          0.1,
+          0.0
+        ],
+        "progression": "iterations",
+        "push_velocity": 0.06,
+        "thresholds": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "zero_command_prob": 0.3
+      },
+      {
+        "back_min_deg": 30,
+        "body_ranges": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -0.006,
+            0.004
+          ],
+          [
+            -0.10471975511965978,
+            0.10471975511965978
+          ],
+          [
+            -0.10471975511965978,
+            0.10471975511965978
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "domain_randomization": {
+          "armature_scale_range": [
+            0.9,
+            1.1
+          ],
+          "friction_scale_range": [
+            0.9,
+            1.1
+          ],
+          "head_com_range": 0.003,
+          "trunk_com_range": 0.003
+        },
+        "head_ranges": [
+          [
+            -0.12,
+            0.12
+          ],
+          [
+            -0.15,
+            0.15
+          ],
+          [
+            -0.25,
+            0.25
+          ],
+          [
+            -0.08,
+            0.08
+          ]
+        ],
+        "probabilities": [
+          0.15,
+          0.2,
+          0.3,
+          0.175,
+          0.175,
+          0.0
+        ],
+        "progression": "success",
+        "push_velocity": 0.1,
+        "required_windows": 2,
+        "thresholds": [
+          0.7,
+          0.6,
+          0.5,
+          0.45,
+          0.45,
+          0.0
+        ],
+        "zero_command_prob": 0.3
+      },
+      {
+        "back_min_deg": 15,
+        "body_ranges": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -0.009,
+            0.005
+          ],
+          [
+            -0.13962634015954636,
+            0.13962634015954636
+          ],
+          [
+            -0.13962634015954636,
+            0.13962634015954636
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "domain_randomization": {
+          "armature_scale_range": [
+            0.9,
+            1.1
+          ],
+          "friction_scale_range": [
+            0.9,
+            1.1
+          ],
+          "head_com_range": 0.003,
+          "trunk_com_range": 0.003
+        },
+        "head_ranges": [
+          [
+            -0.18,
+            0.18
+          ],
+          [
+            -0.2,
+            0.2
+          ],
+          [
+            -0.35,
+            0.35
+          ],
+          [
+            -0.1,
+            0.1
+          ]
+        ],
+        "probabilities": [
+          0.15,
+          0.2,
+          0.3,
+          0.125,
+          0.125,
+          0.1
+        ],
+        "progression": "success",
+        "push_velocity": 0.14,
+        "required_windows": 2,
+        "thresholds": [
+          0.85,
+          0.75,
+          0.7,
+          0.65,
+          0.65,
+          0.6
+        ],
+        "zero_command_prob": 0.3
+      },
+      {
+        "back_min_deg": 15,
+        "body_ranges": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -0.012,
+            0.006
+          ],
+          [
+            -0.17453292519943295,
+            0.17453292519943295
+          ],
+          [
+            -0.17453292519943295,
+            0.17453292519943295
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "domain_randomization": {
+          "armature_scale_range": [
+            0.85,
+            1.15
+          ],
+          "friction_scale_range": [
+            0.85,
+            1.15
+          ],
+          "head_com_range": 0.005,
+          "trunk_com_range": 0.006
+        },
+        "head_ranges": [
+          [
+            -0.22,
+            0.22
+          ],
+          [
+            -0.25,
+            0.25
+          ],
+          [
+            -0.45,
+            0.45
+          ],
+          [
+            -0.12,
+            0.12
+          ]
+        ],
+        "probabilities": [
+          0.15,
+          0.2,
+          0.25,
+          0.125,
+          0.125,
+          0.15
+        ],
+        "progression": "success",
+        "push_velocity": 0.18,
+        "required_windows": 3,
+        "thresholds": [
+          0.95,
+          0.85,
+          0.85,
+          0.85,
+          0.85,
+          0.85
+        ],
+        "zero_command_prob": 0.3
+      }
+    ],
+    "success_criteria": {
+      "foot_force_min": 0.2,
+      "height": 0.120439,
+      "hold_s": 1.0,
+      "tilt_deg": 20.0
+    },
+    "minimum_completed_episodes_per_class_per_window": 256,
+    "window_steps": 2400,
+    "minimum_success_stage_steps": 4800,
+    "cpu_validation": "10 checks passed; scripts/check_recovery_teacher_curriculum.py",
+    "gpu_startup_smoke": "/tmp/xgoduck-teacher-revision-smoke-e5v49lsh",
+    "gpu_startup_smoke_result": "64 environments, 5 iterations passed on physical GPU 1",
+    "launch": {
+      "pid": 2280546,
+      "run_id": "run-b246562a5b464a38bef832779d362de1",
+      "metadata_file": "/home/renatus/microduck-sim-feetch-czq/run_logs/2026-10-12_01-54-23-794699_czq_xgoduck_recovery_teacher_v2_4096env_10000iter_gpu1_web.json",
+      "run_directory": "/home/renatus/microduck-sim-feetch-czq/logs/rsl_rl/xgoduck_recovery_teacher/2026-10-12_01-54-39_czq_xgoduck_recovery_teacher_v2_4096env_10000iter_gpu1",
+      "initialization": "random",
+      "seed": 42,
+      "num_envs": 4096,
+      "planned_iterations": 10000,
+      "physical_gpu": 1
+    },
+    "local_files_sha256": {
+      "src/mjlab_microduck/tasks/xgoduck_recovery_teacher_env_cfg.py": "c522cc594ffad404465c46a7d8b895416247498536030bfd4691e7656591670f",
+      "src/mjlab_microduck/tasks/mdp.py": "c00d7869e759c600a6d1a447e1ed77eef8eca16fab5b1e5e140c7c006063644a",
+      "scripts/train_velocity.py": "4364082d6a319d8f831dac4c87475c12d410205b0000b61bf328ef5078dd8e7b",
+      "scripts/check_recovery_teacher_curriculum.py": "c4705653c7a5f59153cdccd541696085b2efa72d8ff538a55712457b056beebf"
+    }
+  }
+}

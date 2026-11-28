@@ -1,0 +1,24 @@
+[
+  {
+    "name": "xgoduck_velstand_5500",
+    "task_id": "Mjlab-VelStand-Flat-XgoDuck",
+    "checkpoint": "/home/renatus/microduck-sim-feetch-czq/logs/rsl_rl/xgoduck_velstand/2026-10-13_08-29-55_czq_xgoduck_tracking_refine_resume4000_4096env_6000iter_gpu1/model_5500.pt",
+    "iteration": 5500,
+    "onnx": "/home/renatus/microduck-sim-feetch-czq/exports/deploy_20261118_185943/xgoduck_velstand_5500/policy.onnx",
+    "archive": "/home/renatus/microduck-sim-feetch-czq/exports/deploy_20261118_185943/xgoduck_velstand_5500.zip",
+    "archive_sha256": "81a8468c62d396c701e3534c7ff2466179bbd91564a4cfe3ea039455c04e0f91",
+    "onnx_sha256": "a65196b3b86d34a65b68ff31f7162937e6dbf317ae2db4a8a3eea6057fe7af3b",
+    "max_absolute_error": 9.5367431640625e-07
+  },
+  {
+    "name": "xgoduck_sitstand_10000",
+    "task_id": "Mjlab-SitStand-Flat-XgoDuck",
+    "checkpoint": "/home/renatus/microduck-sim-feetch-czq/logs/rsl_rl/xgoduck_sitstand/2026-11-14_08-39-14_czq_xgoduck_sitstand_4096env_10000iter_gpu1/model_10000.pt",
+    "iteration": 10000,
+    "onnx": "/home/renatus/microduck-sim-feetch-czq/exports/deploy_20261118_185943/xgoduck_sitstand_10000/policy.onnx",
+    "archive": "/home/renatus/microduck-sim-feetch-czq/exports/deploy_20261118_185943/xgoduck_sitstand_10000.zip",
+    "archive_sha256": "664ca3f2ab23b7e83799778bb1b086239c930d87232d328d38f07e3f452b6a57",
+    "onnx_sha256": "77dd32f8807ba9f4a116b662e6eb84e58eca52d5ef2573b281a959049a17bf3d",
+    "max_absolute_error": 1.0728836059570312e-06
+  }
+]
