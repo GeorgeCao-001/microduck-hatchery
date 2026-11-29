@@ -1,0 +1,274 @@
+{
+  "forward_position": {
+    "total_s": 3.4,
+    "trigger_s": 0.4,
+    "delay_ms": 20,
+    "body_turn_deg": 359.96413516078036,
+    "upside_min": -0.9998082077341864,
+    "travel_forward_m": 0.5351474497441626,
+    "travel_left_m": -0.034144968467243124,
+    "final_yaw_deg": -9.00787943936232,
+    "floor_pivot_s": 0.79,
+    "first_head_s": 0.79,
+    "first_trunk_s": 1.125,
+    "half_turn_s": 0.975,
+    "left_touch_s": 1.385,
+    "right_touch_s": 1.3900000000000001,
+    "recovery_s": 2.04,
+    "final_double_percent": 100.0,
+    "raw_foot_max_mps": [
+      2.031182245100203,
+      1.9586315912174854
+    ],
+    "foot_max_25ms_mps": [
+      2.0253071564823424,
+      1.953664902348666
+    ],
+    "foot_max_25ms_time_s": [
+      1.11,
+      1.105
+    ],
+    "foot_max_abs_vx_mps": [
+      1.6219059515767575,
+      1.613672535296443
+    ],
+    "foot_max_abs_vz_mps": [
+      1.666468236256741,
+      1.5138371998371718
+    ],
+    "pelvis_min_m": 0.045297502544075684,
+    "com_min_m": 0.06720042592123834,
+    "peak_ground_normal_n": [
+      20.34398918501386,
+      19.14938906760889,
+      43.87115324841887,
+      66.34489874481521,
+      24.96554638499763
+    ],
+    "max_actuator_torque_nm": {
+      "left": 0.96,
+      "right": 0.96
+    },
+    "max_joint_rate_rad_s": [
+      15.028885287254289,
+      15.602848018259035
+    ],
+    "phase_times_s": [
+      0.4,
+      0.79,
+      0.965,
+      1.3900000000000001,
+      2.04
+    ],
+    "policy": "roulade",
+    "stand_policy": "alpha_stand",
+    "trick_duration_s": 1.4,
+    "amplitude_scale": 1.0,
+    "mirror_mix": 0.0,
+    "sample_count": 681
+  },
+  "forward_hd": {
+    "total_s": 3.4,
+    "trigger_s": 0.4,
+    "delay_ms": 20,
+    "body_turn_deg": 359.2163427834557,
+    "upside_min": -0.999877805784421,
+    "travel_forward_m": 0.6097274121493698,
+    "travel_left_m": -0.04716520575469022,
+    "final_yaw_deg": 10.270868384885448,
+    "floor_pivot_s": 0.8,
+    "first_head_s": 0.8,
+    "first_trunk_s": 1.37,
+    "half_turn_s": 1.21,
+    "left_touch_s": 1.67,
+    "right_touch_s": 1.67,
+    "recovery_s": 2.11,
+    "final_double_percent": 100.0,
+    "raw_foot_max_mps": [
+      2.011259360805389,
+      2.1093806452527235
+    ],
+    "foot_max_25ms_mps": [
+      1.9933705641004547,
+      2.0822352600517453
+    ],
+    "foot_max_25ms_time_s": [
+      1.29,
+      1.305
+    ],
+    "foot_max_abs_vx_mps": [
+      1.740281776626326,
+      1.9685296766493052
+    ],
+    "foot_max_abs_vz_mps": [
+      1.5170085757201306,
+      1.4516278139763332
+    ],
+    "pelvis_min_m": 0.0461712616621601,
+    "com_min_m": 0.06592575045619688,
+    "peak_ground_normal_n": [
+      21.354840361534826,
+      17.93864683960807,
+      39.574202314669535,
+      80.43151943056986,
+      32.52388447508143
+    ],
+    "max_actuator_torque_nm": {
+      "left": 1.0209542651782713,
+      "right": 1.1289986118062614
+    },
+    "max_joint_rate_rad_s": [
+      11.115248524358632,
+      9.776307160021233
+    ],
+    "phase_times_s": [
+      0.4,
+      0.8,
+      1.2,
+      1.67,
+      2.11
+    ],
+    "policy": "roulade",
+    "stand_policy": "alpha_stand",
+    "trick_duration_s": 1.4,
+    "amplitude_scale": 1.0,
+    "mirror_mix": 0.0,
+    "sample_count": 681
+  },
+  "backward_position": {
+    "total_s": 4.2,
+    "trigger_s": 0.4,
+    "delay_ms": 20,
+    "body_turn_deg": -360.3089313827011,
+    "upside_min": -0.9957400769704831,
+    "travel_forward_m": -0.36628339510113017,
+    "travel_left_m": -0.0038555586495892537,
+    "final_yaw_deg": -7.346576606535565,
+    "floor_pivot_s": 0.795,
+    "first_head_s": 0.845,
+    "first_trunk_s": 0.795,
+    "half_turn_s": 0.97,
+    "left_touch_s": 1.375,
+    "right_touch_s": 1.3800000000000001,
+    "recovery_s": 1.59,
+    "final_double_percent": 100.0,
+    "raw_foot_max_mps": [
+      2.601132466573426,
+      1.6741887773712045
+    ],
+    "foot_max_25ms_mps": [
+      2.587201471681719,
+      1.6644952299844262
+    ],
+    "foot_max_25ms_time_s": [
+      0.855,
+      1.055
+    ],
+    "foot_max_abs_vx_mps": [
+      2.2700348434345403,
+      1.3257686681516798
+    ],
+    "foot_max_abs_vz_mps": [
+      1.9402673190008808,
+      1.5142454015586557
+    ],
+    "pelvis_min_m": 0.05225488810329196,
+    "com_min_m": 0.05700488648636414,
+    "peak_ground_normal_n": [
+      25.083167855236628,
+      17.70766091657947,
+      55.30780323976013,
+      43.08498134667856,
+      0.0
+    ],
+    "max_actuator_torque_nm": {
+      "left": 0.9025064653813788,
+      "right": 0.96
+    },
+    "max_joint_rate_rad_s": [
+      13.459118633630364,
+      15.8212787392204
+    ],
+    "phase_times_s": [
+      0.4,
+      0.795,
+      0.965,
+      1.3800000000000001,
+      1.59
+    ],
+    "policy": "backroll_robust",
+    "stand_policy": "alpha_stand",
+    "trick_duration_s": 2.2,
+    "amplitude_scale": 1.0,
+    "mirror_mix": 0.0,
+    "sample_count": 841
+  },
+  "backward_hd": {
+    "total_s": 3.9,
+    "trigger_s": 0.4,
+    "delay_ms": 25,
+    "body_turn_deg": -357.5282402505215,
+    "upside_min": -0.9844670994514628,
+    "travel_forward_m": -0.322103752169917,
+    "travel_left_m": -0.06608027648328112,
+    "final_yaw_deg": 7.271496066058768,
+    "floor_pivot_s": 0.81,
+    "first_head_s": 0.855,
+    "first_trunk_s": 0.81,
+    "half_turn_s": 0.98,
+    "left_touch_s": 1.69,
+    "right_touch_s": 1.6400000000000001,
+    "recovery_s": 1.8800000000000001,
+    "final_double_percent": 100.0,
+    "raw_foot_max_mps": [
+      2.7040485315203733,
+      1.5946907464669995
+    ],
+    "foot_max_25ms_mps": [
+      2.5589621001986247,
+      1.5661017674444995
+    ],
+    "foot_max_25ms_time_s": [
+      0.85,
+      1.09
+    ],
+    "foot_max_abs_vx_mps": [
+      2.1577503193700234,
+      1.1659574732204219
+    ],
+    "foot_max_abs_vz_mps": [
+      1.97792146500959,
+      1.4377898474413002
+    ],
+    "pelvis_min_m": 0.0527430229295915,
+    "com_min_m": 0.05730931689446972,
+    "peak_ground_normal_n": [
+      35.79603273657665,
+      23.617883348928885,
+      54.98294105502532,
+      45.03407975777206,
+      0.0
+    ],
+    "max_actuator_torque_nm": {
+      "left": 0.8921898890677535,
+      "right": 1.1289986118062614
+    },
+    "max_joint_rate_rad_s": [
+      11.218989077728295,
+      12.11528194429022
+    ],
+    "phase_times_s": [
+      0.4,
+      0.81,
+      0.975,
+      1.69,
+      1.8800000000000001
+    ],
+    "policy": "backroll_robust",
+    "stand_policy": "alpha_stand",
+    "trick_duration_s": 1.9,
+    "amplitude_scale": 0.95,
+    "mirror_mix": 0.15,
+    "sample_count": 781
+  }
+}
