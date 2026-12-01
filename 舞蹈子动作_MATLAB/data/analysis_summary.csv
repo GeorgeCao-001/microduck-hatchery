@@ -1,0 +1,19 @@
+﻿subunit,source_clip,source_start_s,source_end_s,metric,unit,value
+flash_left,zigzag_wide,0.10,1.60,位移 X,cm,26.113905
+flash_left,zigzag_wide,0.10,1.60,位移 Y,cm,11.935154
+flash_left,zigzag_wide,0.10,1.60,端点水平位移,cm,28.712086
+flash_left,zigzag_wide,0.10,1.60,平面净位移平均速度,m/s,0.19141391
+flash_left,zigzag_wide,0.10,1.60,平面峰值速度,m/s,0.43168499
+pivot_360,spin_freeze,1.02,6.02,累计偏航,deg,361.03578
+pivot_360,spin_freeze,1.02,6.02,平均偏航角速度,deg/s,72.207156
+pivot_360,spin_freeze,1.02,6.02,偏航角速度峰值绝对值,deg/s,142.00712
+pivot_360,spin_freeze,1.02,6.02,基座最大偏离,cm,2.4591932
+kick_left,kick_turn,1.22,1.62,左脚离地时长,s,0.17
+kick_left,kick_turn,1.22,1.62,左鞋底最高离地,mm,18.972408
+kick_left,kick_turn,1.22,1.62,左足端峰值速度,m/s,1.1809855
+kick_left,kick_turn,1.22,1.62,左足端水平最大偏离,cm,6.9946483
+bow_lift,laugh_wide,1.58,2.50,头部最深低头,deg,41.890939
+bow_lift,laugh_wide,1.58,2.50,头部最大上仰,deg,6.7824417
+bow_lift,laugh_wide,1.58,2.50,抬头角速度峰值绝对值,deg/s,267.54408
+bow_lift,laugh_wide,1.58,2.50,下颌原始角速度峰值绝对值,deg/s,526.9841
+bow_lift,laugh_wide,1.58,2.50,下颌25毫秒平均角速度峰值绝对值,deg/s,307.09544

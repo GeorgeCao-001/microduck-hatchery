@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MicroDuck 腿部机构与前后步态</title>
+<style>
+  :root{color-scheme:light;--ink:#163047;--sub:#40566a;--line:#d8e1e9;--blue:#117792;--rust:#a84423}
+  *{box-sizing:border-box}
+  body{margin:0;background:#eef3f7;color:var(--ink);font:16px/1.65 "Microsoft YaHei",system-ui,sans-serif}
+  main{max-width:1140px;margin:auto;background:white;min-height:100vh;padding:clamp(22px,4vw,55px)}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.18;letter-spacing:-.035em;margin:0 0 14px}
+  h2{font-size:25px;line-height:1.25;margin:40px 0 12px}
+  p{margin:9px 0 16px}
+  header{border-bottom:1px solid var(--line);padding:0 0 24px}
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:21px 0}
+  .metric{background:#f2f7fa;border:1px solid var(--line);border-radius:10px;padding:12px 17px}
+  .metric strong{font-size:29px;font-variant-numeric:tabular-nums;display:block;color:var(--blue)}
+  .metric:nth-child(2) strong{color:var(--rust)}
+  .metric span, figcaption{font-size:14px;color:var(--sub)}
+  figure{border:1px solid var(--line);border-radius:10px;margin:16px 0 23px;overflow:hidden}
+  img{width:100%;height:auto;display:block}
+  figcaption{border-top:1px solid var(--line);padding:8px 14px;background:#f7fafc}
+  table{width:100%;border-collapse:collapse;border-radius:8px;font-variant-numeric:tabular-nums}
+  th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line)}
+  th{color:#213c52;background:#eff5f8}
+  tbody tr:nth-child(even){background:#f9fbfc}
+  ul{padding-left:22px}li{margin:7px 0}
+  pre,code{font-family:"Cascadia Mono",Consolas,monospace;font-size:.92em}
+  pre{background:#122b40;color:#f3f8fa;padding:13px 16px;border-radius:8px;white-space:pre-wrap}
+  .equation{background:#f1f6fa;padding:10px 14px;border-radius:6px}
+  a{color:#076b84;text-underline-offset:3px}
+  footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+  @media print{body{background:white}main{padding:12px}figure,table{break-inside:avoid}}
+</style>
+<main>
+<header>
+  <h1>MicroDuck 腿部机构与前后步态</h1>
+  <p>同一平地模型、同一控制器，分别给定 +0.48 和 −0.48 m/s 的纵向速度指令。两组各运行 8.6 秒，均完成起步、连续迈步和停稳。</p>
+  <div class="metrics">
+    <div class="metric"><strong>+0.277 m/s</strong><span>前进，2–6 秒平均基座速度</span></div>
+    <div class="metric"><strong>−0.237 m/s</strong><span>后退，2–6 秒平均基座速度</span></div>
+    <div class="metric"><strong>5 轴 / 腿</strong><span>三维机构、两组足端轨迹与关节扭矩</span></div>
+  </div>
+  <p>在 MATLAB 中将当前文件夹设为 <code>MATLAB</code>，然后运行</p>
+  <pre>microduck_leg_demo                  % 两个方向并排动画和分析图
+microduck_leg_demo('backward',false) % 只画后退分析图
+r = microduck_leg_demo('both',false,false); % 只算数值</pre>
+  <p>所需函数都在包内，使用 MATLAB 基础功能。<a href="MATLAB/microduck_leg_demo.m">MATLAB 入口</a> · <a href="MATLAB/data/forward.mat">前进数据</a> · <a href="MATLAB/data/backward.mat">后退数据</a></p>
+</header>
+
+<section>
+  <h2>腿部机构与尺寸</h2>
+  <figure>
+    <img src="MATLAB/figures/01_机构简图.png" alt="MicroDuck 双腿三维、左腿侧视和双腿正视机构简图">
+    <figcaption>根据 MJCF 零角坐标绘制。三维箭头表示各铰链正轴，粗线连接鞋底示意点。侧视脚端 site 为运动学计算点。</figcaption>
+  </figure>
+  <p>每条腿由<strong>髋偏航、髋侧摆、髋俯仰、膝、踝</strong> 5 个串联转动副组成。基座坐标取 X 向前、Y 向左、Z 向上。偏航调整落脚朝向，侧摆用于横向移重，髋俯仰和膝产生前后摆动，踝俯仰调整鞋底角度。双腿交替接触时，侧摆与偏航仍参与平衡和纠偏。尺寸由模型铰链中心和足部 site 提取。 <a href="https://github.com/pollen-robotics/microduck_rl/blob/0daab160d3fb1c2cbaba16a4a19052f36709dd9e/src/mjlab_microduck/robot/microduck/robot_groundcontact.xml">官方 MJCF</a></p>
+  <table>
+    <thead><tr><th>几何量</th><th>尺寸</th><th>定义</th></tr></thead>
+    <tbody>
+      <tr><td>左右髋偏航中心跨距</td><td>35.0 mm</td><td>两中心沿 Y 的距离</td></tr>
+      <tr><td>左右髋俯仰中心跨距</td><td>85.0 mm</td><td>偏航座与侧摆机构引入外展偏置后的间距</td></tr>
+      <tr><td>髋俯仰中心 → 膝中心</td><td>42.19 mm 三维 · 42.00 mm 矢状面</td><td>沿 Y 的偏置为 4.0 mm</td></tr>
+      <tr><td>膝中心 → 踝中心</td><td>49.40 mm 三维 · 42.00 mm 矢状面</td><td>沿 Y 的偏置为 26.0 mm</td></tr>
+      <tr><td>踝中心 → 足端 site</td><td>27.67 mm 三维 · 23.81 mm 矢状面</td><td>site 可用于轨迹跟踪。离地高度以鞋底网格最低点计算。</td></tr>
+    </tbody>
+  </table>
+  <p>在零位，左腿髋俯仰、膝、踝的正轴依次为 +Y、−Y、+Y，右腿依次为 −Y、+Y、−Y。换腿时应保留模型中的镜像轴符号。<code>microduck_leg_fk.m</code> 直接使用每条腿的五轴参数。</p>
+</section>
+
+<section>
+  <h2>前进与后退如何产生</h2>
+  <figure>
+    <img src="MATLAB/figures/02_速度与步态.png" alt="前进和后退的基座纵向速度、位移、鞋底离地高度和左右脚接触时序">
+    <figcaption>速度与位移在世界坐标报告。阴影标记 2–6 秒测量窗。接触条由足底竖直力大于 0.20 N 判定。</figcaption>
+  </figure>
+  <ul>
+    <li><strong>前进。</strong>支撑脚承担机身重量，随基座向前，它在基座坐标中的 X 减小。另一腿屈膝抬离地面，向前摆出并落地。两脚在稳态窗内的着地足端平均位于基座前约 7–9 mm。</li>
+    <li><strong>后退。</strong>机身保持面向 +X，支撑脚相对基座向前移，摆动脚向 −X 摆出并落地。两脚的着地足端平均位于基座后约 16–26 mm。后退时左髋俯仰角范围约 −54° 至 −6°，前进约 −36° 至 0°，因此需要按方向分别调节摆幅、屈膝时机和落脚姿态。</li>
+    <li><strong>速度差。</strong>后退速度绝对值低约 14%。后退同脚步周期更长（0.404 对 0.368 s），步幅也更短（96.1 对 101.8 mm）。这是给定控制器、接触和命令幅值下的仿真表现。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>速度计算</h2>
+  <p><strong>基座平均速度。</strong>对 2–6 秒测量窗，使用两端的世界 X 位移除以时间差。前进是 (1.4391 − 0.3310) / 4 = <strong>+0.2770 m/s</strong>，后退是 (−1.1792 + 0.2310) / 4 = <strong>−0.2371 m/s</strong>。</p>
+  <p><strong>步幅复算。</strong>同一只脚连续两次着地为一个 stride，取足端 site 的世界 X 差值和时间间隔，汇总左右脚后计算平均步幅 ÷ 平均周期。结果为 <strong>+0.2766 / −0.2375 m/s</strong>，与基座位移法分别相差约 0.4 和 0.5 mm/s。两组步频约为 5.43 和 4.95 步/s，每个同脚周期按两步计算。</p>
+  <p><strong>足端瞬时速度。</strong>用第 i 个关节当前转轴 <em>aᵢ</em> 与关节中心 <em>pᵢ</em> 计算平动雅可比列 <em>Jᵢ = aᵢ × (p<sub>F</sub> − pᵢ)</em>。基座线速度、基座转动和五个关节的贡献相加。</p>
+  <p class="equation"><strong>v<sub>F</sub><sup>W</sup> = v<sub>B</sub><sup>W</sup> + ω<sub>B</sub><sup>W</sup> × (R<sub>WB</sub> p<sub>F</sub><sup>B</sup>) + R<sub>WB</sub> J<sub>F</sub><sup>B</sup>(q) q̇</strong></p>
+  <p>GNU Octave 6.4 使用交付的 MATLAB 函数重算后，两组足端位置与 MuJoCo 官方 site 一致至 &lt; 5×10<sup>−16</sup> m，雅可比速度与 MuJoCo 一致至 &lt; 3×10<sup>−15</sup> m/s。50 Hz 位置数值微分在触地附近会平滑峰值，稳态窗内两组微分速度的三维 RMS 差分别为 0.0622 和 0.0375 m/s。</p>
+</section>
+
+<section>
+  <h2>机械设计分析</h2>
+  <figure>
+    <img src="MATLAB/figures/03_角度与驱动载荷.png" alt="左腿三关节角曲线与双腿各执行器峰值扭矩">
+    <figcaption>扭矩为模型执行器输出的 50 Hz 采样峰值，包含关节驱动和接触耦合后的实际响应。</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>2–6 秒测量窗</th><th>前进</th><th>后退</th></tr></thead>
+    <tbody>
+      <tr><td>最大鞋底离地高度</td><td>18.7 mm</td><td>14.2 mm</td></tr>
+      <tr><td>单足竖直力最高采样峰值</td><td>32.4 N</td><td>26.4 N</td></tr>
+      <tr><td>最大关节扭矩</td><td>右膝 0.566 N·m</td><td>左髋俯仰 0.451 N·m</td></tr>
+      <tr><td>最大关节角速度</td><td>右膝 7.66 rad/s（73.1 rpm）</td><td>左髋俯仰 7.00 rad/s（66.9 rpm）</td></tr>
+      <tr><td>最小仿真关节限位余量</td><td>15.2°</td><td>10.4°</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>膝轴和髋俯仰轴。</strong>前进的峰值扭矩出现在右膝，后退出现在左髋俯仰。膝支架与上腿刚性板的受力校核应覆盖前向落脚冲击；后退工况应同时校核髋俯仰座。可用 <em>τ<sub>contact</sub> = J<sub>contact</sub><sup>T</sup>F<sub>ground</sub></em> 估算接触力产生的关节力矩，接触点坐标可从 MAT 中的 <code>cop_m</code> 读取。实际电机选型还需结合扭矩–转速曲线与保持时间。</li>
+    <li><strong>踝与鞋底。</strong>两方向的踝峰值约 0.238 和 0.256 N·m。鞋底需要在支撑时保持可用接触面积，摆动时尤其关注后退较低的离地高度。14.2 mm 是最高抬脚值，障碍通过分析仍需沿整个摆动轨迹检查鞋底最低点。</li>
+    <li><strong>三维偏置和间隙。</strong>膝到踝中心有 26 mm 横向偏置，42 mm 的平面等效长度适合初算纵向速度。支承结构弯矩、摆腿时左右脚干涉和髋侧摆空间应使用三维轴线与外形。后退工况对限位的剩余空间更小。</li>
+  </ul>
+  <p>模型质量为 0.741 kg，腿部位置执行器在 MJCF 中的绝对力矩上限为 0.96 N·m。扭矩、足底力和限位表只对应本次 MuJoCo 平地与模型执行器，硬件热容量和冲击载荷未实测。 <a href="https://github.com/pollen-robotics/microduck_rl/blob/0daab160d3fb1c2cbaba16a4a19052f36709dd9e/src/mjlab_microduck/robot/microduck/robot_groundcontact.xml">模型执行器与关节参数</a></p>
+</section>
+
+<section>
+  <h2>交付文件</h2>
+  <ul>
+    <li><code>MATLAB/data</code> 包含 50 Hz 的关节、速度、扭矩和接触数据。MAT 还保存机身位姿、足部参考位置、接触压力中心与五轴几何。MATLAB 重算运动学并显示动态机构，动力学轨迹已通过 MuJoCo 200 Hz 积分获得。</li>
+    <li>前四组舞蹈动作维持原来的文件与格式。 <a href="https://github.com/GeorgeCao-001/microduck-hatchery/blob/training/training-packs/v1/MicroDuck_MuJoCo_Training_Pack.zip">MuJoCo 轨迹包</a> · <a href="https://github.com/GeorgeCao-001/microduck-hatchery/blob/training/training-packs/v1/MicroDuck_MuJoCo_%E5%8A%A8%E4%BD%9C%E9%A2%84%E8%A7%88.mp4">仿真视频</a></li>
+  </ul>
+</section>
+<footer>前后步态使用同一个 Pollen Robotics VelStand 策略，MuJoCo 4.0.1，200 Hz 物理步、50 Hz 控制与记录。 <a href="https://huggingface.co/pollen-robotics/microduck-policies/tree/236d1835b03ac7b45d962efbf2fe3a6940206112">官方策略版本</a> · <a href="https://www.mathworks.com/help/matlab/ref/gradient.html">MATLAB 数值梯度</a></footer>
+</main>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MicroDuck V3 单腿接前踢 · MATLAB 仿真与速度分析</title>
+<style>
+  :root { color-scheme: light; --ink:#183149; --muted:#466174; --line:#d8e4ed; --blue:#086c8c; }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); background:#f3f7fa; font:16px/1.75 "Microsoft YaHei",system-ui,sans-serif; }
+  main { max-width:1050px; margin:0 auto; padding:32px 24px 54px; }
+  header,section { padding:23px 30px; margin:0 0 16px; background:#fff; border:1px solid var(--line); border-radius:10px; }
+  header { border-top:4px solid var(--blue); }
+  h1,h2 { line-height:1.35; margin:0 0 11px; }
+  h1 { font-size:clamp(24px,4vw,36px); }
+  h2 { font-size:21px; }
+  p { margin:9px 0; }
+  a { color:#086080; text-underline-offset:3px; }
+  figure { margin:14px 0 0; }
+  img { width:100%; display:block; height:auto; }
+  figcaption,small { color:var(--muted); font-size:.9rem; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-variant-numeric:tabular-nums; }
+  th,td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); }
+  thead { background:#eaf2f7; }
+  tbody th { font-weight:500; }
+  th+th,td { text-align:right; white-space:nowrap; }
+  code { font-family:Consolas,monospace; }
+  pre { margin:12px 0; padding:12px 16px; border-radius:7px; background:#eef4f7; overflow:auto; }
+  ul { margin:8px 0 0; padding-left:1.3em; }
+  @media(max-width:580px) { main { padding:12px; } header,section { padding:16px; } th,td { padding:6px; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>MicroDuck V3 单腿接前踢</h1>
+  <p>基准版与飞特 HD1910 版的 MATLAB 机构重放和速度分析。原始动作 <code>left_stand_kick</code> 全长 10.60 s。</p>
+  <p>两版均低头停顿 1.50 s，期间由左脚独立支撑。起踢后先达到转头半幅，再达到抬头半幅，随后达到右脚前移半幅。最终两版均恢复双脚站立，HD1910 的机身偏航残差更大。</p>
+  <p><a href="microduck_v3_kick_compare.m">MATLAB 主脚本</a> · <a href="data/metrics_summary.csv">汇总数据</a> · <a href="https://github.com/GeorgeCao-001/microduck-hatchery/blob/training/actions/left_stand_kick/16_left_stand_kick.mp4">V3 双版本视频</a></p>
+</header>
+
+<section aria-labelledby="mechanism">
+  <h2 id="mechanism">动作阶段与机构示意</h2>
+  <p>0.30–2.30 s 移重并低头，2.30–3.80 s 单脚定格，3.80–4.36 s 前踢送出并转头抬头。约 4.61 s 开始收腿，5.10 s 起进入落脚过渡，6.28 s 开始小步回位，9.22 s 开始恢复初始头颈姿态。</p>
+  <figure>
+    <img src="figures/01_阶段姿态对比.png" alt="基准版与 HD1910 版在相同四个时刻的侧视机构姿态">
+    <figcaption>两版取相同世界坐标和时刻。虚线鞋底表示未接触地面，绿色箭头表示头部朝向在 X–Z 平面的投影。</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="hold">
+  <h2 id="hold">低头停顿 · 2.30–3.80 s</h2>
+  <table>
+    <thead><tr><th scope="col">指标</th><th scope="col">基准版</th><th scope="col">HD1910</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">左脚唯一支撑</th><td>1.50 s / 100%</td><td>1.50 s / 100%</td></tr>
+      <tr><th scope="row">头部平均低头角</th><td>31.27°</td><td>32.05°</td></tr>
+      <tr><th scope="row">头部俯仰峰峰值</th><td>1.98°</td><td>0.58°</td></tr>
+      <tr><th scope="row">悬空右鞋底最小离地高度</th><td>70.41 mm</td><td>71.88 mm</td></tr>
+      <tr><th scope="row">机身 / 左足测量点最大平面位移</th><td>0.67 / 0.25 mm</td><td>0.51 / 0.13 mm</td></tr>
+    </tbody>
+  </table>
+  <p>定格的 300 个采样点均为左脚单独接触地面。机身和左足位移相对于定格首帧计算。左足测量点随足部机构传动而移动，可以观察支撑侧的相对位移。</p>
+</section>
+
+<section aria-labelledby="kick">
+  <h2 id="kick">前踢、转头与抬头 · 3.80–4.36 s</h2>
+  <table>
+    <thead><tr><th scope="col">指标</th><th scope="col">基准版</th><th scope="col">HD1910</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">右脚前移幅度</th><td>118.14 mm</td><td>113.73 mm</td></tr>
+      <tr><th scope="row">右脚峰值前向速度与时刻</th><td>0.692 m/s · 4.210 s</td><td>0.626 m/s · 4.180 s</td></tr>
+      <tr><th scope="row">相对机身的转头幅度 / 峰值角速度</th><td>9.70° / 57.73°/s</td><td>14.42° / 76.06°/s</td></tr>
+      <tr><th scope="row">相对起踢姿态的抬头幅度 / 峰值角速度</th><td>38.71° / 178.90°/s</td><td>35.91° / 196.56°/s</td></tr>
+      <tr><th scope="row">转头、抬头、右脚前移的半幅时刻</th><td>4.045 / 4.122 / 4.211 s</td><td>4.048 / 4.094 / 4.203 s</td></tr>
+      <tr><th scope="row">转头 / 抬头领先右脚半幅</th><td>166 / 89 ms</td><td>155 / 109 ms</td></tr>
+    </tbody>
+  </table>
+  <p>两版前踢送出期间仍全程由左脚支撑。HD1910 右脚前移少 4.41 mm，峰值前向速度约低 9.7%，转头幅度增加 4.72°。前踢与头部动作在时间上重叠，转头和抬头的主要位移更早完成。</p>
+  <figure>
+    <img src="figures/02_头脚同步与速度.png" alt="转头、抬头和右足前移的半幅时刻，以及前踢与头部转动的速度曲线">
+    <figcaption>上排按各自前踢窗口内的幅度归一化。半幅时刻为自起踢姿态首次达到该幅度 50% 的时刻，使用线性插值。下排速度使用 200 Hz 数据的 5 点居中平均。</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="return">
+  <h2 id="return">落脚与回位 · 5.10–10.60 s</h2>
+  <p>5.10–6.28 s 内两版均出现二次低头，最大世界低头角为基准版 77.37°（5.810 s）和 HD1910 版 74.90°（6.280 s）。两版最后 0.50 s 均全程双足支撑，机身平面速度均方根分别为 0.45 和 0.21 mm/s。</p>
+  <table>
+    <thead><tr><th scope="col">指标</th><th scope="col">基准版</th><th scope="col">HD1910</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">6.28 s 后机身峰值平面速度</th><td>0.390 m/s</td><td>0.285 m/s</td></tr>
+      <tr><th scope="row">最终机身 XY 残差</th><td>13.92 mm</td><td>14.92 mm</td></tr>
+      <tr><th scope="row">最终机身偏航残差</th><td>+0.80°</td><td>+4.99°</td></tr>
+      <tr><th scope="row">最终世界头部俯仰残差</th><td>−0.08°</td><td>+0.11°</td></tr>
+      <tr><th scope="row">最终四个头颈关节中最大绝对残差</th><td>0.19°</td><td>1.37°</td></tr>
+    </tbody>
+  </table>
+  <figure>
+    <img src="figures/03_定格与回位对比.png" alt="定格时的头部俯仰和右脚高度，及回位阶段的姿态、速度和机身路径">
+    <figcaption>终点残差相对各版自身首帧。XY 为机身基点的平面残差。</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="run">
+  <h2 id="run">MATLAB 重放与计算</h2>
+  <p>在 MATLAB 把当前文件夹设为本目录，运行下列第一行。脚本打开两版同步的三维机构动画和速度曲线。第二行可单独计算并导出逐帧 CSV。脚本使用 MATLAB 基础函数，已在 GNU Octave 6.4 运行计算、绘图与整段动画。</p>
+  <pre><code>microduck_v3_kick_compare;
+r = microduck_v3_kick_compare(false, false, 'data');</code></pre>
+  <p>每版以自己的 V3 电机目标重放，保留原始 50 Hz 命令及动作节拍，MuJoCo 以 200 Hz 积分并导出状态。基准版使用原位置执行器，HD1910 版使用 V3 的 7.4 V BAM M6 参数（P = 5、电流上限 2 A）。两版采用相同的 Alpha 几何。每版包括首末帧共 2,121 帧，均无非足部地面接触。结果对应 V3 仿真模型。</p>
+  <p>脚部速度由基座速度、基座旋转和五关节腿部雅可比共同求得，<code>v = v₀ + ω₀ × (R·p) + R·J·q̇</code>。右脚前向量投影至起踢瞬间的机身水平朝向。头部俯仰以世界坐标下头部前向为准，低头为正。转头角取头部前向在机身水平面上的投影，因此也受其他头颈关节影响。前踢段的偏航关节自身角度范围是 35.87° / 35.90°。MATLAB 正运动学计算与 MuJoCo 记录对齐，足点位置和速度误差分别小于 4 × 10⁻¹⁶ m 和 3 × 10⁻¹⁵ m/s。</p>
+  <ul>
+    <li><a href="data/position_200hz.mat">基准版状态 MAT</a> · <a href="data/position_speed.csv">基准版逐帧速度 CSV</a></li>
+    <li><a href="data/hd_200hz.mat">HD1910 版状态 MAT</a> · <a href="data/hd_speed.csv">HD1910 版逐帧速度 CSV</a></li>
+    <li><a href="microduck_chain_fk.m">关节链正运动学</a> · <a href="data/metrics_summary.csv">两版指标汇总</a></li>
+  </ul>
+</section>
+</main>
+</body>
+</html>
