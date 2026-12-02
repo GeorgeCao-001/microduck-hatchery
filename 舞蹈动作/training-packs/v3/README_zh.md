@@ -73,6 +73,6 @@ python replay.py left_stand_kick --profile hd --viewer
 python train.py left_stand_kick --profile hd --steps 512
 ```
 
-`trajectories/position` 与 `trajectories/hd` 下每个动作均有一个 NPZ、整段 CSV 和事件关键帧 CSV。正前为 +X、左为 +Y、角度为弧度、根四元数 WXYZ。使用 `joint_names` 映射关节。`stage_id` 和 `stage_names` 对应训练阶段，`phase` 是一段动作的归一化时间，参考窗口从起始姿态推进到结束姿态。`integration_state` 可用于参考状态初始化。使用 HD 参考训练时将角度目标送进 BAM，避免将角度当作力矩直接写入 HD 的 `data.ctrl`。
+`../../actions/<动作>/v3/position` 与 `../../actions/<动作>/v3/hd` 下每个动作均有一个 NPZ、整段 CSV 和事件关键帧 CSV。正前为 +X、左为 +Y、角度为弧度、根四元数 WXYZ。使用 `joint_names` 映射关节。`stage_id` 和 `stage_names` 对应训练阶段，`phase` 是一段动作的归一化时间，参考窗口从起始姿态推进到结束姿态。`integration_state` 可用于参考状态初始化。使用 HD 参考训练时将角度目标送进 BAM，避免将角度当作力矩直接写入 HD 的 `data.ctrl`。
 
 `train.py` 提供参考目标加残差的 Gymnasium PPO 环境，可作为已有训练工程的最小接入。回放和训练短测验证的是交付数据链路。真机和长周期扰动训练结果尚未测量。

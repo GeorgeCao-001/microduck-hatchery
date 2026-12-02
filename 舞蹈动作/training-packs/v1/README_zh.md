@@ -36,7 +36,7 @@ python train.py laugh --steps 100000
 ```python
 import numpy as np
 
-with np.load("trajectories/zigzag.npz") as data:
+with np.load("../../actions/zigzag/v1/zigzag.npz") as data:
     demo = dict(data)
 
 i = 100  # 2.0 秒
