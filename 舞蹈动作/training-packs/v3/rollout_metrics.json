@@ -1,0 +1,1034 @@
+{
+  "position": {
+    "open_electric": {
+      "duration_s": 21.4,
+      "frames": 1071,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.402717800147343,
+      "xy_end_cm": [
+        0.8479680466118528,
+        -18.647599636564937
+      ],
+      "max_center_excursion_cm": 42.958129330614845,
+      "yaw_end_deg": 359.4864015481153,
+      "yaw_range_deg": 360.7464196574953,
+      "max_body_pitch_deg": 3.51896689172473,
+      "max_body_tilt_deg": 4.968873258826081,
+      "head_pitch_down_deg": [
+        -9.541238821842509,
+        13.114895130151396
+      ],
+      "head_yaw_minmax_deg": [
+        -10.672272653669387,
+        11.204512871082105
+      ],
+      "jaw_open_max_deg": 0.08861821004399029,
+      "peak_base_speed_mps": 0.3270148122834865,
+      "peak_body_joint_speed_rad_s": 7.223837631869527,
+      "peak_actuator_torque_nm": 0.45752948677509087
+    },
+    "open_edge_21": {
+      "duration_s": 9.8,
+      "frames": 491,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 10.637268510158888,
+      "xy_end_cm": [
+        5.136580305530605,
+        0.9507750100623533
+      ],
+      "max_center_excursion_cm": 9.59200030770047,
+      "yaw_end_deg": -96.11271414637365,
+      "yaw_range_deg": 192.6272188489872,
+      "max_body_pitch_deg": 7.59380896615616,
+      "max_body_tilt_deg": 16.224649299747917,
+      "head_pitch_down_deg": [
+        -42.18530690074844,
+        15.27014616125436
+      ],
+      "head_yaw_minmax_deg": [
+        -58.67459131034418,
+        40.03613369675377
+      ],
+      "jaw_open_max_deg": 0.08671366279754503,
+      "peak_base_speed_mps": 0.30048138252101236,
+      "peak_body_joint_speed_rad_s": 7.458265856086433,
+      "peak_actuator_torque_nm": 0.4929393699708874
+    },
+    "open_edge_01": {
+      "duration_s": 9.8,
+      "frames": 491,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.106608595797908,
+      "xy_end_cm": [
+        -1.9514265477079282,
+        6.951119234593849
+      ],
+      "max_center_excursion_cm": 8.940450666165171,
+      "yaw_end_deg": -178.22764958962932,
+      "yaw_range_deg": 210.58142271748477,
+      "max_body_pitch_deg": 9.51650322249304,
+      "max_body_tilt_deg": 14.64022161897695,
+      "head_pitch_down_deg": [
+        -35.96882625107505,
+        30.525366593348807
+      ],
+      "head_yaw_minmax_deg": [
+        -63.14379738886046,
+        56.88879936693005
+      ],
+      "jaw_open_max_deg": 0.0835622246764472,
+      "peak_base_speed_mps": 0.30524953782848957,
+      "peak_body_joint_speed_rad_s": 7.56403719335871,
+      "peak_actuator_torque_nm": 0.7139814281162971
+    },
+    "zigzag_xl": {
+      "duration_s": 8.2,
+      "frames": 411,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 10.656657686879417,
+      "xy_end_cm": [
+        89.1091297235916,
+        3.8006035276680104
+      ],
+      "max_center_excursion_cm": 89.87710251053913,
+      "yaw_end_deg": -11.640438305682547,
+      "yaw_range_deg": 39.108266056892376,
+      "max_body_pitch_deg": 2.409744590219828,
+      "max_body_tilt_deg": 6.028951682565025,
+      "head_pitch_down_deg": [
+        -8.679917419817391,
+        35.33691393965421
+      ],
+      "head_yaw_minmax_deg": [
+        -34.280067057905356,
+        36.834978722303035
+      ],
+      "jaw_open_max_deg": 0.1157298967674333,
+      "peak_base_speed_mps": 0.4938606437111269,
+      "peak_body_joint_speed_rad_s": 10.222739630942975,
+      "peak_actuator_torque_nm": 0.6921418352514991,
+      "diagonal_landing_dx_dy_cm": [
+        [
+          53.15154314293499,
+          22.515715127488555
+        ],
+        [
+          35.9575865806566,
+          -18.715111599820546
+        ]
+      ],
+      "pause_drift_cm": [
+        1.0026411637330057,
+        0.7003116031662237
+      ],
+      "pause_double_contact_percent": [
+        91.0891089108911,
+        98.01980198019803
+      ]
+    },
+    "laugh_xl": {
+      "duration_s": 4.8,
+      "frames": 241,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.399854797041831,
+      "xy_end_cm": [
+        1.6734274624825525,
+        1.438836351143022
+      ],
+      "max_center_excursion_cm": 3.1216829779762514,
+      "yaw_end_deg": -17.386552171876474,
+      "yaw_range_deg": 19.858237604361292,
+      "max_body_pitch_deg": 22.28676947457373,
+      "max_body_tilt_deg": 22.293360023603483,
+      "head_pitch_down_deg": [
+        0.8658445360335648,
+        55.60050787800327
+      ],
+      "head_yaw_minmax_deg": [
+        -21.18248101131025,
+        -1.5487289527928978
+      ],
+      "jaw_open_max_deg": 18.16861038314117,
+      "peak_base_speed_mps": 0.15627882843634752,
+      "peak_body_joint_speed_rad_s": 7.532643725929428,
+      "peak_actuator_torque_nm": 0.5077251762039853
+    },
+    "spin_540": {
+      "duration_s": 11.4,
+      "frames": 571,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.41212488812088,
+      "xy_end_cm": [
+        -1.018375481458173,
+        -1.0527058125565514
+      ],
+      "max_center_excursion_cm": 2.4061309775656,
+      "yaw_end_deg": 544.2262366530568,
+      "yaw_range_deg": 545.72467137868,
+      "max_body_pitch_deg": 11.690713701585269,
+      "max_body_tilt_deg": 11.691208422458908,
+      "head_pitch_down_deg": [
+        -10.863049718076754,
+        18.74299489126423
+      ],
+      "head_yaw_minmax_deg": [
+        -5.758912617101046,
+        26.711562069696928
+      ],
+      "jaw_open_max_deg": 13.63307007347594,
+      "peak_base_speed_mps": 0.21487799731371454,
+      "peak_body_joint_speed_rad_s": 6.848465204203218,
+      "peak_actuator_torque_nm": 0.4407996598124433
+    },
+    "kick_turn_xl": {
+      "duration_s": 11.6,
+      "frames": 581,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 10.783534728101548,
+      "xy_end_cm": [
+        35.48606682583911,
+        -8.095764561743017
+      ],
+      "max_center_excursion_cm": 36.704536914863546,
+      "yaw_end_deg": 223.5656852422478,
+      "yaw_range_deg": 250.8414887926887,
+      "max_body_pitch_deg": 9.019046541662334,
+      "max_body_tilt_deg": 9.022079843361087,
+      "head_pitch_down_deg": [
+        -13.408161775259554,
+        27.89064378985266
+      ],
+      "head_yaw_minmax_deg": [
+        -18.489758359435978,
+        21.35070832431321
+      ],
+      "jaw_open_max_deg": 12.483144564681204,
+      "peak_base_speed_mps": 0.4105389422840877,
+      "peak_body_joint_speed_rad_s": 7.788590900099941,
+      "peak_actuator_torque_nm": 0.5912139895561782,
+      "kick_site_rise_cm": [
+        3.1225090553704686,
+        2.903800303609393
+      ],
+      "pivot_deg": 237.2781632333597,
+      "lunge_cm": 27.87344851624469
+    },
+    "rebound_xl": {
+      "duration_s": 10.0,
+      "frames": 501,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 10.907676720853773,
+      "xy_end_cm": [
+        81.33615305510634,
+        32.59255627170712
+      ],
+      "max_center_excursion_cm": 88.38667658882821,
+      "yaw_end_deg": 3.989846670292422,
+      "yaw_range_deg": 25.397968042770792,
+      "max_body_pitch_deg": 17.453929927336045,
+      "max_body_tilt_deg": 17.45393991681714,
+      "head_pitch_down_deg": [
+        -13.188354108977778,
+        33.06579321680673
+      ],
+      "head_yaw_minmax_deg": [
+        -54.44077037576606,
+        50.88873170543035
+      ],
+      "jaw_open_max_deg": 17.062798207259902,
+      "peak_base_speed_mps": 0.6135669711778898,
+      "peak_body_joint_speed_rad_s": 10.90116483489104,
+      "peak_actuator_torque_nm": 0.8335037794994654,
+      "stage_xy_cm": [
+        [
+          -38.798936159965784,
+          2.9118543461958204
+        ],
+        [
+          55.694217430571214,
+          23.531120357194155
+        ],
+        [
+          7.540177180915478,
+          -13.387148876904737
+        ],
+        [
+          -0.025704292200089185,
+          0.44241094388157975
+        ],
+        [
+          56.97809940942827,
+          19.051012059475134
+        ]
+      ]
+    },
+    "glitch_xl": {
+      "duration_s": 4.8,
+      "frames": 241,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.599711314497682,
+      "xy_end_cm": [
+        0.00023219596731872787,
+        -0.014796529832016153
+      ],
+      "max_center_excursion_cm": 0.14437710465008413,
+      "yaw_end_deg": 0.22575388171424193,
+      "yaw_range_deg": 2.359239528072947,
+      "max_body_pitch_deg": 0.7803271645194937,
+      "max_body_tilt_deg": 0.7821080014838407,
+      "head_pitch_down_deg": [
+        3.7483519815247246,
+        17.148457203013297
+      ],
+      "head_yaw_minmax_deg": [
+        -37.64656345170651,
+        50.8426957502671
+      ],
+      "jaw_open_max_deg": 14.504775409146358,
+      "peak_base_speed_mps": 0.014192626851867207,
+      "peak_body_joint_speed_rad_s": 7.5893879916077776,
+      "peak_actuator_torque_nm": 0.41289103787415404
+    },
+    "turn_xl": {
+      "duration_s": 7.8,
+      "frames": 391,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.41224988647505,
+      "xy_end_cm": [
+        3.7082883482360995,
+        1.8104346793639186
+      ],
+      "max_center_excursion_cm": 4.92172131967551,
+      "yaw_end_deg": -20.543056158405175,
+      "yaw_range_deg": 143.72832660980606,
+      "max_body_pitch_deg": 1.5512932745456491,
+      "max_body_tilt_deg": 6.030789432611261,
+      "head_pitch_down_deg": [
+        -8.568131162505775,
+        24.333382143924148
+      ],
+      "head_yaw_minmax_deg": [
+        -33.8168697178587,
+        29.513866873971526
+      ],
+      "jaw_open_max_deg": 0.08856444349571488,
+      "peak_base_speed_mps": 0.25715950976392565,
+      "peak_body_joint_speed_rad_s": 6.810077028440968,
+      "peak_actuator_torque_nm": 0.45582430676718066,
+      "left_turn_deg": 123.0846491372908
+    },
+    "box_pop": {
+      "duration_s": 9.6,
+      "frames": 481,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.040481307447948,
+      "xy_end_cm": [
+        25.2171706679239,
+        -8.92024430023626
+      ],
+      "max_center_excursion_cm": 60.21057060073245,
+      "yaw_end_deg": -9.67908448150278,
+      "yaw_range_deg": 30.973069686495748,
+      "max_body_pitch_deg": 18.956125571257097,
+      "max_body_tilt_deg": 18.95612883744731,
+      "head_pitch_down_deg": [
+        -12.80598574547681,
+        28.780661721158417
+      ],
+      "head_yaw_minmax_deg": [
+        -32.10205233656163,
+        31.586924026856764
+      ],
+      "jaw_open_max_deg": 16.540321806687853,
+      "peak_base_speed_mps": 0.43686703099599594,
+      "peak_body_joint_speed_rad_s": 8.61310632781862,
+      "peak_actuator_torque_nm": 0.552183795016085
+    },
+    "orbit_rewind": {
+      "duration_s": 10.6,
+      "frames": 531,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 10.911951423338868,
+      "xy_end_cm": [
+        -3.9746800602878425,
+        -21.94919618517842
+      ],
+      "max_center_excursion_cm": 54.029247327353694,
+      "yaw_end_deg": 36.639751772627314,
+      "yaw_range_deg": 193.90198728137642,
+      "max_body_pitch_deg": 16.67330981871723,
+      "max_body_tilt_deg": 16.673997691908237,
+      "head_pitch_down_deg": [
+        -14.940459949582351,
+        23.114362634216832
+      ],
+      "head_yaw_minmax_deg": [
+        -52.62140570179786,
+        41.683886490332505
+      ],
+      "jaw_open_max_deg": 14.28910898679368,
+      "peak_base_speed_mps": 0.425917507237619,
+      "peak_body_joint_speed_rad_s": 8.695950626892689,
+      "peak_actuator_torque_nm": 0.592964650051303
+    },
+    "kick_rewind": {
+      "duration_s": 11.6,
+      "frames": 581,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.004186186803897,
+      "xy_end_cm": [
+        41.85812394761804,
+        5.769571195844069
+      ],
+      "max_center_excursion_cm": 42.25413938348861,
+      "yaw_end_deg": 188.33352015103796,
+      "yaw_range_deg": 224.331342991316,
+      "max_body_pitch_deg": 16.95992377306809,
+      "max_body_tilt_deg": 16.95993728372973,
+      "head_pitch_down_deg": [
+        -26.511513960025816,
+        18.707380939866518
+      ],
+      "head_yaw_minmax_deg": [
+        -50.82674838168773,
+        20.84793731937295
+      ],
+      "jaw_open_max_deg": 13.1536164782707,
+      "peak_base_speed_mps": 0.38784402694069964,
+      "peak_body_joint_speed_rad_s": 9.55329618423041,
+      "peak_actuator_torque_nm": 0.6142171036761594,
+      "kick_site_rise_cm": [
+        3.081560528423774,
+        2.855030283363932
+      ],
+      "pivot_deg": 179.1247210816934
+    },
+    "ballet_switch": {
+      "duration_s": 12.4,
+      "frames": 621,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.209961325785821,
+      "xy_end_cm": [
+        2.00102675961168,
+        2.1502618994226976
+      ],
+      "max_center_excursion_cm": 8.72540584392803,
+      "yaw_end_deg": 3.67507282621632,
+      "yaw_range_deg": 72.46831781362371,
+      "max_body_pitch_deg": 14.085256152714088,
+      "max_body_tilt_deg": 28.26948365584308,
+      "head_pitch_down_deg": [
+        -4.07384489070828,
+        79.30135024301612
+      ],
+      "head_yaw_minmax_deg": [
+        -130.87959654087518,
+        113.55126231126931
+      ],
+      "jaw_open_max_deg": 7.444705347237818,
+      "peak_base_speed_mps": 0.36866851122436545,
+      "peak_body_joint_speed_rad_s": 9.618863663195764,
+      "peak_actuator_torque_nm": 0.5911088851415115,
+      "left_hold_support_percent": 100.0,
+      "left_hold_foot_max_cm": 10.874378862110309,
+      "right_hold_support_percent": 100.0,
+      "right_hold_foot_max_cm": 9.11034096906781
+    },
+    "wave_slalom": {
+      "duration_s": 10.2,
+      "frames": 511,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 10.729390766144299,
+      "xy_end_cm": [
+        4.922987340612542,
+        27.214465473642747
+      ],
+      "max_center_excursion_cm": 62.0003103960258,
+      "yaw_end_deg": -4.919306642228701,
+      "yaw_range_deg": 104.43398764565791,
+      "max_body_pitch_deg": 19.578987070029243,
+      "max_body_tilt_deg": 19.58157335209614,
+      "head_pitch_down_deg": [
+        -19.653676326773756,
+        27.54284778073048
+      ],
+      "head_yaw_minmax_deg": [
+        -54.22668923222614,
+        42.69684756455666
+      ],
+      "jaw_open_max_deg": 17.14314370340827,
+      "peak_base_speed_mps": 0.4931168935047918,
+      "peak_body_joint_speed_rad_s": 10.526951673961502,
+      "peak_actuator_torque_nm": 0.7119202581096543
+    },
+    "left_stand_kick": {
+      "duration_s": 10.6,
+      "frames": 531,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.520281892003831,
+      "xy_end_cm": [
+        0.40857191322071895,
+        1.3307537032149657
+      ],
+      "max_center_excursion_cm": 8.651085185215928,
+      "yaw_end_deg": 0.7999527140296575,
+      "yaw_range_deg": 129.560525852581,
+      "max_body_pitch_deg": 3.480795810700044,
+      "max_body_tilt_deg": 28.565641726286923,
+      "head_pitch_down_deg": [
+        -9.525138533181828,
+        77.23160035528826
+      ],
+      "head_yaw_minmax_deg": [
+        -24.169803862794183,
+        121.07415789001698
+      ],
+      "jaw_open_max_deg": 0.0732225105535482,
+      "peak_base_speed_mps": 0.38951378383160057,
+      "peak_body_joint_speed_rad_s": 9.929802133835867,
+      "peak_actuator_torque_nm": 0.8015853691027814,
+      "hold_left_time_s": 1.5,
+      "hold_left_only_percent": 100.0,
+      "kick_out_left_only_percent": 100.0,
+      "kick_right_forward_cm": 11.8138396386628,
+      "kick_right_relative_front_cm": 1.8913413251109872,
+      "hold_head_pitch_mean_deg": 31.282506177538295,
+      "kick_head_up_deg": 7.314424993945317,
+      "head_joint_turn_range_deg": 38.55054293138228,
+      "return_xy_error_cm": 1.3920619335694744,
+      "return_head_max_joint_error_deg": 0.19139863371741503
+    }
+  },
+  "hd": {
+    "open_electric": {
+      "duration_s": 21.4,
+      "frames": 1071,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.420766025794206,
+      "xy_end_cm": [
+        -32.41836818500762,
+        -65.48424960656203
+      ],
+      "max_center_excursion_cm": 87.16467887902812,
+      "yaw_end_deg": 166.6891536477576,
+      "yaw_range_deg": 171.5459112043606,
+      "max_body_pitch_deg": 2.6238835699878917,
+      "max_body_tilt_deg": 5.798344124064475,
+      "head_pitch_down_deg": [
+        -14.160147431753781,
+        7.670821878059483
+      ],
+      "head_yaw_minmax_deg": [
+        -11.43546861137334,
+        9.43443194145824
+      ],
+      "jaw_open_max_deg": 0.08025829100486345,
+      "peak_base_speed_mps": 0.2924129685336044,
+      "peak_body_joint_speed_rad_s": 6.4346660843909484,
+      "peak_actuator_torque_nm": 0.5204917098313917
+    },
+    "open_edge_21": {
+      "duration_s": 9.8,
+      "frames": 491,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.209048189677654,
+      "xy_end_cm": [
+        9.050025747507517,
+        -0.8691953415475456
+      ],
+      "max_center_excursion_cm": 10.029800148157344,
+      "yaw_end_deg": -28.872573367386636,
+      "yaw_range_deg": 131.4334591176107,
+      "max_body_pitch_deg": 7.561324399600215,
+      "max_body_tilt_deg": 14.61228482426218,
+      "head_pitch_down_deg": [
+        -24.412095047233404,
+        8.573613171774724
+      ],
+      "head_yaw_minmax_deg": [
+        -53.984746669412395,
+        37.96949136325509
+      ],
+      "jaw_open_max_deg": 0.08004374305634326,
+      "peak_base_speed_mps": 0.28611333197278804,
+      "peak_body_joint_speed_rad_s": 5.855792908976093,
+      "peak_actuator_torque_nm": 0.626716722828282
+    },
+    "open_edge_01": {
+      "duration_s": 9.8,
+      "frames": 491,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.277771719997746,
+      "xy_end_cm": [
+        -6.317029708457089,
+        -2.390259557299245
+      ],
+      "max_center_excursion_cm": 7.456551230366904,
+      "yaw_end_deg": -132.60702953735677,
+      "yaw_range_deg": 175.11769244751022,
+      "max_body_pitch_deg": 8.879062187063829,
+      "max_body_tilt_deg": 12.695392857817039,
+      "head_pitch_down_deg": [
+        -38.62775892744891,
+        22.19481093228057
+      ],
+      "head_yaw_minmax_deg": [
+        -64.19827221042866,
+        61.63960188146491
+      ],
+      "jaw_open_max_deg": 0.09078509485134648,
+      "peak_base_speed_mps": 0.23583170425611083,
+      "peak_body_joint_speed_rad_s": 6.500368463784743,
+      "peak_actuator_torque_nm": 0.5780262403267407
+    },
+    "zigzag_xl": {
+      "duration_s": 10.0,
+      "frames": 501,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.088288208284522,
+      "xy_end_cm": [
+        84.23344332671981,
+        21.140901637414924
+      ],
+      "max_center_excursion_cm": 87.187820908415,
+      "yaw_end_deg": 18.1262045109952,
+      "yaw_range_deg": 54.99769667854254,
+      "max_body_pitch_deg": 5.84018345528469,
+      "max_body_tilt_deg": 6.656201822337525,
+      "head_pitch_down_deg": [
+        -10.371441151129995,
+        37.25425691062406
+      ],
+      "head_yaw_minmax_deg": [
+        -20.036790250451087,
+        45.11489229240363
+      ],
+      "jaw_open_max_deg": 0.09883705779679024,
+      "peak_base_speed_mps": 0.5963121333272404,
+      "peak_body_joint_speed_rad_s": 7.414775440775718,
+      "peak_actuator_torque_nm": 0.9219743414918653,
+      "diagonal_landing_dx_dy_cm": [
+        [
+          66.5448324493876,
+          30.365965148347595
+        ],
+        [
+          17.68861087733221,
+          -9.22506351093267
+        ]
+      ],
+      "pause_drift_cm": [
+        6.644332113855904,
+        0.089429390139285
+      ],
+      "pause_double_contact_percent": [
+        75.60975609756098,
+        100.0
+      ]
+    },
+    "laugh_xl": {
+      "duration_s": 6.24,
+      "frames": 313,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.463594587510652,
+      "xy_end_cm": [
+        0.09408097130421625,
+        0.07442580814977874
+      ],
+      "max_center_excursion_cm": 2.0783622923141443,
+      "yaw_end_deg": -0.5727163669742531,
+      "yaw_range_deg": 3.845779424316635,
+      "max_body_pitch_deg": 20.639845798029857,
+      "max_body_tilt_deg": 20.639850156947404,
+      "head_pitch_down_deg": [
+        -11.618975714046325,
+        44.09134936966983
+      ],
+      "head_yaw_minmax_deg": [
+        -18.422022866381354,
+        -3.3104630679903955
+      ],
+      "jaw_open_max_deg": 18.233604651438412,
+      "peak_base_speed_mps": 0.17062522024418778,
+      "peak_body_joint_speed_rad_s": 6.932945427178202,
+      "peak_actuator_torque_nm": 0.32948077792774694
+    },
+    "spin_540": {
+      "duration_s": 12.76,
+      "frames": 639,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.451496723441771,
+      "xy_end_cm": [
+        -2.030332063430046,
+        -3.4971401990260285
+      ],
+      "max_center_excursion_cm": 6.285850429110612,
+      "yaw_end_deg": 529.2574354712763,
+      "yaw_range_deg": 529.3578641315404,
+      "max_body_pitch_deg": 9.668546008994898,
+      "max_body_tilt_deg": 9.669860264833037,
+      "head_pitch_down_deg": [
+        -19.627950461591205,
+        12.117345650700791
+      ],
+      "head_yaw_minmax_deg": [
+        -3.3020340399863546,
+        26.424811354263113
+      ],
+      "jaw_open_max_deg": 13.670796775942595,
+      "peak_base_speed_mps": 0.24876950881981028,
+      "peak_body_joint_speed_rad_s": 5.773895923520578,
+      "peak_actuator_torque_nm": 0.4748426258065901
+    },
+    "kick_turn_xl": {
+      "duration_s": 13.92,
+      "frames": 697,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 10.822441855838198,
+      "xy_end_cm": [
+        54.4245979038703,
+        0.3896697978662932
+      ],
+      "max_center_excursion_cm": 55.95309108105021,
+      "yaw_end_deg": 224.93139898677555,
+      "yaw_range_deg": 271.0042071030144,
+      "max_body_pitch_deg": 7.052573254515609,
+      "max_body_tilt_deg": 8.559958917788737,
+      "head_pitch_down_deg": [
+        -13.65626664022718,
+        40.2108225562839
+      ],
+      "head_yaw_minmax_deg": [
+        -22.074932155391785,
+        24.197079313732964
+      ],
+      "jaw_open_max_deg": 12.560102924109291,
+      "peak_base_speed_mps": 0.552932195587199,
+      "peak_body_joint_speed_rad_s": 6.957853260550863,
+      "peak_actuator_torque_nm": 0.8807864122504562,
+      "kick_site_rise_cm": [
+        2.4993336435889746,
+        2.451772398226461
+      ],
+      "pivot_deg": 222.12573433920687,
+      "lunge_cm": 33.73250335029993
+    },
+    "rebound_xl": {
+      "duration_s": 11.0,
+      "frames": 551,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.179812553171601,
+      "xy_end_cm": [
+        84.72766018675763,
+        36.112955981964376
+      ],
+      "max_center_excursion_cm": 92.95968239578441,
+      "yaw_end_deg": 45.42332172209442,
+      "yaw_range_deg": 71.22743471943886,
+      "max_body_pitch_deg": 12.852917277799286,
+      "max_body_tilt_deg": 12.855196212596107,
+      "head_pitch_down_deg": [
+        -20.63491335951952,
+        31.126424028020722
+      ],
+      "head_yaw_minmax_deg": [
+        -33.66489874392984,
+        55.09518398792429
+      ],
+      "jaw_open_max_deg": 17.110408245466445,
+      "peak_base_speed_mps": 0.5866060832527992,
+      "peak_body_joint_speed_rad_s": 6.805637244038868,
+      "peak_actuator_torque_nm": 0.8158235108292716,
+      "stage_xy_cm": [
+        [
+          -22.353203862683777,
+          2.3570120246758326
+        ],
+        [
+          46.92458692876167,
+          15.627795051553392
+        ],
+        [
+          7.411328965838091,
+          -3.813329908494193
+        ],
+        [
+          0.20317356633619355,
+          0.18573930741521671
+        ],
+        [
+          52.52419484755833,
+          21.76570331768064
+        ]
+      ]
+    },
+    "glitch_xl": {
+      "duration_s": 4.8,
+      "frames": 241,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.654340286680497,
+      "xy_end_cm": [
+        0.05826449926439911,
+        -0.01630326548768401
+      ],
+      "max_center_excursion_cm": 0.07887938673382931,
+      "yaw_end_deg": 0.2637165202810634,
+      "yaw_range_deg": 1.2631582046471164,
+      "max_body_pitch_deg": 0.9223214903410245,
+      "max_body_tilt_deg": 0.9242645512703188,
+      "head_pitch_down_deg": [
+        2.3811554516073965,
+        14.383267624596805
+      ],
+      "head_yaw_minmax_deg": [
+        -36.12101224369549,
+        49.78959422389979
+      ],
+      "jaw_open_max_deg": 14.505249123443443,
+      "peak_base_speed_mps": 0.00989152125136193,
+      "peak_body_joint_speed_rad_s": 7.421412124528589,
+      "peak_actuator_torque_nm": 0.3223687918221071
+    },
+    "turn_xl": {
+      "duration_s": 7.8,
+      "frames": 391,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.436702155785095,
+      "xy_end_cm": [
+        -0.23104281038652683,
+        -1.0171252119069252
+      ],
+      "max_center_excursion_cm": 3.624087986649916,
+      "yaw_end_deg": -37.24841836222638,
+      "yaw_range_deg": 136.90323973061913,
+      "max_body_pitch_deg": 1.3735726575567608,
+      "max_body_tilt_deg": 6.592028115903146,
+      "head_pitch_down_deg": [
+        -12.042222036602348,
+        20.087805908524384
+      ],
+      "head_yaw_minmax_deg": [
+        -34.02754844374009,
+        24.812126438039524
+      ],
+      "jaw_open_max_deg": 0.07767179391121598,
+      "peak_base_speed_mps": 0.2672597254433128,
+      "peak_body_joint_speed_rad_s": 5.946256466871338,
+      "peak_actuator_torque_nm": 0.43325887053490697,
+      "left_turn_deg": 96.3024790372407
+    },
+    "box_pop": {
+      "duration_s": 11.72,
+      "frames": 587,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.173505558443003,
+      "xy_end_cm": [
+        33.06958972533594,
+        -9.33373627586686
+      ],
+      "max_center_excursion_cm": 69.37230064240251,
+      "yaw_end_deg": 21.466762569557964,
+      "yaw_range_deg": 62.827013201133326,
+      "max_body_pitch_deg": 12.878031160428197,
+      "max_body_tilt_deg": 12.87807656001045,
+      "head_pitch_down_deg": [
+        -16.44238970350353,
+        26.865913228735977
+      ],
+      "head_yaw_minmax_deg": [
+        -30.812415119406268,
+        24.821708872201352
+      ],
+      "jaw_open_max_deg": 16.599848602028093,
+      "peak_base_speed_mps": 0.5755186098056636,
+      "peak_body_joint_speed_rad_s": 7.415167191646761,
+      "peak_actuator_torque_nm": 0.8348874732580449
+    },
+    "orbit_rewind": {
+      "duration_s": 11.66,
+      "frames": 584,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.26246875692427,
+      "xy_end_cm": [
+        20.781097060915485,
+        -20.636028516165343
+      ],
+      "max_center_excursion_cm": 36.83346391061956,
+      "yaw_end_deg": 57.316939619986165,
+      "yaw_range_deg": 202.4230477921252,
+      "max_body_pitch_deg": 12.917505972695736,
+      "max_body_tilt_deg": 12.917938117306027,
+      "head_pitch_down_deg": [
+        -11.92800346849305,
+        20.23713670840196
+      ],
+      "head_yaw_minmax_deg": [
+        -32.27391678206765,
+        32.500668877200944
+      ],
+      "jaw_open_max_deg": 14.298668432348778,
+      "peak_base_speed_mps": 0.3071992529007594,
+      "peak_body_joint_speed_rad_s": 5.298326307955173,
+      "peak_actuator_torque_nm": 0.6213194814135409
+    },
+    "kick_rewind": {
+      "duration_s": 11.6,
+      "frames": 581,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.340442211102083,
+      "xy_end_cm": [
+        31.11218129961894,
+        -19.307365391756846
+      ],
+      "max_center_excursion_cm": 36.812040879584636,
+      "yaw_end_deg": 136.54747321835885,
+      "yaw_range_deg": 199.43041620589835,
+      "max_body_pitch_deg": 16.233120264606278,
+      "max_body_tilt_deg": 16.23333500881424,
+      "head_pitch_down_deg": [
+        -24.684736125211494,
+        11.65252407448566
+      ],
+      "head_yaw_minmax_deg": [
+        -45.885364030198055,
+        12.77759675251517
+      ],
+      "jaw_open_max_deg": 13.143060767745494,
+      "peak_base_speed_mps": 0.28161708399503227,
+      "peak_body_joint_speed_rad_s": 8.103002182910611,
+      "peak_actuator_torque_nm": 0.9697991876740593,
+      "kick_site_rise_cm": [
+        2.206558302269997,
+        2.0543937141623125
+      ],
+      "pivot_deg": 164.4387016389477
+    },
+    "ballet_switch": {
+      "duration_s": 12.4,
+      "frames": 621,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.511666269385817,
+      "xy_end_cm": [
+        3.4994253371306376,
+        1.5667345877092855
+      ],
+      "max_center_excursion_cm": 9.293714835656571,
+      "yaw_end_deg": -21.311602833448234,
+      "yaw_range_deg": 68.71387977169103,
+      "max_body_pitch_deg": 13.57127562263864,
+      "max_body_tilt_deg": 28.072285797194837,
+      "head_pitch_down_deg": [
+        -6.759932572755462,
+        75.4382359813875
+      ],
+      "head_yaw_minmax_deg": [
+        -129.7264831451679,
+        110.81617031237522
+      ],
+      "jaw_open_max_deg": 7.4451967699514014,
+      "peak_base_speed_mps": 0.3532866784891459,
+      "peak_body_joint_speed_rad_s": 9.17252527155761,
+      "peak_actuator_torque_nm": 0.6883476695484223,
+      "left_hold_support_percent": 100.0,
+      "left_hold_foot_max_cm": 11.02048621165695,
+      "right_hold_support_percent": 100.0,
+      "right_hold_foot_max_cm": 8.660981668124599
+    },
+    "wave_slalom": {
+      "duration_s": 10.2,
+      "frames": 511,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 10.958754559196327,
+      "xy_end_cm": [
+        60.41067849072495,
+        43.78287001497368
+      ],
+      "max_center_excursion_cm": 128.05838176530452,
+      "yaw_end_deg": 45.42213031643058,
+      "yaw_range_deg": 72.56903266818067,
+      "max_body_pitch_deg": 18.586799419213396,
+      "max_body_tilt_deg": 18.587259456746615,
+      "head_pitch_down_deg": [
+        -39.987850332195926,
+        39.08671964656727
+      ],
+      "head_yaw_minmax_deg": [
+        -68.52021322142501,
+        60.234542824153195
+      ],
+      "jaw_open_max_deg": 17.143586541083323,
+      "peak_base_speed_mps": 0.6434741999317666,
+      "peak_body_joint_speed_rad_s": 8.992021875790224,
+      "peak_actuator_torque_nm": 0.9466252280507523
+    },
+    "left_stand_kick": {
+      "duration_s": 10.6,
+      "frames": 531,
+      "nonfoot_frames": 0,
+      "ended_on_two_feet": true,
+      "min_base_height_cm": 11.528506998082957,
+      "xy_end_cm": [
+        -0.44426710703755234,
+        1.4247521400699068
+      ],
+      "max_center_excursion_cm": 6.985384878259061,
+      "yaw_end_deg": 4.9903327772875485,
+      "yaw_range_deg": 126.43430500147272,
+      "max_body_pitch_deg": 1.7639852491867256,
+      "max_body_tilt_deg": 27.95995119318534,
+      "head_pitch_down_deg": [
+        -11.889730552956548,
+        74.89587686667966
+      ],
+      "head_yaw_minmax_deg": [
+        -11.628976627512504,
+        111.17325020945331
+      ],
+      "jaw_open_max_deg": 0.09163522053738346,
+      "peak_base_speed_mps": 0.2851886723526184,
+      "peak_body_joint_speed_rad_s": 9.590079703291101,
+      "peak_actuator_torque_nm": 1.0300420069605019,
+      "hold_left_time_s": 1.5,
+      "hold_left_only_percent": 100.0,
+      "kick_out_left_only_percent": 100.0,
+      "kick_right_forward_cm": 11.37263566058834,
+      "kick_right_relative_front_cm": 1.576599849181241,
+      "hold_head_pitch_mean_deg": 32.05124562064513,
+      "kick_head_up_deg": 4.010383481771224,
+      "head_joint_turn_range_deg": 35.97526721104789,
+      "return_xy_error_cm": 1.4924114456239255,
+      "return_head_max_joint_error_deg": 1.370687106736178
+    }
+  }
+}
