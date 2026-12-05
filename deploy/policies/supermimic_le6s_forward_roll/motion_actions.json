@@ -1,0 +1,118 @@
+{
+  "format": "xgoduck-supermimic-motion-actions",
+  "version": 1,
+  "run_name": "le6s_plus_forward_roll_v1",
+  "fps": 50.0,
+  "time_axis": "concatenated_motion_frames (same index as ONNX time_step)",
+  "note": "Feed the selected action's reference goal stream from start..end; the default trajectory is used when no variant is given.",
+  "actions": {
+    "test_bear_shake": {
+      "command_interface": "motion",
+      "default_clip_id": 31,
+      "trajectories": [
+        {
+          "variant": "test_bear_shake_50hz",
+          "clip_id": 31,
+          "start": 0,
+          "end": 170
+        }
+      ]
+    },
+    "test_frog_laugh": {
+      "command_interface": "motion",
+      "default_clip_id": 32,
+      "trajectories": [
+        {
+          "variant": "test_frog_laugh_50hz",
+          "clip_id": 32,
+          "start": 170,
+          "end": 460
+        }
+      ]
+    },
+    "test_kick": {
+      "command_interface": "motion",
+      "default_clip_id": 33,
+      "trajectories": [
+        {
+          "variant": "test_kick_50hz",
+          "clip_id": 33,
+          "start": 460,
+          "end": 603
+        }
+      ]
+    },
+    "test_sidestep": {
+      "command_interface": "motion",
+      "default_clip_id": 34,
+      "trajectories": [
+        {
+          "variant": "test_sidestep_50hz",
+          "clip_id": 34,
+          "start": 603,
+          "end": 808
+        }
+      ]
+    },
+    "test_jumpinplace_push": {
+      "command_interface": "motion",
+      "default_clip_id": 49,
+      "trajectories": [
+        {
+          "variant": "test_jumpinplace_push_50hz",
+          "clip_id": 49,
+          "start": 808,
+          "end": 1107
+        }
+      ]
+    },
+    "test_punchboxing_jumpinplace": {
+      "command_interface": "motion",
+      "default_clip_id": 51,
+      "trajectories": [
+        {
+          "variant": "test_punchboxing_jumpinplace_50hz",
+          "clip_id": 51,
+          "start": 1107,
+          "end": 1406
+        }
+      ]
+    },
+    "test_punchboxing_push": {
+      "command_interface": "motion",
+      "default_clip_id": 52,
+      "trajectories": [
+        {
+          "variant": "test_punchboxing_push_50hz",
+          "clip_id": 52,
+          "start": 1406,
+          "end": 1682
+        }
+      ]
+    },
+    "test_punchkarate_stand": {
+      "command_interface": "motion",
+      "default_clip_id": 55,
+      "trajectories": [
+        {
+          "variant": "test_punchkarate_stand_50hz",
+          "clip_id": 55,
+          "start": 1682,
+          "end": 1977
+        }
+      ]
+    },
+    "forward_roll_real": {
+      "command_interface": "motion",
+      "default_clip_id": 59,
+      "trajectories": [
+        {
+          "variant": "forward_roll_real_50hz_final",
+          "clip_id": 59,
+          "start": 1977,
+          "end": 2148
+        }
+      ]
+    }
+  }
+}
