@@ -13,7 +13,8 @@ class Follower:
     def __init__(self, fovy, distance):
         f = IMAGE_HEIGHT / (2 * math.tan(math.radians(fovy) / 2))
         self.K = np.array([[f, 0, (IMAGE_WIDTH-1)/2],
-                           [0, f, (IMAGE_HEIGHT-1)/2], [0, 0, 1.]])
+                           [0, f, (IMAGE_HEIGHT-1)/2],
+                           [0, 0, 1.]])
         params = cv2.aruco.DetectorParameters()
         params.cornerRefinementMethod = cv2.aruco.CORNER_REFINE_SUBPIX
         self.detector = cv2.aruco.ArucoDetector(ARUCO_DICT, params)
