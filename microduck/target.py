@@ -19,11 +19,11 @@ class MovingBoard:
     def update(self, t, data):
         """根据仿真时间更新标记位置。"""
         if t >= self.next_change:
-            self.goal_heading = self.rng.uniform(-0.85, 0.85)
+            self.goal_heading = self.rng.uniform(0, 1.57)
             self.goal_speed = self.rng.uniform(0.05, 0.10)
-            self.next_change = t + self.rng.uniform(1.5, 4)
-        self.heading += (self.goal_heading - self.heading) * CONTROL_DT
-        self.speed += (self.goal_speed - self.speed) * CONTROL_DT
+            self.next_change = t + self.rng.uniform(0.3, 1)
+        self.heading += (self.goal_heading - self.heading) * 0.2
+        self.speed += (self.goal_speed - self.speed) * 0.2
         self.xy += self.speed * CONTROL_DT * np.array(
             [math.cos(self.heading), math.sin(self.heading)])
         data.mocap_pos[0] = [*self.xy, 0.245]
