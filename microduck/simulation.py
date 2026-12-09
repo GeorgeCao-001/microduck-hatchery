@@ -21,7 +21,7 @@ def run(args):
     board = MovingBoard(args.seed)
     follower = Follower(model.camera("head_camera").fovy.item(), args.distance)
     observer = mj.MjvCamera()
-    observer.distance, observer.azimuth, observer.elevation = 1.55, 115, -20
+    observer.distance, observer.azimuth, observer.elevation = 2, 0, -90
     errors, bearings = [], []
     visible = frames = 0
     start = time.monotonic()

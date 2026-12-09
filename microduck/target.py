@@ -11,7 +11,7 @@ class MovingBoard:
 
     def __init__(self, seed):
         self.rng = np.random.default_rng(seed)
-        self.xy = np.array([0.89, 0.08])
+        self.xy = np.array([0.60, 0.08])
         self.heading = 0.
         self.speed = 0.075
         self.next_change = 0.
@@ -19,8 +19,8 @@ class MovingBoard:
     def update(self, t, data):
         """根据仿真时间更新标记位置。"""
         if t >= self.next_change:
-            self.goal_heading = self.rng.uniform(0, 1.57)
-            self.goal_speed = self.rng.uniform(0.05, 0.10)
+            self.goal_heading = self.rng.uniform(-1.57, 1.57)
+            self.goal_speed = self.rng.uniform(0.15, 0.20)
             self.next_change = t + self.rng.uniform(0.3, 1)
         self.heading += (self.goal_heading - self.heading) * 0.2
         self.speed += (self.goal_speed - self.speed) * 0.2
