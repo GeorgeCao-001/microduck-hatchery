@@ -10,6 +10,7 @@
 | `test-support/` | 官方跨模块测试支持库。 |
 | `duck-ether/` | 模拟设备间无线广播的离线工具。 |
 | [hatchery-shell/](hatchery-shell/README.md) | 现有只读 Python 样例工具，独立于正式设备架构。 |
+| [supermimic_adapter/](supermimic_adapter/README.md) | SuperMimic ONNX 离线编译与 robotd 契约验证。 |
 | `check_shell.py` | 启动并关闭临时样例服务，检查本地 HTTP/WS 和静态资源。 |
 
 ## 本地样例检查

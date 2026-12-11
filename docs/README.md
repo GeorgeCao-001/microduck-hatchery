@@ -17,6 +17,7 @@
 | [设备模块](../src/README.md) | daemons / libraries；官方板端源码、维护入口与其余预留说明 |
 | [共享协议](../protocol/README.md) | 正式协议模块位置与现有样例 JSON 的区别 |
 | [本地样例工具](../tools/hatchery-shell/README.md) | 只读服务入口、检查与已知缺口 |
+| [SUPERMIMIC_ADAPTER.md](SUPERMIMIC_ADAPTER.md) | 有状态 ONNX 的离线验收、板端注册与回滚 |
 | [本地开发交接](../Microduck-Hatchery-Local-Development-Handoff.md) | 全栈接手要求与 15 关节映射 |
 | [Web 文档索引](../web/docs/README.md) | Web 资料分类、有效文档与旧文档替代入口 |
 | [Web 实际状态](../web/docs/LOCAL_STATUS.md) | 我们自己的验证、历史结果与未验收项 |

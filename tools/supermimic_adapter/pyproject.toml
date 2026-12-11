@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "supermimic-adapter"
+version = "1.0.0"
+description = "Compile SuperMimic policies for the Microduck robotd ONNX contract"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "onnx>=1.16", "onnxruntime>=1.18"]
+
+[project.scripts]
+supermimic-adapter = "supermimic_adapter.cli:main"
