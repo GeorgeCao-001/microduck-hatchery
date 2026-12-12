@@ -1,0 +1,2 @@
+ultralytics==8.4.129
+lap==0.5.13

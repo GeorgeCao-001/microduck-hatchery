@@ -8,10 +8,7 @@ from vendor.microduck_runtime.scripts.infer_policy import PolicyInference
 from .config import ARUCO_DICT, CONTROL_DT, SCENE_PATH, TAG_EDGE, TAG_ID, VENDOR_DIR
 
 
-def make_scene():
-    """创建仿真模型、运行状态和行走策略。"""
-    spec = mj.MjSpec.from_file(str(SCENE_PATH))
-    spec.delete(spec.body("ball"))
+def _add_aruco(spec):
     board = spec.worldbody.add_body(name="aruco", mocap=True)
 
     def box(pos, size, shade):
@@ -26,6 +23,12 @@ def make_scene():
         box([-0.00025, (2.5-col)*cell, (2.5-row)*cell],
             [0.00025, cell/2, cell/2], 0.015)
 
+
+def make_scene(add_targets=_add_aruco):
+    """创建小鸭、指定的仿真目标、相机和行走策略。"""
+    spec = mj.MjSpec.from_file(str(SCENE_PATH))
+    spec.delete(spec.body("ball"))
+    add_targets(spec)
     model = spec.compile()
     model.opt.timestep = CONTROL_DT / 4
     data = mj.MjData(model)

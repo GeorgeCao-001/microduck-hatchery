@@ -1,0 +1,9 @@
+# 步行时相邻画面可能位移半个框宽。补偿相机晃动后按 IoU 关联，
+# 降低检测分数波动对已存在轨迹的影响；新轨迹仍需更高的分数。
+tracker_type: bytetrack
+track_high_thresh: 0.15
+track_low_thresh: 0.06
+new_track_thresh: 0.25
+track_buffer: 30
+match_thresh: 0.95
+fuse_score: false

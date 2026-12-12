@@ -14,3 +14,4 @@ ARUCO_DICT = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50)
 
 CONTROL_DT = 0.02  # 每 0.02 秒进行一次控制，即 50 Hz。
 VISION_STEPS = 4  # 每 4 个控制周期处理一帧图像，即 12.5 Hz。
+YOLO_VISION_STEPS = 2  # 25 Hz，减小步态晃动时相邻检测框的位移。
