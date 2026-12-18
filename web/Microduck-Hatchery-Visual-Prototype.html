@@ -1135,41 +1135,54 @@ body.is-home-monograph.home-theme-dark .monograph-backdrop .mb-dark{opacity:1}
 .ambient-cursor-aura{display:none !important}
 
 /* ==========================================================================
-   HEADER · FROSTED GLASS-PAPER BAR & SLIDING PILL NAV
+   HEADER · GPU-COMPOSITED EDITORIAL BAR & SLIDING PILL NAV
+   Zero backdrop-filter readbacks & zero full-width box-shadow repaints:
+   scrolled ivory (#FFFEFA) & dark forest (#1C221C) surfaces crossfade purely
+   via pre-rasterized GPU opacity pseudo-layers (::before / ::after).
    ========================================================================== */
 .site-header{
-  position:sticky;top:0;z-index:35;
+  position:sticky;top:0;z-index:35;isolation:isolate;
   height:80px;max-width:none;padding:0 clamp(24px,5vw,72px);
-  background:rgba(245,243,238,.82);
-  backdrop-filter:blur(16px) saturate(140%);
-  -webkit-backdrop-filter:blur(16px) saturate(140%);
-  border-bottom:1px solid rgba(33,37,31,.08);
-  transition:background-color .48s var(--ease-smooth),box-shadow .45s var(--ease-smooth),border-color .45s ease,color .42s ease;
+  background:var(--paper);
+  border-bottom:0;
+  box-shadow:inset 0 -1px 0 rgba(33,37,31,.08);
+  transform:translateZ(0);
+  backface-visibility:hidden;
+  contain:layout style;
+  transition:color .42s var(--ease-smooth);
 }
-.site-header.is-scrolled{
-  background:rgba(255,254,250,.92);
-  border-bottom-color:rgba(33,37,31,.11);
-  box-shadow:0 12px 36px rgba(33,37,31,.06);
+.site-header::before,
+.site-header::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  opacity:0;will-change:opacity;transform:translateZ(0);
+  contain:layout style;
 }
-/* Seamless Dark Forest Header Morph while inside Act 02 (#202620)
-   Opaque-tinted surface avoids costly live-video backdrop-filter blur readbacks! */
-.site-header.is-dark-stage{
-  background:rgba(26,32,26,.95);
-  backdrop-filter:none;
-  -webkit-backdrop-filter:none;
-  border-bottom-color:rgba(244,244,235,.1);
-  color:var(--on-dark);
-  box-shadow:0 14px 36px rgba(0,0,0,.22);
+.site-header::before{
+  z-index:-2;
+  background:var(--surface);
+  box-shadow:inset 0 -1px 0 rgba(33,37,31,.11),0 10px 28px rgba(33,37,31,.06);
+  transition:opacity .36s var(--ease-smooth);
 }
+.site-header::after{
+  z-index:-1;
+  background:#1c221c;
+  box-shadow:inset 0 -1px 0 rgba(244,244,235,.1),0 14px 34px rgba(0,0,0,.22);
+  transition:opacity .52s var(--ease-smooth);
+}
+.site-header.is-scrolled::before{opacity:1}
+/* Seamless Dark Forest Header Morph while inside Act 02 (#202620) */
+.site-header.is-dark-stage{color:var(--on-dark)}
+.site-header.is-dark-stage::after{opacity:1}
 .site-header.is-dark-stage .brand{color:var(--on-dark)}
 .site-header.is-dark-stage .brand-mark{color:var(--ink)}
 .site-header.is-dark-stage .brand-hatchery{border-left-color:rgba(244,244,235,.22)}
 .site-header.is-dark-stage .site-nav-links{
   background:rgba(255,255,255,.07);border-color:rgba(244,244,235,.12);
 }
-.site-header.is-dark-stage .site-nav-links a{color:rgba(244,244,235,.72)}
-.site-header.is-dark-stage .site-nav-links a:hover,
-.site-header.is-dark-stage .site-nav-links a.active{color:var(--ink)}
+.site-header.is-dark-stage .site-nav-links a{color:rgba(244,244,235,.74)}
+.site-header.is-dark-stage .site-nav-links a:hover{color:var(--on-dark)}
+.site-header.is-dark-stage .site-nav-links a.active,
+.site-header.is-dark-stage .site-nav-links a.active:hover{color:var(--ink)}
 .site-header.is-dark-stage .site-nav-pill{background:var(--on-dark);border-color:transparent}
 .site-header.is-dark-stage .nav-console{
   background:var(--accent);color:var(--ink);border-color:var(--accent);
@@ -1177,8 +1190,9 @@ body.is-home-monograph.home-theme-dark .monograph-backdrop .mb-dark{opacity:1}
 .site-header.is-dark-stage .nav-console:hover{
   background:var(--on-dark);color:var(--ink);border-color:var(--on-dark);
 }
-.brand{gap:11px}
+.brand{gap:11px;transition:color .42s var(--ease-smooth)}
 .brand-word{display:inline-flex;align-items:center}
+.brand-hatchery{transition:border-color .42s var(--ease-smooth)}
 .brand-mark{
   transition:transform .44s var(--ease-spring),box-shadow .3s ease;
   box-shadow:0 1px 3px rgba(33,37,31,.12);
@@ -1194,12 +1208,13 @@ body.is-home-monograph.home-theme-dark .monograph-backdrop .mb-dark{opacity:1}
   padding:4px;border-radius:999px;
   background:rgba(33,37,31,.045);
   border:1px solid rgba(33,37,31,.06);
+  transition:background-color .42s var(--ease-smooth),border-color .42s var(--ease-smooth);
 }
 .site-nav-links a{
   position:relative;z-index:1;
   padding:7px 16px;border-radius:999px;
   font-size:13.5px;font-weight:700;color:var(--muted);
-  transition:color .25s ease;
+  transition:color .36s var(--ease-smooth);
 }
 .site-nav-links a:hover{text-decoration:none;color:var(--ink)}
 .site-nav-links a.active{text-decoration:none;color:var(--ink)}
@@ -1210,7 +1225,7 @@ body.is-home-monograph.home-theme-dark .monograph-backdrop .mb-dark{opacity:1}
   border:1px solid rgba(33,37,31,.09);
   box-shadow:0 2px 8px rgba(33,37,31,.08);
   pointer-events:none;opacity:0;
-  transition:transform .48s var(--ease-expo),width .48s var(--ease-expo),opacity .25s ease;
+  transition:transform .48s var(--ease-expo),width .48s var(--ease-expo),opacity .25s ease,background-color .42s var(--ease-smooth),border-color .42s var(--ease-smooth);
   will-change:transform,width;
 }
 .site-nav-pill.is-ready{opacity:1}
@@ -1220,7 +1235,7 @@ body.is-home-monograph.home-theme-dark .monograph-backdrop .mb-dark{opacity:1}
   background:var(--ink);color:var(--on-dark);
   font-size:13.5px;font-weight:700;
   box-shadow:0 4px 14px rgba(33,37,31,.14);
-  transition:background-color .28s var(--ease-smooth),color .28s ease,border-color .28s ease,box-shadow .32s ease,transform .32s var(--ease-expo);
+  transition:background-color .38s var(--ease-smooth),color .38s var(--ease-smooth),border-color .38s var(--ease-smooth),transform .32s var(--ease-expo);
 }
 .nav-console:hover{
   background:var(--accent);color:var(--ink);border-color:var(--accent);
@@ -2339,7 +2354,7 @@ dialog::backdrop{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
   .scroll-mouse::after,.dark-showcase::before,.dark-radar-art,.video-placeholder::after,.chart-svg .chart-pulse,.wave-live-dot::after{animation:none !important}
   #main.page-enter,.hero-reveal{animation:none !important;opacity:1 !important;transform:none !important}
   .hero-title-mask .line-mask > span,.hero-title-mask em::after,.reveal,.curtain-reveal,.curtain-reveal img,.curtain-reveal video,.chapter-body,.chapter-curtain,.chapter-curtain img,.chapter-curtain video,.home-frontispiece .hero-backdrop{opacity:1 !important;clip-path:none !important;transform:none !important;transition:none !important}
-  .button,.glow-card,.lesson,.case-item,.parallax-media img,.monograph-plate img,.site-nav-pill,.directory-row{transition:none !important;transform:none !important}
+  .button,.glow-card,.lesson,.case-item,.parallax-media img,.monograph-plate img,.site-nav-pill,.directory-row,.site-header,.site-header::before,.site-header::after,.site-header .brand,.site-header .brand-hatchery,.site-header .site-nav-links,.site-header .nav-console{transition:none !important;transform:none !important}
 }
 
 </style>
@@ -7208,18 +7223,29 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
     heroStageHeight: 760,
     parallaxImgs: [],
     depthNodes: [],
+    headerEl: null,
+    headerScrolled: false,
     monographActive: false,
     chapters: [],
+    chapterVideos: [],
     activeChapterIdx: -1,
+    activeBg: '',
+    activeDark: false,
+    chapterDirty: false,
+    computeChapter: null,
+    applyChapter: null,
     backdropEl: null,
     chapterRailEl: null,
     chapterRailBtns: [],
     motesCanvas: null,
     motesCtx: null,
+    motesW: 0,
+    motesH: 0,
     motes: []
   };
 
   function ensureGlobalChrome() {
+    phys.headerEl = document.querySelector('.site-header');
     const navGroup = document.querySelector('.site-nav-links');
     if (navGroup && !navPillEl) {
       navPillEl = document.createElement('span');
@@ -7252,6 +7278,8 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
+      phys.motesW = rect.width;
+      phys.motesH = rect.height;
       canvas.width = Math.max(1, Math.round(rect.width * dpr));
       canvas.height = Math.max(1, Math.round(rect.height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -7290,12 +7318,18 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
     phys.normY += (phys.normTargetY - phys.normY) * 0.07;
     phys.scrollY += (phys.scrollTarget - phys.scrollY) * 0.14;
 
-    const header = document.querySelector('.site-header');
+    const header = phys.headerEl || (phys.headerEl = document.querySelector('.site-header'));
     const isDesktop = window.innerWidth > 860;
     const vh = window.innerHeight || 800;
 
-    // 1) PURE READ PHASE (zero forced reflows between writes!)
-    const activeChapter = phys.monographActive && phys.activeChapterIdx >= 0 ? phys.chapters[phys.activeChapterIdx] : null;
+    // 1) PURE READ PHASE (unified chapter boundary + parallax reads — zero forced reflows!)
+    let nextChapterIdx = -1;
+    if (phys.monographActive && phys.chapterDirty && phys.computeChapter) {
+      phys.chapterDirty = false;
+      nextChapterIdx = phys.computeChapter(vh);
+    }
+    const effectiveIdx = nextChapterIdx >= 0 ? nextChapterIdx : phys.activeChapterIdx;
+    const activeChapter = phys.monographActive && effectiveIdx >= 0 ? phys.chapters[effectiveIdx] : null;
     const depthWrites = [];
     if (isDesktop && phys.depthNodes.length) {
       for (const item of phys.depthNodes) {
@@ -7317,10 +7351,21 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
       }
     }
 
-    // 2) PURE WRITE PHASE
+    // 2) PURE WRITE PHASE (zero layout reads after writes!)
     if (header) {
-      header.classList.toggle('is-scrolled', phys.scrollTarget > 10);
-      if (!phys.monographActive) header.classList.remove('is-dark-stage');
+      const nextScrolled = phys.scrollTarget > 10;
+      if (nextScrolled !== phys.headerScrolled) {
+        phys.headerScrolled = nextScrolled;
+        header.classList.toggle('is-scrolled', nextScrolled);
+      }
+      if (!phys.monographActive && phys.activeDark) {
+        phys.activeDark = false;
+        header.classList.remove('is-dark-stage');
+      }
+    }
+
+    if (nextChapterIdx >= 0 && nextChapterIdx !== phys.activeChapterIdx && phys.applyChapter) {
+      phys.applyChapter(nextChapterIdx);
     }
 
     // Hero poster subtle pointer + scroll zoom parallax (only while cover is on/near screen)
@@ -7343,10 +7388,10 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
     // Ambient floating paper/gold motes only near top cover
     let keepRunning = false;
     const motesVisible = phys.scrollY < heroCutoff;
-    if (phys.motesCanvas && phys.motesCtx && motesVisible) {
+    if (phys.motesCanvas && phys.motesCtx && motesVisible && phys.motesW > 0 && phys.motesH > 0) {
       const ctx = phys.motesCtx;
-      const w = phys.motesCanvas.clientWidth;
-      const h = phys.motesCanvas.clientHeight;
+      const w = phys.motesW;
+      const h = phys.motesH;
       ctx.clearRect(0, 0, w, h);
       const t = (now || performance.now()) * 0.001;
       for (const m of phys.motes) {
@@ -7391,12 +7436,21 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
     phys.depthNodes = [];
     phys.monographActive = false;
     phys.chapters = [];
+    phys.chapterVideos = [];
     phys.activeChapterIdx = -1;
+    phys.activeBg = '';
+    phys.activeDark = false;
+    phys.chapterDirty = false;
+    phys.computeChapter = null;
+    phys.applyChapter = null;
+    phys.headerScrolled = false;
+    phys.motesW = 0;
+    phys.motesH = 0;
     phys.chapterRailBtns = [];
     document.body.classList.remove('is-home-monograph', 'home-theme-paper', 'home-theme-stone', 'home-theme-dark');
     if (phys.backdropEl) { phys.backdropEl.remove(); phys.backdropEl = null; }
     if (phys.chapterRailEl) { phys.chapterRailEl.remove(); phys.chapterRailEl = null; }
-    document.querySelector('.site-header')?.classList.remove('is-dark-stage');
+    (phys.headerEl || document.querySelector('.site-header'))?.classList.remove('is-dark-stage', 'is-scrolled');
   }
 
   function setupMagneticButtons() {
@@ -7434,8 +7488,9 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
     // GPU-composited fixed ambient backdrop crossfade + Keynote-style chapter dissolve.
     const chapters = [...document.querySelectorAll('#main .monograph-chapter[data-chapter]')];
     if (chapters.length) {
-      const header = document.querySelector('.site-header');
+      const header = phys.headerEl || (phys.headerEl = document.querySelector('.site-header'));
       phys.chapters = chapters;
+      phys.chapterVideos = chapters.map(sec => [...sec.querySelectorAll('video')]);
 
       // Fixed GPU-composited backdrop (pure opacity crossfade — 0ms full-document body repaint!)
       const backdrop = document.createElement('div');
@@ -7467,43 +7522,69 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
       let videoPlayTimer = 0;
       const applyChapter = (idx, force = false) => {
         if (!force && idx === phys.activeChapterIdx) return;
+        const prevIdx = phys.activeChapterIdx;
         phys.activeChapterIdx = idx;
         const activeSec = chapters[idx];
         const bg = activeSec?.dataset.chapterBg || 'paper';
         const isDark = activeSec?.dataset.chapterTheme === 'dark';
 
-        document.body.classList.remove('home-theme-paper', 'home-theme-stone', 'home-theme-dark');
-        if (phys.monographActive) {
+        if (phys.monographActive && (force || bg !== phys.activeBg)) {
+          const prevBg = phys.activeBg;
+          phys.activeBg = bg;
+          if (force) {
+            document.body.classList.remove('home-theme-paper', 'home-theme-stone', 'home-theme-dark');
+          } else if (prevBg) {
+            document.body.classList.remove(`home-theme-${prevBg}`);
+          }
           document.body.classList.add(`home-theme-${bg}`);
         }
-        header?.classList.toggle('is-dark-stage', isDark);
-        rail.classList.toggle('is-on-dark', isDark);
-        phys.chapterRailBtns.forEach((btn, i) => btn.classList.toggle('is-active', i === idx));
+        if (force || isDark !== phys.activeDark) {
+          phys.activeDark = isDark;
+          header?.classList.toggle('is-dark-stage', isDark);
+          rail.classList.toggle('is-on-dark', isDark);
+        }
+        if (force) {
+          phys.chapterRailBtns.forEach((btn, i) => btn.classList.toggle('is-active', i === idx));
+        } else {
+          if (prevIdx >= 0 && phys.chapterRailBtns[prevIdx]) {
+            phys.chapterRailBtns[prevIdx].classList.remove('is-active');
+          }
+          if (phys.chapterRailBtns[idx]) {
+            phys.chapterRailBtns[idx].classList.add('is-active');
+          }
+        }
 
         const toPlay = [];
-        chapters.forEach((sec, i) => {
-          sec.dataset.state = i < idx ? 'before' : i > idx ? 'after' : 'active';
-          sec.classList.toggle('is-active-chapter', i === idx);
+        for (let i = 0; i < chapters.length; i++) {
+          const sec = chapters[i];
+          const nextState = i < idx ? 'before' : i > idx ? 'after' : 'active';
+          if (sec.dataset.state !== nextState) sec.dataset.state = nextState;
+          const isActive = i === idx;
+          if (sec.classList.contains('is-active-chapter') !== isActive) {
+            sec.classList.toggle('is-active-chapter', isActive);
+          }
           if (phys.monographActive) {
-            sec.querySelectorAll('video').forEach(v => {
-              if (i === idx && !v.dataset.userPaused && !reducedMotion()) {
+            const vids = phys.chapterVideos[i];
+            for (let j = 0; j < vids.length; j++) {
+              const v = vids[j];
+              if (isActive && !v.dataset.userPaused && !reducedMotion()) {
                 toPlay.push(v);
-              } else if (i !== idx && !v.paused) {
+              } else if (!isActive && !v.paused) {
                 v.pause();
               }
-            });
+            }
           }
-        });
+        }
 
         clearTimeout(videoPlayTimer);
         if (toPlay.length) {
-          // Defer video decoder start slightly so frame 0 of the chapter crossfade stays 120fps smooth
+          // Defer video decoder start slightly so early frames of header & chapter crossfade stay silky
           videoPlayTimer = setTimeout(() => {
             if (phys.activeChapterIdx !== idx) return;
             toPlay.forEach(v => {
               if (!v.dataset.userPaused && v.paused) v.play().catch(() => {});
             });
-          }, 120);
+          }, 180);
         }
 
         root.dispatchEvent(new CustomEvent('hatchery:chapter-change', {
@@ -7511,8 +7592,8 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
         }));
       };
 
-      const computeActiveIndex = () => {
-        const vh = window.innerHeight || 800;
+      const computeActiveIndex = (vhArg) => {
+        const vh = vhArg || window.innerHeight || 800;
         const docH = document.documentElement.scrollHeight || 0;
         const sy = window.scrollY || 0;
         if (sy <= 20) return 0;
@@ -7542,25 +7623,21 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
         return best;
       };
 
-      let checkRaf = 0;
-      const scheduleChapterCheck = () => {
-        if (!phys.monographActive || checkRaf) return;
-        checkRaf = requestAnimationFrame(() => {
-          checkRaf = 0;
-          if (!phys.monographActive || !phys.chapters.length) return;
-          applyChapter(computeActiveIndex());
-        });
-      };
+      phys.computeChapter = computeActiveIndex;
+      phys.applyChapter = applyChapter;
 
       const syncMonographMode = () => {
         phys.heroStageHeight = phys.heroStage?.offsetHeight || 760;
         const desktop = window.innerWidth > 860 && !reducedMotion();
         phys.monographActive = desktop;
+        phys.chapterDirty = false;
         document.body.classList.toggle('is-home-monograph', desktop);
         backdrop.style.display = desktop ? '' : 'none';
         rail.style.display = desktop ? '' : 'none';
         if (!desktop) {
           clearTimeout(videoPlayTimer);
+          phys.activeBg = '';
+          phys.activeDark = false;
           document.body.classList.remove('home-theme-paper', 'home-theme-stone', 'home-theme-dark');
           header?.classList.remove('is-dark-stage');
           chapters.forEach(sec => {
@@ -7575,16 +7652,18 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
       syncMonographMode();
       // Reconcile once after app.js runs window.scrollTo(0, 0) on route change
       const initRaf = requestAnimationFrame(() => {
+        phys.scrollTarget = window.scrollY || 0;
+        phys.scrollY = phys.scrollTarget;
         if (phys.monographActive) applyChapter(computeActiveIndex(), true);
       });
-      window.addEventListener('scroll', scheduleChapterCheck, { passive: true });
       window.addEventListener('resize', syncMonographMode);
 
       cleanupFns.push(() => {
         clearTimeout(videoPlayTimer);
         cancelAnimationFrame(initRaf);
-        if (checkRaf) cancelAnimationFrame(checkRaf);
-        window.removeEventListener('scroll', scheduleChapterCheck);
+        phys.computeChapter = null;
+        phys.applyChapter = null;
+        phys.chapterDirty = false;
         window.removeEventListener('resize', syncMonographMode);
         document.body.classList.remove('is-home-monograph', 'home-theme-paper', 'home-theme-stone', 'home-theme-dark');
       });
@@ -8212,6 +8291,7 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
 
   window.addEventListener('scroll', () => {
     phys.scrollTarget = window.scrollY || 0;
+    phys.chapterDirty = true;
     wakePhysics();
   }, { passive: true });
 
