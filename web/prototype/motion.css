@@ -1,0 +1,1261 @@
+/* ==========================================================================
+   Microduck Hatchery · Complete Editorial Redesign & Silky Motion System
+   Palette preserved 100%: Paper #F5F3EE · Surface #FFFEFA · Ink #21251F
+   Accent #F2B544 · Moss #466448 · Terracotta #A54632 · Dark #202620
+   Console routes (#console/*) stay isolated via body.is-console.
+   ========================================================================== */
+
+:root{
+  --ease-expo:cubic-bezier(.16,1,.3,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --ease-smooth:cubic-bezier(.22,1,.36,1);
+  --shadow-xs:0 1px 2px rgba(33,37,31,.04);
+  --shadow-card:0 1px 2px rgba(33,37,31,.04),0 10px 28px rgba(33,37,31,.05);
+  --shadow-card-hover:0 4px 12px rgba(33,37,31,.07),0 22px 46px rgba(33,37,31,.095);
+  --shadow-accent:0 10px 24px rgba(33,37,31,.14);
+}
+
+/* Crisp architectural drafting-sheet paper background (static — zero body repaint!) */
+body:not(.is-console){
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(to right,rgba(33,37,31,.036) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(33,37,31,.036) 1px,transparent 1px),
+    radial-gradient(rgba(33,37,31,.05) 1px,transparent 0);
+  background-size:120px 120px,120px 120px,24px 24px;
+  background-position:-1px -1px,-1px -1px,12px 12px;
+}
+body.is-home-monograph #main,
+body.is-home-monograph .site-footer{
+  position:relative;z-index:1;
+}
+/* 100% GPU-Composited Ambient Room Backdrop (pure opacity crossfade, 0ms main-thread paint!) */
+.monograph-backdrop{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  contain:strict;
+}
+.monograph-backdrop > div{
+  position:absolute;inset:0;opacity:0;
+  transition:opacity .68s var(--ease-smooth);
+  will-change:opacity;transform:translateZ(0);
+}
+.monograph-backdrop .mb-stone{
+  background-color:#ecece5;
+  background-image:
+    linear-gradient(to right,rgba(33,37,31,.032) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(33,37,31,.032) 1px,transparent 1px),
+    radial-gradient(rgba(33,37,31,.045) 1px,transparent 0);
+  background-size:120px 120px,120px 120px,24px 24px;
+}
+.monograph-backdrop .mb-dark{background-color:#202620}
+body.is-home-monograph.home-theme-stone .monograph-backdrop .mb-stone{opacity:1}
+body.is-home-monograph.home-theme-dark .monograph-backdrop .mb-dark{opacity:1}
+.ambient-cursor-aura{display:none !important}
+
+/* ==========================================================================
+   HEADER · FROSTED GLASS-PAPER BAR & SLIDING PILL NAV
+   ========================================================================== */
+.site-header{
+  position:sticky;top:0;z-index:35;
+  height:80px;max-width:none;padding:0 clamp(24px,5vw,72px);
+  background:rgba(245,243,238,.82);
+  backdrop-filter:blur(16px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid rgba(33,37,31,.08);
+  transition:background-color .48s var(--ease-smooth),box-shadow .45s var(--ease-smooth),border-color .45s ease,color .42s ease;
+}
+.site-header.is-scrolled{
+  background:rgba(255,254,250,.92);
+  border-bottom-color:rgba(33,37,31,.11);
+  box-shadow:0 12px 36px rgba(33,37,31,.06);
+}
+/* Seamless Dark Forest Header Morph while inside Act 02 (#202620)
+   Opaque-tinted surface avoids costly live-video backdrop-filter blur readbacks! */
+.site-header.is-dark-stage{
+  background:rgba(26,32,26,.95);
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  border-bottom-color:rgba(244,244,235,.1);
+  color:var(--on-dark);
+  box-shadow:0 14px 36px rgba(0,0,0,.22);
+}
+.site-header.is-dark-stage .brand{color:var(--on-dark)}
+.site-header.is-dark-stage .brand-mark{color:var(--ink)}
+.site-header.is-dark-stage .brand-hatchery{border-left-color:rgba(244,244,235,.22)}
+.site-header.is-dark-stage .site-nav-links{
+  background:rgba(255,255,255,.07);border-color:rgba(244,244,235,.12);
+}
+.site-header.is-dark-stage .site-nav-links a{color:rgba(244,244,235,.72)}
+.site-header.is-dark-stage .site-nav-links a:hover,
+.site-header.is-dark-stage .site-nav-links a.active{color:var(--ink)}
+.site-header.is-dark-stage .site-nav-pill{background:var(--on-dark);border-color:transparent}
+.site-header.is-dark-stage .nav-console{
+  background:var(--accent);color:var(--ink);border-color:var(--accent);
+}
+.site-header.is-dark-stage .nav-console:hover{
+  background:var(--on-dark);color:var(--ink);border-color:var(--on-dark);
+}
+.brand{gap:11px}
+.brand-word{display:inline-flex;align-items:center}
+.brand-mark{
+  transition:transform .44s var(--ease-spring),box-shadow .3s ease;
+  box-shadow:0 1px 3px rgba(33,37,31,.12);
+}
+.brand:hover .brand-mark{
+  transform:rotate(-6deg) scale(1.08);
+  box-shadow:0 6px 14px rgba(33,37,31,.16);
+}
+.site-nav{display:flex;align-items:center;gap:14px}
+.site-nav-links{
+  position:relative;
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px;border-radius:999px;
+  background:rgba(33,37,31,.045);
+  border:1px solid rgba(33,37,31,.06);
+}
+.site-nav-links a{
+  position:relative;z-index:1;
+  padding:7px 16px;border-radius:999px;
+  font-size:13.5px;font-weight:700;color:var(--muted);
+  transition:color .25s ease;
+}
+.site-nav-links a:hover{text-decoration:none;color:var(--ink)}
+.site-nav-links a.active{text-decoration:none;color:var(--ink)}
+.site-nav-pill{
+  position:absolute;top:4px;bottom:4px;left:0;z-index:0;
+  border-radius:999px;
+  background:var(--surface);
+  border:1px solid rgba(33,37,31,.09);
+  box-shadow:0 2px 8px rgba(33,37,31,.08);
+  pointer-events:none;opacity:0;
+  transition:transform .48s var(--ease-expo),width .48s var(--ease-expo),opacity .25s ease;
+  will-change:transform,width;
+}
+.site-nav-pill.is-ready{opacity:1}
+.nav-console{
+  padding:9px 18px;border-radius:999px;
+  border:1.5px solid var(--ink);
+  background:var(--ink);color:var(--on-dark);
+  font-size:13.5px;font-weight:700;
+  box-shadow:0 4px 14px rgba(33,37,31,.14);
+  transition:background-color .28s var(--ease-smooth),color .28s ease,border-color .28s ease,box-shadow .32s ease,transform .32s var(--ease-expo);
+}
+.nav-console:hover{
+  background:var(--accent);color:var(--ink);border-color:var(--accent);
+  text-decoration:none;box-shadow:var(--shadow-accent);
+}
+
+/* ==========================================================================
+   TACTILE MAGNETIC BUTTONS & ROUTE CROSS-REVEAL
+   ========================================================================== */
+.button{
+  position:relative;overflow:hidden;border-radius:10px;
+  transition:transform .34s var(--ease-expo),box-shadow .34s var(--ease-smooth),background-color .24s ease,border-color .24s ease,color .24s ease;
+  will-change:transform;
+}
+.button:not(:disabled):hover{filter:none}
+.button:not(:disabled):active{transform:scale(.972) !important}
+.button.primary{
+  box-shadow:0 2px 6px rgba(33,37,31,.08);
+}
+.button.primary:not(:disabled):hover{
+  background:#f4bc4e;box-shadow:var(--shadow-accent);
+}
+.button.primary::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.5) 50%,transparent 80%);
+  transform:translateX(-145%);transition:transform .8s var(--ease-expo);pointer-events:none;
+}
+.button.primary:not(:disabled):hover::before{transform:translateX(145%)}
+.button.secondary{
+  background:rgba(255,254,250,.88);
+  backdrop-filter:blur(8px);
+  box-shadow:var(--shadow-xs);
+}
+.button.secondary:not(:disabled):hover{
+  background:var(--surface);border-color:rgba(33,37,31,.45);
+  box-shadow:0 12px 28px rgba(33,37,31,.09);
+}
+.dark .button.secondary{background:rgba(255,255,255,.04);border-color:rgba(244,244,235,.22)}
+.dark .button.secondary:not(:disabled):hover{background:rgba(255,255,255,.1);border-color:var(--accent);color:var(--on-dark)}
+.button.ghost{overflow:visible;color:var(--ink)}
+.button.ghost::after{content:" →";display:inline-block;transition:transform .34s var(--ease-expo)}
+.button.ghost:hover::after{transform:translateX(7px)}
+
+@keyframes routeEnter{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+#main.page-enter{animation:routeEnter .6s var(--ease-expo) both}
+
+/* ==========================================================================
+   #HOME · NATURAL FULL-HEIGHT MONOGRAPH WITH KEYNOTE-STYLE CHAPTER DISSOLVE
+   Full natural scroll inside every chapter (zero sticky lock, zero wheel hijack);
+   crossing a chapter boundary smoothly dissolves outgoing/incoming chapters
+   while morphing the entire viewport atmosphere (paper / stone / dark forest).
+   ========================================================================== */
+.monograph-flow{position:relative}
+.monograph-chapter{
+  position:relative;
+  scroll-margin-top:80px;
+}
+.monograph-chapter > .wrap{
+  width:100%;
+  position:relative;
+  z-index:2;
+}
+/* Fallback per-section tones (mobile <= 860px & prefers-reduced-motion) */
+.monograph-chapter[data-chapter-bg="paper"]{background-color:var(--paper)}
+.monograph-chapter[data-chapter-bg="stone"]{
+  background-color:#ecece5;
+  background-image:repeating-linear-gradient(-45deg,rgba(33,37,31,.022) 0,rgba(33,37,31,.022) 1px,transparent 1px,transparent 18px);
+}
+.monograph-chapter[data-chapter-bg="dark"]{background-color:var(--dark)}
+
+/* Unified Desktop Monograph Mode: fixed GPU backdrop owns the morphing room atmosphere */
+body.is-home-monograph .monograph-chapter{
+  background-color:transparent !important;
+  background-image:none !important;
+}
+body.is-home-monograph .monograph-chapter .chapter-body{
+  transition:
+    opacity .58s var(--ease-smooth),
+    transform .76s var(--ease-expo);
+}
+body.is-home-monograph .monograph-chapter[data-state="before"] .chapter-body{
+  opacity:.04;
+  transform:translate3d(0,-28px,0);
+}
+body.is-home-monograph .monograph-chapter[data-state="after"] .chapter-body{
+  opacity:.04;
+  transform:translate3d(0,38px,0);
+}
+body.is-home-monograph .monograph-chapter.is-active-chapter .chapter-body{
+  opacity:1;
+  transform:none;
+}
+
+/* Frontispiece poster dissolves gracefully upward when stepping into Foreword */
+body.is-home-monograph .home-frontispiece .hero-backdrop{
+  transition:opacity .62s var(--ease-smooth),transform .78s var(--ease-expo);
+}
+body.is-home-monograph .home-frontispiece[data-state="before"] .hero-backdrop{
+  opacity:.05;
+  transform:translate3d(0,-22px,0);
+}
+
+/* Chapter giant numerals & midnight-forest grid bloom cleanly on activation */
+body.is-home-monograph .monograph-chapter .bg-chapter-num{
+  opacity:0;
+  transition:opacity .72s var(--ease-smooth);
+}
+body.is-home-monograph .monograph-chapter.is-active-chapter .bg-chapter-num{opacity:1}
+body.is-home-monograph .monograph-dream .dark-grid-bg,
+body.is-home-monograph .monograph-dream .dark-radar-art{
+  opacity:0;
+  transition:opacity .75s var(--ease-smooth);
+}
+body.is-home-monograph .monograph-dream.is-active-chapter .dark-grid-bg{opacity:.36}
+body.is-home-monograph .monograph-dream.is-active-chapter .dark-radar-art{
+  opacity:.55;
+  animation-play-state:running;
+}
+
+/* Inner Keynote-Style Arrival Choreography (replays cleanly on every chapter cross) */
+body.is-home-monograph .monograph-chapter .chapter-kicker,
+body.is-home-monograph .monograph-chapter .folio-mark{
+  opacity:0;transform:translate3d(0,14px,0);
+  transition:opacity .54s var(--ease-smooth),transform .72s var(--ease-expo);
+}
+body.is-home-monograph .monograph-chapter.is-active-chapter .chapter-kicker,
+body.is-home-monograph .monograph-chapter.is-active-chapter .folio-mark{
+  opacity:1;transform:none;transition-delay:.05s;
+}
+body.is-home-monograph .monograph-chapter .hero-title-mask .line-mask > span{
+  transform:translateY(106%);opacity:.001;
+  transition:transform .82s var(--ease-expo),opacity .58s ease;
+}
+body.is-home-monograph .monograph-chapter.is-active-chapter .hero-title-mask .line-mask > span{
+  transform:none;opacity:1;transition-delay:.07s;
+}
+body.is-home-monograph .monograph-chapter.is-active-chapter .hero-title-mask .line-mask:nth-child(2) > span{
+  transition-delay:.16s;
+}
+body.is-home-monograph .monograph-chapter .hero-title-mask em::after{
+  transform:scaleX(0) rotate(-1.2deg);
+  transition:transform .72s var(--ease-expo);
+}
+body.is-home-monograph .monograph-chapter.is-active-chapter .hero-title-mask em::after{
+  transform:scaleX(1) rotate(-.7deg);transition-delay:.3s;
+}
+/* Static photo plates get iris clip-path curtain unveil */
+body.is-home-monograph .monograph-chapter .monograph-plate.chapter-curtain{
+  clip-path:inset(8% 3% 8% 3% round 22px);
+  transition:clip-path .92s var(--ease-expo) .08s,box-shadow .45s var(--ease-smooth),border-color .35s ease;
+}
+body.is-home-monograph .monograph-chapter.is-active-chapter .monograph-plate.chapter-curtain{
+  clip-path:inset(0% 0% 0% 0% round 14px);
+}
+body.is-home-monograph .monograph-chapter .monograph-plate.chapter-curtain img{
+  transform:scale(1.06);
+  transition:transform 1.05s var(--ease-expo) .08s;
+}
+body.is-home-monograph .monograph-chapter.is-active-chapter .monograph-plate.chapter-curtain img{
+  transform:scale(1);
+}
+body.is-home-monograph .monograph-chapter.is-active-chapter .monograph-plate:hover .plate-media-clip img{
+  transform:scale(1.035);
+  transition:transform .7s var(--ease-expo);
+}
+/* Video cinema stages use pure GPU opacity + translate (ZERO clip-path video re-rasterization!) */
+body.is-home-monograph .monograph-chapter .cinema-stage.chapter-curtain,
+body.is-home-monograph .monograph-chapter .vision-cinema-plate.chapter-curtain{
+  opacity:0;
+  transform:translate3d(0,22px,0);
+  transition:opacity .62s var(--ease-smooth) .06s,transform .78s var(--ease-expo) .06s,box-shadow .45s var(--ease-smooth),border-color .35s ease;
+}
+body.is-home-monograph .monograph-chapter.is-active-chapter .cinema-stage.chapter-curtain,
+body.is-home-monograph .monograph-chapter.is-active-chapter .vision-cinema-plate.chapter-curtain{
+  opacity:1;
+  transform:none;
+}
+body.is-home-monograph .monograph-chapter.is-active-chapter .cinema-video.is-switching{
+  opacity:.12;
+  transform:scale(1.02);
+  transition:opacity .24s var(--ease-smooth),transform .38s var(--ease-expo);
+}
+
+/* Staggered prose & directory rows inside active chapter */
+body.is-home-monograph .monograph-chapter .foreword-prose > *,
+body.is-home-monograph .monograph-chapter .spread-copy p,
+body.is-home-monograph .monograph-chapter .spread-links,
+body.is-home-monograph .monograph-chapter .dream-lead > *,
+body.is-home-monograph .monograph-chapter .colophon-line,
+body.is-home-monograph .monograph-chapter .directory-row{
+  opacity:0;transform:translate3d(0,18px,0);
+  transition:opacity .6s var(--ease-smooth),transform .78s var(--ease-expo),background-color .3s ease,padding-left .4s var(--ease-expo),border-color .3s ease;
+}
+body.is-home-monograph .monograph-chapter.is-active-chapter .foreword-prose > *,
+body.is-home-monograph .monograph-chapter.is-active-chapter .spread-copy p,
+body.is-home-monograph .monograph-chapter.is-active-chapter .spread-links,
+body.is-home-monograph .monograph-chapter.is-active-chapter .dream-lead > *,
+body.is-home-monograph .monograph-chapter.is-active-chapter .colophon-line,
+body.is-home-monograph .monograph-chapter.is-active-chapter .directory-row{
+  opacity:1;transform:translate3d(0,0,0);
+}
+body.is-home-monograph .monograph-chapter.is-active-chapter .foreword-prose > :nth-child(1),
+body.is-home-monograph .monograph-chapter.is-active-chapter .spread-copy p:nth-of-type(1),
+body.is-home-monograph .monograph-chapter.is-active-chapter .dream-lead > :nth-child(1),
+body.is-home-monograph .monograph-chapter.is-active-chapter .directory-row:nth-child(1){transition-delay:.11s}
+body.is-home-monograph .monograph-chapter.is-active-chapter .foreword-prose > :nth-child(2),
+body.is-home-monograph .monograph-chapter.is-active-chapter .spread-copy p:nth-of-type(2),
+body.is-home-monograph .monograph-chapter.is-active-chapter .dream-lead > :nth-child(2),
+body.is-home-monograph .monograph-chapter.is-active-chapter .directory-row:nth-child(2){transition-delay:.19s}
+body.is-home-monograph .monograph-chapter.is-active-chapter .foreword-prose > :nth-child(3),
+body.is-home-monograph .monograph-chapter.is-active-chapter .spread-links,
+body.is-home-monograph .monograph-chapter.is-active-chapter .directory-row:nth-child(3){transition-delay:.26s}
+body.is-home-monograph .monograph-chapter.is-active-chapter .foreword-prose > :nth-child(4),
+body.is-home-monograph .monograph-chapter.is-active-chapter .colophon-line,
+body.is-home-monograph .monograph-chapter.is-active-chapter .directory-row:nth-child(4){transition-delay:.32s}
+body.is-home-monograph .monograph-chapter.is-active-chapter .directory-row:hover{transition-delay:0s}
+
+/* Prologue · Unobstructed Doodle Poster Frontispiece */
+.home-frontispiece{
+  position:relative;
+  min-height:clamp(540px,calc(100svh - 80px),880px);
+  display:flex;flex-direction:column;justify-content:space-between;
+  overflow:hidden;
+  background:#f5f3ee;
+}
+.hero-backdrop{
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-backdrop-layer{
+  position:relative;width:min(100%,1520px);height:100%;
+  display:flex;align-items:center;justify-content:center;
+  will-change:transform;transform:scale(1.015);
+}
+.hero-backdrop-layer img{
+  width:100%;height:100%;object-fit:contain;object-position:center center;display:block;
+}
+.hero-edge-feather{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(to right,#f5f3ee 0%,rgba(245,243,238,0) 6%,rgba(245,243,238,0) 94%,#f5f3ee 100%),
+    linear-gradient(to bottom,#f5f3ee 0%,rgba(245,243,238,0) 7%,rgba(245,243,238,0) 92%,#f5f3ee 100%);
+}
+.hero-ambient-canvas{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.75;
+}
+
+.frontispiece-hud{
+  position:relative;z-index:2;width:100%;flex:1;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding-top:24px;padding-bottom:24px;pointer-events:none;
+}
+.frontispiece-top{
+  display:flex;align-items:center;gap:16px;
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;
+  color:var(--muted);
+}
+.frontispiece-top i{
+  flex:1;height:1px;background:rgba(33,37,31,.12);
+}
+.hero-duck-hotspot{
+  position:absolute;top:14%;right:4%;width:46%;height:70%;
+  pointer-events:auto;cursor:pointer;border-radius:32px;
+}
+.frontispiece-bottom{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
+}
+.frontispiece-caption{
+  font-size:12px;color:var(--muted);letter-spacing:.03em;
+}
+.hero-scroll-cue{
+  pointer-events:auto;
+  display:inline-flex;align-items:center;gap:10px;
+  border:0;background:none;padding:6px 4px;color:var(--ink);
+  font-size:12.5px;font-weight:700;letter-spacing:.08em;
+  opacity:.8;transition:opacity .25s ease,transform .3s var(--ease-expo);
+}
+.hero-scroll-cue:hover{opacity:1;transform:translateY(2px)}
+.scroll-mouse{
+  width:18px;height:28px;border-radius:999px;border:1.5px solid currentColor;position:relative;display:block;
+}
+.scroll-mouse::after{
+  content:"";position:absolute;top:5px;left:50%;width:2.5px;height:6px;
+  border-radius:999px;background:var(--ink);transform:translateX(-50%);
+  animation:scrollWheel 2.2s var(--ease-smooth) infinite;
+}
+@keyframes scrollWheel{
+  0%{transform:translate(-50%,0);opacity:1}
+  70%{transform:translate(-50%,10px);opacity:0}
+  100%{transform:translate(-50%,0);opacity:0}
+}
+
+/* Click Quack Pop Bubble */
+.quack-pop{
+  position:absolute;z-index:15;pointer-events:none;
+  padding:6px 15px;border-radius:999px;
+  background:var(--surface);color:var(--ink);
+  border:2px solid var(--ink);
+  font-family:Manrope,var(--body);font-size:13px;font-weight:800;letter-spacing:.04em;
+  box-shadow:3px 4px 0 var(--accent);
+  transform:translate(-50%,-50%);
+  animation:quackPop .98s var(--ease-expo) forwards;
+}
+@keyframes quackPop{
+  0%{opacity:0;transform:translate(-50%,-10%) scale(.45) rotate(-9deg)}
+  20%{opacity:1;transform:translate(-50%,-82%) scale(1.08) rotate(4deg)}
+  72%{opacity:1;transform:translate(-50%,-128%) scale(1) rotate(-2deg)}
+  100%{opacity:0;transform:translate(-50%,-175%) scale(.9) rotate(4deg)}
+}
+.hero-reveal{
+  opacity:0;transform:translateY(16px);
+  animation:heroFloatIn .85s var(--ease-expo) var(--d,0ms) forwards;
+}
+@keyframes heroFloatIn{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Floating Right-Side Minimal Chapter Index Rail (Desktop >= 1260px, #home only) */
+.chapter-rail{
+  position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:28;
+  display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+  pointer-events:auto;
+  transition:color .4s ease,opacity .35s ease;
+}
+.chapter-rail-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  border:0;background:none;padding:4px 2px;
+  font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  color:rgba(33,37,31,.38);
+  transition:color .3s ease,transform .3s var(--ease-expo);
+}
+.chapter-rail-btn i{
+  display:block;width:12px;height:1.5px;border-radius:2px;
+  background:currentColor;
+  transition:width .42s var(--ease-expo),background-color .3s ease;
+}
+.chapter-rail-btn span{
+  opacity:0;transform:translateX(6px);
+  transition:opacity .28s ease,transform .35s var(--ease-expo);
+}
+.chapter-rail:hover .chapter-rail-btn span,
+.chapter-rail-btn.is-active span{
+  opacity:1;transform:translateX(0);
+}
+.chapter-rail-btn:hover{color:var(--ink)}
+.chapter-rail-btn.is-active{color:var(--ink)}
+.chapter-rail-btn.is-active i{width:28px;background:var(--accent)}
+.chapter-rail.is-on-dark .chapter-rail-btn{color:rgba(244,244,235,.4)}
+.chapter-rail.is-on-dark .chapter-rail-btn:hover,
+.chapter-rail.is-on-dark .chapter-rail-btn.is-active{color:var(--on-dark)}
+.chapter-rail.is-on-dark .chapter-rail-btn.is-active i{background:var(--accent)}
+@media(max-width:1260px){.chapter-rail{display:none}}
+
+/* Act I · Monograph Foreword (极素 · 纸面留白编者按) */
+.monograph-foreword{
+  position:relative;
+  padding:clamp(96px,12vh,140px) 0;
+  min-height:min(74svh,660px);
+  display:flex;align-items:center;
+}
+.foreword-grid{
+  display:grid;
+  grid-template-columns:64px minmax(0,1fr) minmax(0,1.02fr);
+  gap:44px;
+  align-items:start;
+}
+.folio-col{padding-top:10px}
+.folio-mark{
+  display:inline-block;
+  writing-mode:vertical-rl;
+  font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.26em;
+  color:var(--muted);
+  border-right:1px solid rgba(33,37,31,.16);
+  padding-right:12px;padding-bottom:18px;
+}
+.hero-title-mask{
+  font-size:58px;line-height:1.28;letter-spacing:-.05em;margin:0;
+}
+.hero-title-mask .line-mask{
+  display:block;overflow:hidden;padding-bottom:6px;margin-bottom:-6px;
+}
+.hero-title-mask .line-mask > span{
+  display:inline-block;
+}
+.hero-title-mask em{font-style:normal;position:relative;display:inline-block;z-index:0}
+.hero-title-mask em::after{
+  content:"";position:absolute;bottom:6px;left:-4px;right:-4px;height:14px;
+  border-radius:3px 9px 3px 7px;background:var(--accent);z-index:-1;
+  transform-origin:left center;transform:scaleX(1) rotate(-.7deg);
+}
+
+.foreword-prose{padding-top:6px}
+.foreword-prose p{
+  font-size:17.5px;line-height:1.98;color:#3d443b;margin:0 0 20px;
+}
+.foreword-prose p:last-of-type{margin-bottom:0}
+.foreword-actions{
+  display:flex;align-items:center;flex-wrap:wrap;gap:26px;margin-top:34px;
+}
+
+/* Editorial underline link */
+.editorial-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:14.5px;font-weight:700;color:var(--ink);
+  padding-bottom:4px;border-bottom:1.5px solid rgba(33,37,31,.26);
+  transition:border-color .28s ease,color .25s ease,transform .32s var(--ease-expo);
+}
+.editorial-link:hover{
+  text-decoration:none;border-color:var(--ink);transform:translateX(4px);
+}
+.editorial-link.on-dark{
+  color:var(--on-dark);border-bottom-color:rgba(244,244,235,.32);
+}
+.editorial-link.on-dark:hover{border-bottom-color:var(--accent);color:var(--accent)}
+
+/* Artifact colophon inscription line */
+.colophon-line{
+  display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px;
+  margin-top:68px;padding-top:22px;
+  border-top:1px solid rgba(33,37,31,.11);
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);
+}
+.colophon-line i{font-style:normal;color:rgba(33,37,31,.24)}
+
+/* Act II & Act IV · Editorial Magazine Spreads (错落画册双拼 · 自然全高) */
+.monograph-spread{
+  position:relative;overflow-x:clip;
+  padding:clamp(96px,12vh,140px) 0;
+  min-height:min(80svh,740px);
+  display:flex;align-items:center;
+}
+.bg-chapter-num{
+  position:absolute;top:28px;right:clamp(24px,5vw,84px);z-index:1;
+  font-family:Manrope,var(--body);font-size:clamp(140px,19vw,248px);font-weight:800;line-height:.86;
+  letter-spacing:-.06em;
+  color:rgba(33,37,31,.115);
+  -webkit-text-stroke:1.5px rgba(33,37,31,.18);
+  pointer-events:none;user-select:none;
+  will-change:transform,opacity;
+}
+#ch-02 .bg-chapter-num,
+#ch-03 .bg-chapter-num{
+  right:auto;left:clamp(24px,5vw,84px);
+}
+.bg-chapter-num.on-dark{
+  top:34px;
+  color:rgba(244,244,235,.11);
+  -webkit-text-stroke:1.5px rgba(244,244,235,.22);
+}
+.spread-grid{
+  display:grid;gap:64px;align-items:center;
+}
+.spread-photo-left{grid-template-columns:1.12fr .88fr}
+.spread-vision-right{grid-template-columns:.78fr 1.22fr}
+
+.chapter-kicker{
+  display:inline-block;margin-bottom:16px;
+  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.14em;
+  color:var(--moss);
+}
+.dark .chapter-kicker{color:var(--accent)}
+.spread-copy h2,
+.dream-copy h2{
+  font-size:40px;line-height:1.3;letter-spacing:-.04em;margin:0 0 24px;
+}
+.spread-copy p,
+.dream-lead p{
+  font-size:16.5px;line-height:1.95;color:#454c43;margin:0 0 18px;
+}
+.dark .dream-lead p{color:#c0c8bb}
+.spread-links{
+  display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:30px;
+}
+
+/* Lightweight GPU unveil for #showcase video surface (no clip-path on live <video>) */
+.curtain-reveal{
+  opacity:0;
+  transform:translate3d(0,24px,0);
+  transition:opacity .72s var(--ease-smooth),transform .86s var(--ease-expo);
+}
+.curtain-reveal.is-visible{
+  opacity:1;
+  transform:none;
+}
+
+/* Framed Book Plate (Photo / Video) */
+.monograph-plate{
+  position:relative;overflow:hidden;
+  background:var(--surface);padding:14px;border-radius:14px;
+  border:1px solid rgba(33,37,31,.11);box-shadow:var(--shadow-card);
+  transition:box-shadow .45s var(--ease-smooth),border-color .35s ease;
+}
+.monograph-plate:hover{box-shadow:var(--shadow-card-hover);border-color:rgba(33,37,31,.24)}
+.plate-media-clip{overflow:hidden;border-radius:8px}
+.monograph-plate img{height:440px;border-radius:8px;will-change:transform}
+.monograph-plate:hover .plate-media-clip img{transform:scale(1.035)}
+.plate-caption{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+  padding:14px 4px 2px;font-size:12px;color:var(--muted);letter-spacing:.02em;
+}
+.plate-caption.on-dark{color:#9ca597;padding:16px 2px 0;margin:0}
+
+/* Act III · Midnight Forest Cinema Stage (全幅深绿真视频影院 · 自然全高展开) */
+.monograph-dream{
+  position:relative;overflow-x:clip;
+  padding:clamp(104px,12vh,144px) 0;
+  min-height:min(88svh,820px);
+}
+.dark-grid-bg{
+  position:absolute;inset:0;pointer-events:none;opacity:.34;
+  contain:strict;
+  background-image:
+    linear-gradient(to right,rgba(174,197,148,.06) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(174,197,148,.06) 1px,transparent 1px),
+    radial-gradient(rgba(174,197,148,.24) 1px,transparent 0);
+  background-size:112px 112px,112px 112px,28px 28px;
+}
+.dark-radar-art{
+  position:absolute;right:5%;top:22%;width:420px;height:420px;
+  transform:translateY(-50%);pointer-events:none;opacity:.55;
+  contain:layout style paint;will-change:transform;
+  animation:radarSpin 72s linear infinite;
+  animation-play-state:paused;
+}
+@keyframes radarSpin{
+  from{transform:translateY(-50%) rotate(0deg)}
+  to{transform:translateY(-50%) rotate(360deg)}
+}
+.dark-showcase::before{
+  content:"";position:absolute;top:-24%;right:-8%;width:620px;height:620px;border-radius:50%;
+  background:radial-gradient(circle,rgba(174,197,148,.10) 0%,rgba(70,100,72,.07) 45%,transparent 70%);
+  pointer-events:none;animation:ambientBreath 10s ease-in-out infinite;
+}
+@keyframes ambientBreath{
+  0%,100%{transform:scale(1) translate(0,0);opacity:.78}
+  50%{transform:scale(1.08) translate(-18px,12px);opacity:1}
+}
+.monograph-dream .wrap,.dark-showcase .wrap{position:relative;z-index:2}
+
+.dream-header{
+  display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:end;
+  margin-bottom:44px;
+}
+.dream-copy h2{margin-bottom:0}
+.dream-footnote{
+  font-size:13px !important;line-height:1.75 !important;color:#8e9988 !important;
+  padding-left:14px;border-left:2px solid rgba(174,197,148,.32);margin:14px 0 0 !important;
+}
+
+/* Interactive Cinema Video Stage */
+.cinema-stage{
+  border-radius:16px;
+  background:#121712;
+  border:1px solid rgba(244,244,235,.14);
+  box-shadow:0 28px 64px rgba(0,0,0,.36);
+  overflow:hidden;
+  contain:layout style;
+}
+.cinema-tabs{
+  display:flex;gap:6px;flex-wrap:wrap;
+  padding:14px 16px;
+  background:rgba(255,255,255,.03);
+  border-bottom:1px solid rgba(244,244,235,.1);
+}
+.cinema-tab{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 14px;border-radius:999px;
+  border:1px solid transparent;background:transparent;
+  color:#a9b1a4;font-size:13px;font-weight:600;
+  transition:background-color .28s ease,color .25s ease,border-color .28s ease,transform .3s var(--ease-expo);
+}
+.cinema-tab span{font-family:var(--mono);font-size:11px;opacity:.7}
+.cinema-tab:hover{color:var(--on-dark);background:rgba(255,255,255,.06);transform:translateY(-1px)}
+.cinema-tab.active{
+  background:var(--on-dark);color:var(--dark);border-color:var(--on-dark);
+  box-shadow:0 4px 14px rgba(0,0,0,.22);
+}
+.cinema-tab.active span{opacity:.65}
+
+.cinema-viewport{
+  position:relative;background:#101410;overflow:hidden;cursor:pointer;
+}
+.cinema-video{
+  display:block;width:100%;height:auto;max-height:540px;object-fit:contain;
+  background:#101410;
+  transition:opacity .32s var(--ease-smooth),transform .45s var(--ease-expo);
+}
+.cinema-video.is-switching{opacity:.12;transform:scale(1.025)}
+.cinema-hud-top{
+  position:absolute;top:16px;left:16px;right:16px;z-index:3;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  pointer-events:none;
+}
+.cinema-play-btn{
+  pointer-events:auto;
+  padding:5px 12px;border-radius:999px;
+  border:1px solid rgba(244,244,235,.28);
+  background:rgba(16,20,16,.86);
+  color:var(--on-dark);font-family:var(--mono);font-size:11px;font-weight:700;
+  transition:background-color .22s ease,border-color .22s ease,transform .25s var(--ease-spring);
+}
+.cinema-play-btn:hover{background:var(--accent);color:var(--ink);border-color:var(--accent);transform:scale(1.04)}
+.cinema-progress{
+  position:absolute;left:0;right:0;bottom:0;height:3px;z-index:3;
+  background:rgba(255,255,255,.14);pointer-events:none;
+}
+.cinema-progress-fill{
+  height:100%;width:100%;transform-origin:left center;transform:scaleX(0);
+  background:var(--accent);will-change:transform;
+}
+.cinema-footer{
+  display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+  padding:20px 24px;
+  border-top:1px solid rgba(244,244,235,.09);
+}
+.cinema-caption strong{display:block;font-size:17px;color:var(--on-dark);margin-bottom:4px}
+.cinema-caption p{margin:0;font-size:13.5px;line-height:1.65;color:#a9b1a4;max-width:680px}
+
+/* Vision Video Plate (Act IV) */
+.vision-cinema-plate{
+  background:var(--surface);padding:12px;border-radius:16px;
+  border:1px solid rgba(33,37,31,.12);box-shadow:var(--shadow-card);
+  transition:box-shadow .45s var(--ease-smooth),border-color .35s ease;
+}
+.vision-cinema-plate:hover{box-shadow:var(--shadow-card-hover);border-color:rgba(33,37,31,.25)}
+.vision-viewport{border-radius:10px}
+.exhibit-tag{
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;
+  color:#e4e9dc;padding:5px 11px;border-radius:999px;
+  border:1px solid rgba(244,244,235,.22);background:rgba(16,20,16,.86);
+}
+
+/* Live-Sweeping 50 Hz Gait Wave Strip below Cinema */
+.dream-wave-strip{
+  margin-top:26px;padding:22px 26px 18px;border-radius:14px;
+  background:rgba(255,255,255,.028);
+  border:1px solid rgba(244,244,235,.12);
+  contain:layout style;
+}
+.exhibit-head{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  font-size:13px;font-weight:600;color:var(--on-dark);margin-bottom:14px;
+}
+.exhibit-head-left{display:inline-flex;align-items:center;gap:10px}
+.wave-live-dot{
+  position:relative;
+  width:8px;height:8px;border-radius:50%;background:#aec594;flex-shrink:0;
+}
+.wave-live-dot::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  border:1.5px solid #aec594;
+  animation:waveDotPulse 2.2s ease-out infinite;
+  will-change:transform,opacity;
+}
+@keyframes waveDotPulse{
+  0%{transform:scale(1);opacity:.75}
+  80%{transform:scale(2.6);opacity:0}
+  100%{transform:scale(2.6);opacity:0}
+}
+.exhibit-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  margin-top:10px;padding-top:12px;border-top:1px solid rgba(244,244,235,.09);
+}
+.plate-source{font-family:var(--mono);font-size:11.5px;color:#8e9988}
+.chart-hover-readout{
+  font-family:var(--mono);font-variant-numeric:tabular-nums;
+  font-size:11.5px;color:var(--muted);
+  padding:4px 10px;border-radius:6px;background:rgba(33,37,31,.05);
+  min-width:28ch;text-align:right;contain:layout style;
+}
+.dark .chart-hover-readout{color:#e2e7db;background:rgba(255,255,255,.08)}
+.dream-wave-strip .chart-hover-readout{min-width:36ch;white-space:nowrap}
+
+/* Real Video Surface on #showcase */
+.real-video-surface{
+  min-height:0 !important;align-items:stretch !important;background:#101410 !important;
+  cursor:pointer;display:flex;flex-direction:column;justify-content:center;
+}
+.showcase-video{
+  position:relative !important;inset:auto !important;width:100%;height:auto !important;
+  max-height:520px;opacity:1 !important;object-fit:contain;
+}
+.real-video-surface .video-top{pointer-events:none}
+.real-video-surface .video-bottom{
+  position:relative;left:auto;right:auto;bottom:auto;
+  padding:14px 20px;background:rgba(16,20,16,.92);border-top:1px solid rgba(255,255,255,.08);
+}
+
+/* Act V · Print-Magazine Colophon Directory (纸质刊物折页目录 · 自然全高) */
+.monograph-directory{
+  position:relative;overflow-x:clip;
+  padding:clamp(96px,11vh,132px) 0;
+  min-height:min(70svh,620px);
+  display:flex;align-items:center;
+}
+.directory-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;
+  margin-bottom:28px;
+}
+.directory-head .chapter-kicker{margin-bottom:0}
+.directory-head p{margin:0;font-size:14.5px;color:var(--muted)}
+.directory-list{border-top:1.5px solid var(--ink)}
+.directory-row{
+  display:grid;
+  grid-template-columns:56px minmax(140px,220px) minmax(0,1fr) 36px;
+  gap:24px;align-items:baseline;
+  padding:28px 14px;
+  border-bottom:1px solid rgba(33,37,31,.14);
+  transition:background-color .3s ease,padding-left .4s var(--ease-expo),border-color .3s ease;
+}
+.directory-row:hover{
+  text-decoration:none;
+  background:rgba(255,254,250,.72);
+  padding-left:24px;
+  border-bottom-color:rgba(33,37,31,.3);
+}
+.dir-num{
+  font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);
+  transition:color .25s ease;
+}
+.directory-row:hover .dir-num{color:var(--ink)}
+.dir-title{
+  font-size:24px;font-weight:700;letter-spacing:-.03em;color:var(--ink);
+}
+.dir-desc{
+  font-size:14.5px;line-height:1.65;color:var(--muted);
+}
+.dir-arrow{
+  text-align:right;font-family:var(--mono);font-size:18px;color:var(--muted);
+  transition:transform .38s var(--ease-expo),color .25s ease;
+}
+.directory-row:hover .dir-arrow{transform:translateX(6px);color:var(--ink)}
+
+/* Parallax media shared by subpages (#learn / #article) */
+.parallax-media{
+  position:relative;overflow:hidden;border-radius:14px;
+  background:var(--surface);border:1px solid rgba(33,37,31,.11);
+  padding:10px;box-shadow:var(--shadow-card);
+  transition:box-shadow .4s var(--ease-smooth),border-color .35s ease;
+}
+.parallax-media:hover{box-shadow:var(--shadow-card-hover);border-color:rgba(33,37,31,.24)}
+.parallax-media img{
+  border-radius:9px;will-change:transform;
+  transition:transform .8s var(--ease-expo);
+}
+.parallax-media:hover img{transform:scale(1.03)}
+.parallax-media .photo-caption{padding:12px 6px 4px}
+
+/* ==========================================================================
+   CRISP ELEVATED CARDS (SUBPAGES: SHOWCASE / LEARN / RECORDS / ARTICLE)
+   ========================================================================== */
+.glow-card{
+  position:relative;overflow:hidden;
+  transition:transform .42s var(--ease-expo),box-shadow .42s var(--ease-smooth),border-color .3s ease,background-color .3s ease;
+}
+
+/* Subpage Intro & Alternating Clean Stone Bands */
+body:not(.is-console) .page-intro{
+  position:relative;
+  margin-top:26px;margin-bottom:32px;padding:38px 40px 34px;
+  border-radius:16px;
+  background:var(--surface);
+  background-image:
+    linear-gradient(to right,rgba(33,37,31,.03) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(33,37,31,.03) 1px,transparent 1px);
+  background-size:28px 28px;
+  border:1px solid rgba(33,37,31,.11);
+  box-shadow:var(--shadow-card);
+}
+body:not(.is-console) #main > section.section:not(.dark):not(.monograph-spread):not(.monograph-foreword):not(.monograph-directory){
+  background-color:#ecece5;
+  background-image:repeating-linear-gradient(-45deg,rgba(33,37,31,.022) 0,rgba(33,37,31,.022) 1px,transparent 1px,transparent 18px);
+  border-top:1px solid rgba(33,37,31,.09);
+  border-bottom:1px solid rgba(33,37,31,.09);
+}
+
+/* ==========================================================================
+   #SHOWCASE · CINEMA LAB STAGE & SPEC WORKBENCH
+   ========================================================================== */
+.showcase-player{gap:24px;align-items:stretch}
+.showcase-player .video-surface{
+  border-radius:18px;box-shadow:0 24px 60px rgba(21,26,20,.24);
+  border:1px solid rgba(255,255,255,.08);
+}
+.video-vignette{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at center,transparent 35%,rgba(12,16,12,.72) 100%);
+}
+.video-surface img{transition:transform .95s var(--ease-expo),opacity .45s ease}
+.video-surface:hover img{transform:scale(1.05);opacity:.54}
+.video-placeholder{
+  position:relative;background:rgba(255,255,255,.06);backdrop-filter:blur(8px);
+  transition:transform .42s var(--ease-spring),background-color .3s ease,border-color .3s ease;
+}
+.video-placeholder::after{
+  content:"";position:absolute;inset:-9px;border-radius:50%;
+  border:1.5px solid rgba(242,181,68,.55);
+  animation:playRing 2.6s ease-out infinite;
+}
+@keyframes playRing{
+  0%{transform:scale(.92);opacity:.8}
+  100%{transform:scale(1.42);opacity:0}
+}
+.video-surface:hover .video-placeholder{
+  transform:scale(1.12);background:rgba(242,181,68,.26);border-color:var(--accent);
+}
+.experiment-rail{
+  border-top:0;border-radius:16px;padding:18px 12px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-card);
+}
+.experiment-rail .eyebrow{margin:4px 12px 14px}
+.experiment-switch{
+  border-radius:10px;border-bottom:0;margin-bottom:6px;padding:16px 14px;
+  transition:background-color .28s ease,transform .32s var(--ease-expo),box-shadow .28s ease;
+}
+.experiment-switch.active{
+  background:var(--accent-soft);border-left:3px solid var(--accent);
+  box-shadow:inset 0 0 0 1px rgba(242,181,68,.32);
+}
+.experiment-switch:hover:not(.active){background:rgba(245,243,238,.9);transform:translateX(4px)}
+.evidence-line{
+  margin-top:22px;padding:16px 22px;border-radius:14px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-xs);
+}
+.surface-card{
+  padding:26px;border-radius:18px;background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow-card);
+}
+.surface-card:hover{box-shadow:var(--shadow-card-hover);border-color:rgba(33,37,31,.26)}
+.case-item{
+  padding:30px;border-radius:16px;background:var(--surface);
+  border:1px solid rgba(33,37,31,.11);border-top:3px solid var(--ink);box-shadow:var(--shadow-card);
+}
+.case-item:hover{transform:translateY(-6px);border-top-color:var(--moss);box-shadow:var(--shadow-card-hover)}
+.case-item .comparison{
+  align-items:center;border-radius:12px;background:rgba(245,243,238,.9);
+  border:1px solid rgba(33,37,31,.07);padding:18px 20px;
+}
+.comparison-arrow{
+  flex:0 0 auto !important;font-family:var(--mono);font-size:18px;font-weight:700;color:var(--accent);
+}
+
+/* ==========================================================================
+   #LEARN · CURRICULUM ATELIER & SEGMENTED OS SWITCHER
+   ========================================================================== */
+.learn-intro-line{
+  border-top:0;border-bottom:0;padding:0;margin-top:34px;gap:12px;
+}
+.learn-intro-line span{
+  padding:7px 14px;border-radius:999px;background:var(--surface);
+  border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink);
+  box-shadow:var(--shadow-xs);
+}
+.learn-aside{
+  padding:26px;border-radius:18px;background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow-card);
+  align-self:start;position:sticky;top:102px;
+}
+.os-select{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
+  padding:4px;border-radius:10px;background:var(--paper);border:1px solid var(--line);
+}
+.os-select button{
+  border:0;background:transparent;border-radius:7px;padding:8px 6px;font-weight:700;
+  transition:background-color .25s ease,color .25s ease,transform .28s var(--ease-spring),box-shadow .25s ease;
+}
+.os-select button.active{
+  background:var(--ink);color:var(--on-dark);box-shadow:0 4px 12px rgba(33,37,31,.18);
+}
+@keyframes softSwap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.os-note-swap{animation:softSwap .34s var(--ease-expo) both}
+.lesson{
+  border-top:0;margin-bottom:14px;padding:24px 24px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-xs);
+  transition:transform .4s var(--ease-expo),border-color .3s ease,box-shadow .38s ease;
+}
+.lesson:last-child{border-bottom:1px solid var(--line)}
+.lesson:hover{
+  transform:translateX(8px);border-color:rgba(33,37,31,.26);box-shadow:var(--shadow-card-hover);
+}
+.lesson .lesson-no{
+  transition:color .28s ease,transform .36s var(--ease-spring);
+}
+.lesson:hover .lesson-no{color:var(--ink);transform:scale(1.1)}
+
+/* ==========================================================================
+   #ARTICLE & #CASE · MAGAZINE TECHNICAL READER
+   ========================================================================== */
+.article-top{
+  border-bottom:0;margin-top:26px;padding:34px 38px;border-radius:20px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-card);
+}
+.article-meta span{
+  padding:4px 11px;border-radius:999px;background:var(--paper);border:1px solid var(--line);
+}
+.article-toc{
+  top:102px;padding:22px 20px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-card);
+}
+.article-toc .toc-section-link{
+  border-radius:0 8px 8px 0;
+  transition:color .22s ease,background-color .28s ease,border-color .28s ease,padding-left .3s var(--ease-expo);
+}
+.article-toc .toc-section-link.active{padding-left:18px}
+.article-body table{
+  border-radius:14px;overflow:hidden;background:var(--surface);
+  box-shadow:var(--shadow-xs);border:1px solid var(--line);
+}
+.article-body tbody tr{transition:background-color .2s ease}
+.article-body tbody tr:hover{background:rgba(248,235,201,.3)}
+.code-block{
+  border-radius:14px;box-shadow:0 16px 40px rgba(21,26,20,.18);
+  border:1px solid rgba(255,255,255,.07);
+}
+.code-title{display:inline-flex;align-items:center;gap:10px}
+.code-dots{display:inline-flex;gap:5px}
+.code-dots i{width:9px;height:9px;border-radius:50%;display:block;background:#4e5847}
+.code-dots i:first-child{background:#c85c48}
+.code-dots i:nth-child(2){background:#e5b14a}
+.code-dots i:nth-child(3){background:#689469}
+.code-header button{
+  padding:4px 12px;border-radius:6px;background:rgba(255,255,255,.06);
+  transition:background-color .22s ease,color .22s ease;
+}
+.code-header button:hover{background:rgba(242,181,68,.24);color:var(--accent)}
+.callout{border-radius:0 12px 12px 0;box-shadow:var(--shadow-xs)}
+.article-next{
+  margin-top:42px;border-top:0;padding:28px 32px;border-radius:16px;
+  background:var(--surface);
+  border:1px solid rgba(33,37,31,.12);border-left:4px solid var(--ink);box-shadow:var(--shadow-card);align-items:center;
+}
+.case-structure{
+  border-bottom:0;margin-bottom:16px;padding:28px 30px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-xs);
+  transition:transform .4s var(--ease-expo),border-color .3s ease,box-shadow .36s ease;
+}
+.case-structure:hover{
+  transform:translateX(8px);border-color:rgba(33,37,31,.26);box-shadow:var(--shadow-card-hover);
+}
+
+/* ==========================================================================
+   #RECORDS · INTERACTIVE PLAYBACK STUDIO
+   ========================================================================== */
+.record-index{
+  border-top:0;padding:12px;border-radius:18px;align-self:start;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-card);
+}
+.record-entry{
+  border-radius:12px;border-bottom:0;margin-bottom:6px;padding:18px 16px;
+  transition:background-color .28s ease,transform .32s var(--ease-expo);
+}
+.record-entry.active{
+  background:var(--accent-soft);border-left:3px solid var(--accent);
+}
+.record-entry:hover:not(.active){background:rgba(245,243,238,.9);transform:translateX(4px)}
+.record-chart{
+  border-radius:18px;box-shadow:var(--shadow-card);padding:26px;
+}
+.record-chart:hover{box-shadow:var(--shadow-card-hover);border-color:rgba(33,37,31,.24)}
+.record-live-pills{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.live-pill{
+  font-family:var(--mono);font-size:11.5px;padding:4px 9px;border-radius:6px;
+  background:var(--paper);border:1px solid var(--line);color:var(--muted);
+}
+.live-pill strong{color:var(--ink)}
+.live-pill.goal{border-color:#ead69f;background:var(--accent-soft)}
+.live-pill.actual{border-color:#ccdac3;background:#e7ede1}
+.playback-toggle{
+  display:inline-flex;align-items:center;gap:6px;flex-shrink:0;
+  padding:6px 14px;border-radius:999px;
+  border:1px solid var(--ink);background:var(--ink);color:var(--on-dark);
+  font-size:12px;font-weight:700;
+  transition:background-color .22s ease,color .22s ease,transform .25s var(--ease-spring);
+}
+.playback-toggle:hover{background:var(--accent);color:var(--ink);border-color:var(--accent);transform:scale(1.04)}
+.playback-toggle.is-playing{background:var(--moss);border-color:var(--moss);color:var(--on-dark)}
+.record-metrics > div{
+  padding:22px 24px;border-radius:14px;background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow-card);
+}
+.record-metrics > div:hover{transform:translateY(-4px);border-color:rgba(33,37,31,.26);box-shadow:var(--shadow-card-hover)}
+.event-table{
+  border-radius:14px;overflow:hidden;background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow-xs);
+}
+.event-table th,.event-table td{padding:14px 18px}
+.event-table th{background:rgba(245,243,238,.8)}
+.event-table tbody tr{transition:background-color .28s ease,transform .28s var(--ease-expo)}
+.event-table tbody tr:hover{background:rgba(248,235,201,.32)}
+.event-table tbody tr.is-current-event{
+  background:var(--accent-soft);font-weight:700;
+}
+.event-table tbody tr.is-current-event td:first-child{color:#8c5d0b}
+
+/* ==========================================================================
+   EDITORIAL MULTI-COLUMN FOOTER & CONNECTION DIALOG
+   Explicitly overrides styles.css `.footer-top>div` flex-row rule!
+   ========================================================================== */
+.site-footer{
+  max-width:none;padding:64px clamp(24px,5vw,72px) 34px;
+  background:#eeefe9;
+  border-top:1px solid rgba(33,37,31,.11);
+}
+.footer-shell{max-width:1248px;margin:auto}
+.footer-top{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:56px;
+}
+.footer-top > .footer-brand-col{
+  display:flex;flex-direction:column;align-items:flex-start;gap:14px;
+  max-width:380px;flex:0 1 380px;
+}
+.footer-brand-col .brand{flex-shrink:0}
+.site-footer .footer-top .footer-tagline{
+  display:block;margin:0;color:var(--muted);font-size:14px;line-height:1.78;
+}
+.footer-chips{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;
+}
+.footer-chips span{
+  display:inline-flex;align-items:center;white-space:nowrap;
+  font-family:var(--mono);font-size:11px;font-weight:600;color:var(--moss);
+  padding:4px 11px;border-radius:999px;background:#e7ede1;border:1px solid #ccdac3;
+}
+.footer-top > .footer-columns{
+  display:grid;grid-template-columns:repeat(3,minmax(120px,1fr));gap:36px;
+  flex:0 1 540px;
+}
+.footer-col{display:flex;flex-direction:column;gap:11px}
+.footer-col h4{
+  font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 4px;
+}
+.footer-col a{font-size:14px;color:var(--ink);white-space:nowrap;transition:color .2s ease,transform .25s var(--ease-expo)}
+.footer-col a:hover{color:var(--moss);text-decoration:none;transform:translateX(3px)}
+
+@keyframes dialogReveal{
+  from{opacity:0;transform:translateY(16px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+dialog[open]{animation:dialogReveal .38s var(--ease-expo) both;border-radius:20px}
+dialog::backdrop{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+
+/* ==========================================================================
+   SCROLL REVEAL & SVG TELEMETRY CROSSHAIR / DRAW
+   ========================================================================== */
+.reveal{
+  opacity:0;transform:translateY(40px) scale(.985);
+  transition:opacity .82s var(--ease-expo),transform .96s var(--ease-expo);
+  transition-delay:var(--reveal-delay,0ms);
+  will-change:transform,opacity;
+}
+.reveal.is-visible{opacity:1;transform:translateY(0) scale(1)}
+
+.chart-svg{cursor:crosshair}
+.chart-svg .chart-line{transition:stroke-dashoffset 1.45s var(--ease-expo)}
+.chart-svg .chart-pulse{transform-box:fill-box;transform-origin:center;animation:chartPulse 2.4s ease-in-out infinite}
+@keyframes chartPulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.8);opacity:.25}}
+.chart-svg .chart-scrubber-line{stroke:var(--accent);stroke-width:1.6;stroke-dasharray:4 4;opacity:.92}
+.chart-svg .chart-hover-line{stroke:var(--accent);stroke-width:1.4;stroke-dasharray:3 3;opacity:0;transition:opacity .18s ease}
+.chart-svg .chart-hover-dot{opacity:0;transition:opacity .18s ease}
+.chart-svg.is-hovering .chart-hover-line,
+.chart-svg.is-hovering .chart-hover-dot{opacity:1}
+
+/* ==========================================================================
+   RESPONSIVE REFINEMENTS
+   ========================================================================== */
+@media(max-width:1080px){
+  .foreword-grid{grid-template-columns:1fr;gap:24px}
+  .folio-mark{writing-mode:horizontal-tb;border-right:0;border-bottom:1px solid rgba(33,37,31,.16);padding:0 0 8px}
+  .hero-title-mask{font-size:46px}
+  .spread-photo-left,.spread-vision-right,.dream-header{grid-template-columns:1fr;gap:32px}
+  .monograph-plate img{height:360px}
+}
+@media(max-width:860px){
+  .site-header{height:72px}
+  .site-nav{top:72px}
+  .site-nav-links{flex-direction:column;align-items:stretch;background:none;border:0;padding:0;width:100%}
+  .site-nav-pill{display:none}
+  .home-frontispiece{min-height:auto;padding-bottom:16px}
+  .hero-backdrop{position:relative;aspect-ratio:16/9;width:100%}
+  .hero-backdrop-layer{width:100%;transform:none !important}
+  .frontispiece-hud{padding-top:14px;padding-bottom:6px;gap:12px}
+  .frontispiece-top{display:none}
+  .frontispiece-bottom{justify-content:space-between}
+  .hero-duck-hotspot{display:none}
+  .monograph-foreword,.monograph-spread,.monograph-dream,.monograph-directory{min-height:auto;display:block}
+  .monograph-foreword{padding:56px 0 52px}
+  .hero-title-mask{font-size:36px;line-height:1.34}
+  .hero-title-mask em::after{height:11px;bottom:4px}
+  .monograph-spread,.monograph-dream,.monograph-directory{padding:64px 0}
+  .spread-copy h2,.dream-copy h2{font-size:30px}
+  .monograph-plate img{height:280px}
+  .directory-row{grid-template-columns:36px minmax(0,1fr) 24px;gap:8px 14px;padding:22px 8px}
+  .dir-title{font-size:20px}
+  .dir-desc{grid-column:2 / 3}
+  .dir-arrow{grid-row:1;grid-column:3}
+  .learn-aside{position:static}
+  .article-top{padding:24px 20px}
+  body:not(.is-console) .page-intro{padding:26px 22px}
+  .dark-radar-art{display:none}
+  .dream-wave-strip .chart-hover-readout{min-width:0;white-space:normal}
+  .footer-top{display:flex;flex-direction:column;gap:32px}
+  .footer-top > .footer-brand-col{max-width:none;flex:none;width:100%;margin-top:0}
+  .footer-top > .footer-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;width:100%;flex:none;margin-top:0}
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: REDUCED MOTION
+   ========================================================================== */
+@media(prefers-reduced-motion:reduce){
+  .ambient-cursor-aura,.hero-ambient-canvas,.chapter-rail{display:none !important}
+  .scroll-mouse::after,.dark-showcase::before,.dark-radar-art,.video-placeholder::after,.chart-svg .chart-pulse,.wave-live-dot::after{animation:none !important}
+  #main.page-enter,.hero-reveal{animation:none !important;opacity:1 !important;transform:none !important}
+  .hero-title-mask .line-mask > span,.hero-title-mask em::after,.reveal,.curtain-reveal,.curtain-reveal img,.curtain-reveal video,.chapter-body,.chapter-curtain,.chapter-curtain img,.chapter-curtain video,.home-frontispiece .hero-backdrop{opacity:1 !important;clip-path:none !important;transform:none !important;transition:none !important}
+  .button,.glow-card,.lesson,.case-item,.parallax-media img,.monograph-plate img,.site-nav-pill,.directory-row{transition:none !important;transform:none !important}
+}

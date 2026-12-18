@@ -11,7 +11,7 @@ PROTOTYPE = PROJECT_ROOT / "web" / "prototype"
 
 
 def data_url(path):
-    mime = {".jpg": "image/jpeg", ".woff": "font/woff"}[path.suffix]
+    mime = {".jpg": "image/jpeg", ".woff": "font/woff", ".mp4": "video/mp4"}[path.suffix]
     return f"data:{mime};base64,{base64.b64encode(path.read_bytes()).decode('ascii')}"
 
 
@@ -40,12 +40,19 @@ def inline_script(match):
         }
         source = "window.HatcheryStandaloneViewer=" + json.dumps(viewer, ensure_ascii=True) + ";\n" + source
     if match.group(1) == "app.js":
-        photos = {name: data_url(PROTOTYPE / "assets" / f"{name}.jpg") for name in ("product", "assembly")}
-        source = source.replace("'use strict';", "'use strict';\nconst standalonePhotos=" + json.dumps(photos) + ";", 1)
+        photos = {name: data_url(PROTOTYPE / "assets" / f"{name}.jpg") for name in ("product", "assembly", "hero-poster")}
+        video_names = ("forward-roll", "velocity-grid", "recovery-grid", "roll-compare", "dance-spin", "vision-follow")
+        videos = {name: data_url(PROTOTYPE / "assets" / "videos" / f"{name}.mp4") for name in video_names}
+        inject = "'use strict';\nconst standalonePhotos=" + json.dumps(photos) + ";\nconst standaloneVideos=" + json.dumps(videos) + ";"
+        source = source.replace("'use strict';", inject, 1)
         marker = 'src="assets/${name}.jpg"'
         if source.count(marker) != 1:
             raise ValueError("Expected the prototype photo helper")
         source = source.replace(marker, 'src="${standalonePhotos[name]}"')
+        vmarker = 'const videoSrc=name=>`assets/videos/${name}.mp4`;'
+        if source.count(vmarker) != 1:
+            raise ValueError("Expected the prototype video helper")
+        source = source.replace(vmarker, 'const videoSrc=name=>standaloneVideos[name];')
     source = source.replace("</script", "<\\/script")
     return f"<script>\n{source}\n</script>"
 
