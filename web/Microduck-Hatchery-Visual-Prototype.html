@@ -2138,6 +2138,10 @@ body:not(.is-console) #main > section.section:not(.dark):not(.monograph-spread):
   max-width:1380px;margin:0 auto;padding:0 clamp(24px,4vw,56px);
   display:grid;grid-template-columns:280px minmax(0,1fr);
   gap:clamp(36px,5vw,80px);align-items:start;
+  transition:grid-template-columns .34s var(--ease-expo);
+}
+.tutorial-shell.is-sidebar-collapsed{
+  grid-template-columns:44px minmax(0,1fr);
 }
 .tutorial-main{
   min-width:0;padding:0 0 88px;
@@ -2168,13 +2172,45 @@ body:not(.is-console) #main > section.section:not(.dark):not(.monograph-spread):
   border-radius:0;box-shadow:none;
   padding:36px 24px 32px 0;font-size:14px;
 }
-.learn-sidebar h4,
-.tutorial-reader .article-toc h4{
+.sidebar-top-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:14px;
+}
+.learn-sidebar .sidebar-top-row h4,
+.tutorial-reader .article-toc .sidebar-top-row h4{
   font-size:12px;font-weight:700;letter-spacing:.08em;
-  color:var(--muted);margin:0 0 14px;
+  color:var(--muted);margin:0;white-space:nowrap;overflow:hidden;
+}
+.sidebar-collapse-btn{
+  flex:0 0 auto;width:32px;height:32px;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid transparent;border-radius:7px;background:none;
+  color:var(--muted);cursor:pointer;
+  transition:color .2s ease,background-color .2s ease,border-color .2s ease;
+}
+.sidebar-collapse-btn:hover{
+  color:var(--ink);background:rgba(33,37,31,.055);
+  border-color:rgba(33,37,31,.1);
+}
+.sidebar-body{
+  transition:opacity .22s ease;
+}
+.tutorial-shell.is-sidebar-collapsed .learn-sidebar,
+.tutorial-shell.is-sidebar-collapsed.tutorial-reader .article-toc{
+  padding:30px 6px 24px 0;overflow:hidden;
+  border-right-color:rgba(33,37,31,.08);
+}
+.tutorial-shell.is-sidebar-collapsed .sidebar-top-row{
+  justify-content:center;margin-bottom:0;
+}
+.tutorial-shell.is-sidebar-collapsed .sidebar-top-row h4{
+  display:none;
+}
+.tutorial-shell.is-sidebar-collapsed .sidebar-body{
+  opacity:0;visibility:hidden;pointer-events:none;height:0;overflow:hidden;
 }
 .tutorial-reader .article-toc .toc-index{
-  display:block;padding:0 0 14px;margin-bottom:18px;
+  display:block;padding:0 0 14px;margin-bottom:14px;
   border-bottom:1px solid rgba(33,37,31,.11);
 }
 .learn-side-foot{
@@ -2320,26 +2356,29 @@ body:not(.is-console) #main > section.section:not(.dark):not(.monograph-spread):
    ========================================================================== */
 .tutorial-shell.tutorial-reader{
   max-width:1440px;
-  grid-template-columns:272px minmax(0,740px) minmax(156px,1fr);
-  gap:clamp(32px,4vw,68px);
+  grid-template-columns:272px minmax(0,1fr) 124px;
+  gap:clamp(24px,3vw,48px);
+}
+.tutorial-shell.tutorial-reader.is-sidebar-collapsed{
+  grid-template-columns:44px minmax(0,1fr) 124px;
 }
 .chapter-art-margin{
   position:sticky;top:80px;height:calc(100dvh - 80px);
   display:flex;align-items:center;justify-content:center;
-  padding-right:clamp(16px,2.5vw,40px);
+  padding-left:0;
   pointer-events:none;user-select:none;overflow:hidden;
 }
 .chapter-art-margin .epigraph-art-bg{
   writing-mode:vertical-rl;text-orientation:mixed;
-  display:flex;flex-direction:column;align-items:flex-start;gap:14px;
+  display:flex;flex-direction:column;align-items:flex-start;gap:10px;
   color:rgba(33,37,31,.24);
-  font-size:clamp(28px,2.5vw,38px);line-height:1.45;letter-spacing:.12em;
+  font-size:clamp(22px,1.85vw,28px);line-height:1.42;letter-spacing:.11em;
 }
 .chapter-art-margin .art-line-1,
 .chapter-art-margin .art-line-2{
   font-size:inherit;line-height:inherit;font-weight:400;
 }
-.chapter-art-margin .art-line-2{padding-top:2.6em}
+.chapter-art-margin .art-line-2{padding-top:2em}
 .chapter-hero{
   display:flex;flex-direction:column;align-items:stretch;
   padding:clamp(34px,4.2vw,52px) 0 28px;
@@ -2353,6 +2392,9 @@ body:not(.is-console) #main > section.section:not(.dark):not(.monograph-spread):
 @media(max-width:1120px){
   .tutorial-shell.tutorial-reader{
     grid-template-columns:260px minmax(0,1fr);
+  }
+  .tutorial-shell.tutorial-reader.is-sidebar-collapsed{
+    grid-template-columns:44px minmax(0,1fr);
   }
   .chapter-art-margin{display:none}
 }
@@ -2715,7 +2757,9 @@ dialog::backdrop{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
   .learn-aside{position:static;padding:18px 16px;border-radius:14px}
   .lesson{padding:18px 16px;border-radius:14px;gap:12px 14px}
   .tutorial-shell,
-  .tutorial-shell.tutorial-reader{
+  .tutorial-shell.tutorial-reader,
+  .tutorial-shell.is-sidebar-collapsed,
+  .tutorial-shell.tutorial-reader.is-sidebar-collapsed{
     grid-template-columns:1fr;gap:24px;padding:0 18px;
   }
   .tutorial-main{padding-bottom:52px}
@@ -2725,6 +2769,16 @@ dialog::backdrop{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
     position:static;min-height:0;max-height:none;overflow:visible;
     border-right:0;border-bottom:1px solid rgba(33,37,31,.14);
     padding:20px 0 16px;
+  }
+  .tutorial-shell.is-sidebar-collapsed .learn-sidebar,
+  .tutorial-shell.is-sidebar-collapsed.tutorial-reader .article-toc{
+    padding:12px 0;border-right:0;
+  }
+  .tutorial-shell.is-sidebar-collapsed .sidebar-top-row{
+    justify-content:space-between;margin-bottom:0;
+  }
+  .tutorial-shell.is-sidebar-collapsed .sidebar-top-row h4{
+    display:block;
   }
   .learn-sidebar .tutorial-chapters{display:flex;flex-direction:column;gap:2px}
   .learn-side-foot{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:12px}
@@ -2767,7 +2821,7 @@ dialog::backdrop{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 @media(prefers-reduced-motion:reduce){
   .ambient-cursor-aura,.hero-ambient-canvas,.chapter-rail{display:none !important}
   .scroll-mouse::after,.dark-showcase::before,.dark-radar-art,.video-placeholder::after,.chart-svg .chart-pulse,.wave-live-dot::after{animation:none !important}
-  .side-sub-wrap,.side-toggle svg,.tutorial-reader .article-toc .toc-section-link,.tutorial-reader .article-toc .toc-section-link::before{transition:none !important}
+  .tutorial-shell,.sidebar-body,.side-sub-wrap,.side-toggle svg,.tutorial-reader .article-toc .toc-section-link,.tutorial-reader .article-toc .toc-section-link::before{transition:none !important}
   #main.page-enter,.hero-reveal{animation:none !important;opacity:1 !important;transform:none !important}
   .hero-title-mask .line-mask > span,.hero-title-mask em::after,.reveal,.curtain-reveal,.curtain-reveal img,.curtain-reveal video,.chapter-body,.chapter-curtain,.chapter-curtain img,.chapter-curtain video,.home-frontispiece .hero-backdrop{opacity:1 !important;clip-path:none !important;transform:none !important;transition:none !important}
   .button,.glow-card,.lesson,.case-item,.parallax-media img,.monograph-plate img,.site-nav-pill,.directory-row,.site-header,.site-header::before,.site-header::after,.site-header .brand,.site-header .brand-hatchery,.site-header .site-nav-links,.site-header .nav-console{transition:none !important;transform:none !important}
@@ -8861,12 +8915,16 @@ const tutorialChapters=[
 ];
 const tutorialSectionCount=tutorialChapters.reduce((sum,c)=>sum+c.sections.length,0);
 const chapterHref=i=>'#article/chapter-'+i;
+let tutorialSidebarCollapsed=false;
+const sidebarCloseSvg='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg>';
+const sidebarOpenSvg='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/></svg>';
+const renderSidebarToggleBtn=()=>{const label=tutorialSidebarCollapsed?'展开目录':'收起目录';return `<button type="button" class="sidebar-collapse-btn" data-sidebar-toggle aria-expanded="${!tutorialSidebarCollapsed}" title="${label}" aria-label="${label}">${tutorialSidebarCollapsed?sidebarOpenSvg:sidebarCloseSvg}</button>`;};
 const chevronSvg='<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const renderEpigraphArt=(c,i,extra='')=>`<div class="epigraph-art-bg${extra?' '+extra:''}" style="--ep-i:${i}" aria-hidden="true"><span class="art-line-1">${c.epLead}</span><span class="art-line-2">${c.epTurn}</span></div>`;
 function renderSidebarChapters(current){return tutorialChapters.map((c,i)=>{const isCurrent=i===current;return `<div class="chapter-nav-item ${isCurrent?'is-open':''}"><div class="side-chapter-row"><a class="chapter-link ${isCurrent?'is-current':''}" href="${chapterHref(i)}" ${isCurrent?'aria-current="page"':''}><span class="chapter-number">${c.num}</span><span>${c.shortTitle}</span></a><button type="button" class="side-toggle" data-toc-toggle aria-expanded="${isCurrent}" aria-label="${isCurrent?'收起':'展开'}${c.shortTitle}小节">${chevronSvg}</button></div><div class="side-sub-wrap"><div class="side-sub-inner"><nav class="toc-sections" aria-label="${c.shortTitle}小节">${c.sections.map((s,n)=>isCurrent?`<a class="toc-section-link ${n===0?'active':''}" data-section="${s.id}" href="${chapterHref(i)}/${s.id}" ${n===0?'aria-current="location"':''}>${s.num} ${s.title}</a>`:`<a class="side-sub-link" href="${chapterHref(i)}/${s.id}">${s.num} ${s.title}</a>`).join('')}</nav></div></div></div>`;}).join('');}
-function tutorialNavigation(current){return `<aside class="article-toc" aria-label="教程章节与本章目录"><a href="#learn" class="toc-index">← 教程目录</a><h4>章节</h4><nav class="tutorial-chapters" aria-label="教程章节">${renderSidebarChapters(current)}</nav></aside>`}
-const learn=()=>`<div class="tutorial-shell"><aside class="learn-sidebar" aria-label="教程章节导航"><h4>章节目录</h4><nav class="tutorial-chapters">${renderSidebarChapters(-1)}</nav><div class="learn-side-foot"><span>共 ${tutorialChapters.length} 章 · ${tutorialSectionCount} 小节</span><a class="editorial-link" href="#console">调试工作台 →</a></div></aside><div class="tutorial-main"><header class="learn-head"><span class="learn-kicker mono">TUTORIAL · 六章全栈目录</span><h1>复刻教程</h1><p class="learn-lead">从物料清单与实机组装，到强化学习、轨迹生成、Sim2Real 与更多开发。六章结构已定，正文陆续补齐。</p></header><div class="learn-chapters">${tutorialChapters.map((c,i)=>`<a class="learn-chapter" href="${chapterHref(i)}"><span class="learn-ch-num" aria-hidden="true">${c.num}</span><div class="learn-ch-body"><h2>${c.title}</h2><div class="learn-ch-meta">${c.sections.length} 个小节 · 敬请期待</div></div>${renderEpigraphArt(c,i,'is-row')}<span class="learn-ch-arrow" aria-hidden="true">→</span></a>`).join('')}</div></div></div>`;
-const chapterView=index=>{const i=Math.min(Math.max(Number(index)||0,0),tutorialChapters.length-1),c=tutorialChapters[i],prev=i>0?tutorialChapters[i-1]:null,next=i<tutorialChapters.length-1?tutorialChapters[i+1]:null;return `<div class="tutorial-shell tutorial-reader">${tutorialNavigation(i)}<div class="tutorial-main"><section class="chapter-hero"><div class="breadcrumb"><a href="#learn">教程</a><span>/</span><span>${c.num} ${c.shortTitle}</span></div><header class="article-header"><span class="learn-kicker mono">CHAPTER ${c.num} / ${String(tutorialChapters.length).padStart(2,'0')}</span><h1>${c.title}</h1></header></section><article class="article-body">${c.sections.map(s=>`<section class="tutorial-section" id="${s.id}"><h2><span class="tutorial-sec-num mono">${s.num}</span><span>${s.title}</span></h2>${s.note?`<p class="tutorial-sec-note">${s.note}</p>`:''}<p class="tutorial-pending">敬请期待</p></section>`).join('')}<nav class="article-next" aria-label="章节切换">${prev?`<a class="editorial-link" href="${chapterHref(i-1)}">← ${prev.num} ${prev.shortTitle}</a>`:`<a class="editorial-link" href="#learn">← 返回教程目录</a>`}${next?`<a class="editorial-link" href="${chapterHref(i+1)}">${next.num} ${next.shortTitle} →</a>`:`<a class="editorial-link" href="#learn">返回教程目录 →</a>`}</nav></article></div><aside class="chapter-art-margin" aria-hidden="true">${renderEpigraphArt(c,i)}</aside></div>`};
+function tutorialNavigation(current){return `<aside class="article-toc" aria-label="教程章节与本章目录"><div class="sidebar-top-row"><h4>章节</h4>${renderSidebarToggleBtn()}</div><div class="sidebar-body"><a href="#learn" class="toc-index">← 教程目录</a><nav class="tutorial-chapters" aria-label="教程章节">${renderSidebarChapters(current)}</nav></div></aside>`}
+const learn=()=>`<div class="tutorial-shell${tutorialSidebarCollapsed?' is-sidebar-collapsed':''}"><aside class="learn-sidebar" aria-label="教程章节导航"><div class="sidebar-top-row"><h4>章节目录</h4>${renderSidebarToggleBtn()}</div><div class="sidebar-body"><nav class="tutorial-chapters">${renderSidebarChapters(-1)}</nav><div class="learn-side-foot"><span>共 ${tutorialChapters.length} 章 · ${tutorialSectionCount} 小节</span><a class="editorial-link" href="#console">调试工作台 →</a></div></div></aside><div class="tutorial-main"><header class="learn-head"><span class="learn-kicker mono">TUTORIAL · 六章全栈目录</span><h1>复刻教程</h1><p class="learn-lead">从物料清单与实机组装，到强化学习、轨迹生成、Sim2Real 与更多开发。六章结构已定，正文陆续补齐。</p></header><div class="learn-chapters">${tutorialChapters.map((c,i)=>`<a class="learn-chapter" href="${chapterHref(i)}"><span class="learn-ch-num" aria-hidden="true">${c.num}</span><div class="learn-ch-body"><h2>${c.title}</h2><div class="learn-ch-meta">${c.sections.length} 个小节 · 敬请期待</div></div>${renderEpigraphArt(c,i,'is-row')}<span class="learn-ch-arrow" aria-hidden="true">→</span></a>`).join('')}</div></div></div>`;
+const chapterView=index=>{const i=Math.min(Math.max(Number(index)||0,0),tutorialChapters.length-1),c=tutorialChapters[i],prev=i>0?tutorialChapters[i-1]:null,next=i<tutorialChapters.length-1?tutorialChapters[i+1]:null;return `<div class="tutorial-shell tutorial-reader${tutorialSidebarCollapsed?' is-sidebar-collapsed':''}">${tutorialNavigation(i)}<div class="tutorial-main"><section class="chapter-hero"><div class="breadcrumb"><a href="#learn">教程</a><span>/</span><span>${c.num} ${c.shortTitle}</span></div><header class="article-header"><span class="learn-kicker mono">CHAPTER ${c.num} / ${String(tutorialChapters.length).padStart(2,'0')}</span><h1>${c.title}</h1></header></section><article class="article-body">${c.sections.map(s=>`<section class="tutorial-section" id="${s.id}"><h2><span class="tutorial-sec-num mono">${s.num}</span><span>${s.title}</span></h2>${s.note?`<p class="tutorial-sec-note">${s.note}</p>`:''}<p class="tutorial-pending">敬请期待</p></section>`).join('')}<nav class="article-next" aria-label="章节切换">${prev?`<a class="editorial-link" href="${chapterHref(i-1)}">← ${prev.num} ${prev.shortTitle}</a>`:`<a class="editorial-link" href="#learn">← 返回教程目录</a>`}${next?`<a class="editorial-link" href="${chapterHref(i+1)}">${next.num} ${next.shortTitle} →</a>`:`<a class="editorial-link" href="#learn">返回教程目录 →</a>`}</nav></article></div><aside class="chapter-art-margin" aria-hidden="true">${renderEpigraphArt(c,i)}</aside></div>`};
 // 完整默认配置：缺少回读只影响数值，不删除关节。
 let jointID=23, consoleState='example';
 let recordIndex=0;
@@ -8925,7 +8983,7 @@ function updateSelectedJoint(){
   ConsoleWorkspace.setContext({jointId:jointID,state:consoleState});
   if(page?.view==='single'&&window.innerWidth<=760)document.querySelector('.single-detail-grid')?.scrollIntoView({block:'start'});
 }
-document.addEventListener('click',async e=>{const el=e.target.closest('button,a');if(!el)return;if(JointConsole.handleClick(el,jointInteractionOptions()))return;if(el.matches('[data-toc-toggle]')){const item=el.closest('.chapter-nav-item');if(item){const open=item.classList.toggle('is-open');el.setAttribute('aria-expanded',String(open));}return}if(el.matches('[data-section]')){e.preventDefault();const href=el.getAttribute('href');if(location.hash===href){document.getElementById(el.dataset.section)?.scrollIntoView({block:'start'});setReadingSection(el.dataset.section);}else location.hash=href;return}if(el.matches('.mobile-menu')){const nav=document.querySelector('.site-nav');nav.classList.toggle('open');el.setAttribute('aria-expanded',nav.classList.contains('open'));return}if(el.matches('[data-connect-open]')){const mode=el.dataset.connectDefault||'wifi';document.querySelector('#connection-content').innerHTML=connectionDetails[mode];document.querySelectorAll('[data-connect]').forEach(b=>b.setAttribute('aria-selected',b.dataset.connect===mode));dialog.showModal();return}if(el.matches('[data-connect]')){document.querySelector('#connection-content').innerHTML=connectionDetails[el.dataset.connect];document.querySelectorAll('[data-connect]').forEach(b=>b.setAttribute('aria-selected',b===el));return}if(el.matches('.close-dialog,.close-on-route')){dialog.close();return}if(el.matches('[data-experiment]')){experimentIndex=Number(el.dataset.experiment);main.innerHTML=showcase();window.HatcheryMotion?.onRoute('showcase');return}if(el.matches('[data-joint]')){jointID=Number(el.dataset.joint);updateSelectedJoint();return}if(el.matches('[data-record]')){recordIndex=Number(el.dataset.record);main.innerHTML=records();window.HatcheryMotion?.onRoute('records');return}if(el.matches('[data-copy]')){const value=el.closest('.code-block').querySelector('code').textContent;try{await navigator.clipboard.writeText(value);el.textContent='已复制';setTimeout(()=>el.textContent='复制',1800)}catch{toast('请选中代码后复制。')}return}if(el.matches('[data-export]')){const csv='sample,source,relative_time_s,goal_ticks,actual_ticks\n'+sampleData.map(d=>`true,prototype-generated,${d.t.toFixed(1)},${d.goal},${d.actual.toFixed(3)}`).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Microduck-Hatchery-EXAMPLE-ONLY.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('已下载示例 CSV；不是实测数据。')}});
+document.addEventListener('click',async e=>{const el=e.target.closest('button,a');if(!el)return;if(JointConsole.handleClick(el,jointInteractionOptions()))return;if(el.matches('[data-sidebar-toggle]')){tutorialSidebarCollapsed=!tutorialSidebarCollapsed;const shell=el.closest('.tutorial-shell');if(shell)shell.classList.toggle('is-sidebar-collapsed',tutorialSidebarCollapsed);const label=tutorialSidebarCollapsed?'展开目录':'收起目录';el.setAttribute('aria-expanded',String(!tutorialSidebarCollapsed));el.setAttribute('title',label);el.setAttribute('aria-label',label);el.innerHTML=tutorialSidebarCollapsed?sidebarOpenSvg:sidebarCloseSvg;return}if(el.matches('[data-toc-toggle]')){const item=el.closest('.chapter-nav-item');if(item){const open=item.classList.toggle('is-open');el.setAttribute('aria-expanded',String(open));}return}if(el.matches('[data-section]')){e.preventDefault();const href=el.getAttribute('href');if(location.hash===href){document.getElementById(el.dataset.section)?.scrollIntoView({block:'start'});setReadingSection(el.dataset.section);}else location.hash=href;return}if(el.matches('.mobile-menu')){const nav=document.querySelector('.site-nav');nav.classList.toggle('open');el.setAttribute('aria-expanded',nav.classList.contains('open'));return}if(el.matches('[data-connect-open]')){const mode=el.dataset.connectDefault||'wifi';document.querySelector('#connection-content').innerHTML=connectionDetails[mode];document.querySelectorAll('[data-connect]').forEach(b=>b.setAttribute('aria-selected',b.dataset.connect===mode));dialog.showModal();return}if(el.matches('[data-connect]')){document.querySelector('#connection-content').innerHTML=connectionDetails[el.dataset.connect];document.querySelectorAll('[data-connect]').forEach(b=>b.setAttribute('aria-selected',b===el));return}if(el.matches('.close-dialog,.close-on-route')){dialog.close();return}if(el.matches('[data-experiment]')){experimentIndex=Number(el.dataset.experiment);main.innerHTML=showcase();window.HatcheryMotion?.onRoute('showcase');return}if(el.matches('[data-joint]')){jointID=Number(el.dataset.joint);updateSelectedJoint();return}if(el.matches('[data-record]')){recordIndex=Number(el.dataset.record);main.innerHTML=records();window.HatcheryMotion?.onRoute('records');return}if(el.matches('[data-copy]')){const value=el.closest('.code-block').querySelector('code').textContent;try{await navigator.clipboard.writeText(value);el.textContent='已复制';setTimeout(()=>el.textContent='复制',1800)}catch{toast('请选中代码后复制。')}return}if(el.matches('[data-export]')){const csv='sample,source,relative_time_s,goal_ticks,actual_ticks\n'+sampleData.map(d=>`true,prototype-generated,${d.t.toFixed(1)},${d.goal},${d.actual.toFixed(3)}`).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Microduck-Hatchery-EXAMPLE-ONLY.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('已下载示例 CSV；不是实测数据。')}});
 document.addEventListener('change',e=>{if(JointConsole.handleChange(e.target,jointInteractionOptions()))return;if(e.target.id==='state-select'){consoleState=e.target.value;redrawConsole();document.querySelector('#state-select').focus({preventScroll:true});}});
 document.addEventListener('input',e=>{if(JointConsole.handleInput(e.target,jointInteractionOptions()))return;if(e.target.id==='playback-range'){document.querySelector('#playback-time').textContent=Number(e.target.value).toFixed(1)+' s'}});
 window.addEventListener('hashchange',render);render();
