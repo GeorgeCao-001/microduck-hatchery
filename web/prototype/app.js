@@ -34,16 +34,98 @@ const experiments=[
 ];
 let experimentIndex=0;
 const showcase=()=>`<div class="wrap"><section class="page-intro showcase-head"><div><span class="eyebrow"><i class="rule"></i>EXPERIMENTS / SIMULATION &amp; EVIDENCE</span><h1>让动作自己说话。</h1></div><p>汇集 SuperMimic 步态与起身评测、前滚翻、舞蹈动作库及视觉跟随的真实仿真影像；真机录像到位后按同一版式并列对照。</p></section><section class="showcase-player"><div class="video-surface real-video-surface curtain-reveal" data-cinema-toggle><video class="cinema-video showcase-video" data-auto-video autoplay muted loop playsinline preload="auto" src="${videoSrc(experiments[experimentIndex].id)}"></video><div class="video-top">${badge(experiments[experimentIndex].badge,'readonly')}<button type="button" class="cinema-play-btn" data-play-pill aria-label="播放或暂停">❚❚ 播放中</button></div><div class="video-bottom"><span>MICRODUCK LAB · EXPERIMENT ${String(experimentIndex+1).padStart(2,'0')} · ${experiments[experimentIndex].title}</span><span>仿真评测 · 实机待验收</span></div><div class="cinema-progress" aria-hidden="true"><div class="cinema-progress-fill" data-video-progress></div></div></div><aside class="experiment-rail"><span class="eyebrow">SELECT AN EXPERIMENT</span>${experiments.map((e,i)=>`<button class="experiment-switch ${i===experimentIndex?'active':''}" data-experiment="${i}" aria-pressed="${i===experimentIndex}"><span>${e.sub}</span><strong>${e.title}</strong><p>${e.description}</p></button>`).join('')}</aside></section><div class="evidence-line"><div>${badge('离线仿真已验收','readonly')}<span>当前展示视频均来自团队各分支真实仿真渲染；真机实拍视频验收后补充对应标签</span></div><a class="button ghost" href="#article">查看连接前的检查</a></div><div class="playback-row"><div class="surface-card glow-card" data-interactive-chart><div class="chart-title"><h3>与动作对应的二维记录</h3>${badge('示例曲线','example')}</div>${chart(false,220)}<div class="chart-footer-bar">${legend}<span class="chart-hover-readout" data-chart-readout>悬停曲线查看实时刻度</span></div><p class="small muted" style="margin-top:16px">示例曲线仅展示数据版式。视频与日志没有真实时间对应关系时，不显示同步播放。</p></div><aside class="surface-card glow-card"><h3>这次实验的条件</h3><ul class="fact-list"><li><span>机体与质量</span><span>XgoDuck · 0.80 kg · 14D/15D</span></li><li><span>舵机模型</span><span>Feetech HD-1910 / BAM M6</span></li><li><span>仿真引擎</span><span>MuJoCo 4.0.1 / mjlab / Warp</span></li><li><span>控制频率</span><span>50 Hz 策略 / 200 Hz 滚翻轨迹</span></li><li><span>实机验收状态</span><span>离线通过 · 板端待验收</span></li></ul><a class="button ghost" style="margin-top:16px" href="#records">查看记录版式</a></aside></div></div><section class="section"><div class="wrap"><div class="section-heading"><div><span class="eyebrow">FROM SYMPTOM TO EVIDENCE</span><h2>实验案例</h2></div><p>不只保留“成功了”。也保留问题怎样被发现、调整和验证。</p></div><div class="case-grid"><article class="case-item glow-card">${badge('案例模板')}<h3>目标位置与实际回读的差异</h3><p>先记录测试条件，再核对单位、校准与回读。将两次实验放在相同时间轴上比较。</p><div class="comparison"><div><span>调整之前</span><strong>测量待补</strong></div><div class="comparison-arrow" aria-hidden="true">→</div><div><span>调整之后</span><strong>测量待补</strong></div></div><a href="#case" class="button secondary magnetic">查看案例结构</a></article><article class="case-item glow-card">${badge('案例模板')}<h3>连接中断后，界面如何恢复</h3><p>保留最后更新时间与断线事件。重连后重新取得身份和状态，旧动作不会自动重发。</p><div class="comparison"><div><span>现场条件</span><strong>测试待执行</strong></div><div class="comparison-arrow" aria-hidden="true">→</div><div><span>验证结果</span><strong>结果待补</strong></div></div><a href="#console" class="button secondary magnetic">查看状态设计</a></article></div></div></section>`;
-const lessons=[['准备一套可复现的硬件','确认板卡、机械件和舵机版本，整理物料与供电条件。','物料 / 版本 / 上电检查'],['装配与布线','沿机械结构逐步装配，保留方向、线序和检查照片。','机械 / 电源 / 总线'],['板端系统与服务','记录镜像、内核与服务版本，明确运行模式和总线归属。','Radxa / Linux / servo-web'],['连接到开发板','按电脑系统选择 Wi-Fi、USB 网络或 BLE 桥接路径。','Windows / Linux / macOS'],['校准与第一次回读','核对设备身份、在线舵机、位置单位和安全动作范围。','ID / 方向 / 零位 / 回执'],['测试、导出与团队案例','保存数据、事件与实验条件，让下一次测量可比较。','二维曲线 / 日志 / 复现']];
-let selectedOS='Windows';
-const articleSections=[{id:'preflight',label:'开始之前'},{id:'route',label:'选择连接路径'},{id:'network',label:'打开板端页面'},{id:'identity',label:'核对服务与身份'},{id:'diagnose',label:'连接不通时'},{id:'sources',label:'来源与适用边界'}];
-const outlineSections=[{id:'chapter-evidence',label:'本章证据'},{id:'chapter-conditions',label:'适用环境'},{id:'chapter-steps',label:'操作与检查'},{id:'chapter-results',label:'现场结果'}];
-const chapterHref=i=>i===3?'#article':'#article/chapter-'+i;
-function tutorialNavigation(current,sections){return `<aside class="article-toc" aria-label="教程章节与本章目录"><a href="#learn" class="toc-index">教程目录</a><h4>章节导航</h4><nav class="tutorial-chapters" aria-label="教程章节">${lessons.map((lesson,i)=>`<div class="chapter-nav-item"><a class="chapter-link ${i===current?'is-current':''}" href="${chapterHref(i)}" ${i===current?'aria-current="page"':''}><span class="chapter-number">${String(i+1).padStart(2,'0')}</span><span>${lesson[0]}</span></a>${i===current?`<nav class="toc-sections" aria-label="本章内容">${sections.map((s,n)=>`<a class="toc-section-link ${n===0?'active':''}" data-section="${s.id}" href="${chapterHref(i)}/${s.id}" ${n===0?'aria-current="location"':''}>${s.label}</a>`).join('')}</nav>`:''}</div>`).join('')}</nav></aside>`}
-const learn=()=>`<div class="wrap"><section class="page-intro"><div class="learn-top"><div><span class="eyebrow">FIELD GUIDE / BUILD · CONNECT · MEASURE</span><h1>一颗螺丝，<br>一条清楚的路线。</h1><p>从准备到调试，把复刻过程写成可跟随的教程。每一章保留适用版本、来源和待验证项。</p><div class="button-row"><a href="#article" class="button primary magnetic">阅读连接章节</a><a href="#case" class="button secondary magnetic">查看案例结构</a></div></div><figure class="learn-photo parallax-media" style="margin:0">${photo('assembly','装配与布线章节的实物参考照片')}<span class="photo-label">${badge('来源照片')}</span><figcaption class="photo-caption">${photoCredit}</figcaption></figure></div><div class="learn-intro-line"><span>6 个章节</span><span>Radxa Zero 3W</span><span>三种电脑系统</span><span>文稿待团队验证</span></div></section><section class="section learn-curriculum"><aside class="learn-aside"><span class="eyebrow">CHOOSE YOUR PATH</span><h3>按自己的环境阅读</h3><p>选择电脑系统只调整阅读提示。兼容性仍以对应硬件测试为准。</p><div class="os-select" aria-label="电脑系统">${['Windows','Linux','macOS'].map(os=>`<button data-os="${os}" class="${os===selectedOS?'active':''}" aria-pressed="${os===selectedOS}">${os}</button>`).join('')}</div><p class="small" style="margin-top:22px" id="os-note">${osNote()}</p><hr class="divider"><p style="margin-top:24px">缺少自己的镜像与机械版本时，先补充环境记录，再执行校准和动作。</p></aside><div>${lessons.map((l,i)=>`<article class="lesson"><span class="lesson-no">${String(i+1).padStart(2,'0')}</span><div><h3>${l[0]}</h3><p>${l[1]}</p><div class="lesson-meta"><span>${l[2]}</span>${badge(i===3?'草稿已整理':'内容待补')}</div></div><a class="button ghost" href="${i===3?'#article':'#article/chapter-'+i}">${i===3?'阅读草稿':'查看提纲'}</a></article>`).join('')}</div></section></div><section class="section dark dark-showcase"><div class="dark-grid-bg" aria-hidden="true"></div><div class="wrap split"><div><span class="eyebrow">WRITE THE NEXT CHAPTER</span><h2>把遇到的问题，<br>写成下一位同伴的线索。</h2></div><div><p class="muted">团队案例从问题现象开始，留下环境、证据、调整和验证结果。没有测量支持的判断，保留为待验证。</p><a href="#case" class="button primary magnetic">查看案例结构</a></div></div></section>`;
-function osNote(){return selectedOS==='Windows'?'USB 网络优先核实 Windows 版本、NCM 支持与板端枚举结果。':selectedOS==='macOS'?'记录 Intel / Apple Silicon、系统版本和 USB / BLE 路径实测。':'记录发行版、内核、USB 枚举与 BlueZ / 权限条件。'}
-const article=()=>`<div class="wrap"><section class="article-top"><div class="breadcrumb"><a href="#learn">教程</a><span>/</span><span>04 连接到开发板</span><span>/</span><span>Wi-Fi</span></div><header class="article-header"><span class="eyebrow">04 / CONNECT TO THE BOARD</span>${badge('教程草稿')}<h1>先通过 Wi-Fi，<br>建立一次清楚的连接。</h1><p>把电脑与 Radxa 放到可互通的网络，打开板端提供的同源网页。先读取服务信息，再进入设备调试。</p><div class="article-meta"><span>适用基线 · Radxa Zero 3W</span><span>源码 · servo-web 0.15.4</span><span>更新 · 2026.10.04</span><span>团队实测 · 待执行</span></div></header></section><div class="article-layout">${tutorialNavigation(3,articleSections)}<article class="article-body"><h2 id="preflight">01 开始之前</h2><p>先确认板卡能正常供电、系统已经启动，电脑与板卡在允许互通的网络内。记录当前镜像和内核版本；在真实设备上核对服务的运行方式与串口归属。</p>${callout('先确认总线的唯一写入者','校准台后端与机器人运行时应互斥访问同一总线。进入调试前，必须确认当前模式和实际运行的服务。','attention')}<ol><li>记录板卡与机械版本，确认供电和数据线布置。</li><li>确认电脑与板卡的网络地址，以及网络是否允许互访。</li><li>从现有项目取得服务入口。没有核对镜像前，不套用未知的安装或启动命令。</li></ol><figure class="article-figure parallax-media">${photo('assembly','布线与装配的参考照片','loading="lazy"')}<figcaption>${photoCredit}<br>此图不是团队接线验收图。具体供电与线序需按自己的机械版本核对。</figcaption></figure><h2 id="route">02 选择连接路径</h2><table><thead><tr><th>连接方式</th><th>网页入口与检查重点</th></tr></thead><tbody><tr><td>Wi-Fi</td><td>打开板端网页。确认网络互通、实际 IP 与服务端口。</td></tr><tr><td>USB-C</td><td>USB-C 1 / OTG 配置虚拟网卡后，复用同一网页与 API。UDC、描述符、地址与三系统枚举待实测。</td></tr><tr><td>蓝牙 BLE</td><td>优先复用官方 duckctl / btd，通过电脑本地桥接提供网页入口。开放能力依据真实服务与带宽。</td></tr></tbody></table><p>Wi-Fi 与 USB 网络使用同一套板端接口。USB-C 2 是 HOST；插入 USB-C 数据线不等于自动出现网络或串口设备。</p><h2 id="network">03 打开板端页面</h2><p>当前冻结的 servo-web 源码默认绑定 <span class="mono">0.0.0.0:8080</span>。端口可能被启动参数改变，使用板端实际配置。下方地址是占位符，不代表已发现设备。</p>${codeBlock('浏览器地址 · 替换 &lt;板端 IP&gt;', 'http://&lt;板端 IP&gt;:8080/\n\n# 只读服务信息\nhttp://&lt;板端 IP&gt;:8080/api/info')}<p>设备控制进入板端或本地桥接提供的网页。公开展示网站保留介绍、教程与记录阅读入口。</p><h2 id="identity">04 核对服务与身份</h2><p>首次连接先读取服务信息。现有 <span class="mono">/api/info</span> 会返回版本、舵机 ID、在线状态和日志等字段。项目所需的唯一设备身份、单写入租约与完整操作回执仍需在适配层补齐。</p>${codeBlock('字段结构示意 · 不是设备返回结果','{\n  "version": "0.15.4",\n  "ids": [ /* 配置的舵机 ID */ ],\n  "present": [ /* 在线舵机 ID */ ],\n  "names": { /* 关节名称 */ },\n  "fake": false\n}')}<p>真实 <span class="mono">fake</span> 字段用于区分后端测试模式；本视觉原型没有请求 API。没有校准映射时，位置以源码的 ticks 呈现，不虚构角度单位。</p>${callout('进入调试台只打开面板','教程入口不自动使能舵机，也不执行动作。先看身份、校准与回读，再决定下一步。')}<h2 id="diagnose">05 连接不通时</h2><table><thead><tr><th>现象</th><th>先核对</th></tr></thead><tbody><tr><td>页面打不开</td><td>地址、实际端口、网络隔离和服务运行状态。</td></tr><tr><td>有网页，没有回读</td><td>WebSocket /ws、总线归属、串口配置与在线舵机。</td></tr><tr><td>数据长时间不更新</td><td>最后更新时间与断线事件。重新确认连接，不自动重发旧动作。</td></tr></tbody></table><h2 id="sources">来源与适用边界</h2><p>本章依据冻结源码整理。实际镜像、板卡版本、Windows / Linux / macOS 兼容性与真实动作验收仍待团队验证。</p><ul class="source-list"><li><a href="${sourceReplica}/tools/servo-web" target="_blank" rel="noreferrer">microduck-replica / tools/servo-web · b5381d8</a></li><li><a href="https://github.com/pollen-robotics/microduck/blob/9136aa4ee88e81edf2bcaf3527e90b65da25f1eb/docs/robot/duckctl.md" target="_blank" rel="noreferrer">官方 duckctl 文档 · 9136aa4</a></li><li><a href="https://docs.radxa.com/en/zero/zero3/hardware-design/hardware-interface" target="_blank" rel="noreferrer">Radxa Zero 3W 接口说明</a></li></ul><div class="article-next"><div><p>下一步 / 核对设备状态</p><h3>先看见真实回读。</h3></div><a class="button primary" href="#console">打开调试台原型</a></div></article></div></div>`;
-const chapterOutline=i=>`<div class="wrap"><section class="article-top"><div class="breadcrumb"><a href="#learn">教程</a><span>/</span><span>${String(i+1).padStart(2,'0')} ${lessons[i]?.[0]||'章节'}</span></div><header class="article-header">${badge('章节提纲 · 正文待补')}<h1>${lessons[i]?.[0]||'章节提纲'}</h1><p>${lessons[i]?.[1]||''}</p></header></section><div class="article-layout">${tutorialNavigation(i,outlineSections)}<article class="article-body"><span class="eyebrow">CHAPTER OUTLINE</span><h2 id="chapter-evidence">本章需要留下的证据</h2><div class="step-list"><div class="step" id="chapter-conditions"><span class="number">01</span><div><strong>适用环境</strong><p>机械、系统、软件与硬件版本。</p></div></div><div class="step" id="chapter-steps"><span class="number">02</span><div><strong>操作与检查</strong><p>${lessons[i]?.[2]||''}，以及预期现象。</p></div></div><div class="step" id="chapter-results"><span class="number">03</span><div><strong>现场结果</strong><p>团队照片、真实日志与复现记录。</p></div></div></div>${callout('素材与实测待补','该页面展示教程提纲和阅读版式。尚未编写或验证本章完整操作步骤。')}<a href="#article" class="button primary">阅读已整理的连接草稿</a></article></div></div>`;
+const tutorialChapters=[
+  {
+    num:'01',
+    shortTitle:'写在最前',
+    title:'写在最前：全局路线与物料清单',
+    epLead:'一切宏图，',
+    epTurn:'始于一张写满螺丝的清单。',
+    sections:[
+      {id:'sec-1-1',num:'1.1',title:'全栈路线图'},
+      {id:'sec-1-2',num:'1.2',title:'整机控制结构图与模块边界'},
+      {id:'sec-1-3',num:'1.3',title:'物料清单（BOM）与选型说明'},
+      {id:'sec-1-4',num:'1.4',title:'开发环境与工具准备'}
+    ]
+  },
+  {
+    num:'02',
+    shortTitle:'实机组装',
+    title:'实机组装：机械、板卡与硬件全流程',
+    epLead:'十五颗关节依次咬合，',
+    epTurn:'无形之智，终得其壳。',
+    sections:[
+      {id:'sec-2-1',num:'2.1',title:'整机爆炸图'},
+      {id:'sec-2-2',num:'2.2',title:'机械结构装配'},
+      {id:'sec-2-3',num:'2.3',title:'Radxa Zero 3W 板卡准备与系统配置'},
+      {id:'sec-2-4',num:'2.4',title:'供电、总线布线与外设硬件接线'},
+      {id:'sec-2-5',num:'2.5',title:'首次上电检查、扫 ID 与零位标定'}
+    ]
+  },
+  {
+    num:'03',
+    shortTitle:'强化学习',
+    title:'强化学习：SuperMimic 完整接入与使用',
+    epLead:'在无数平行时间里，',
+    epTurn:'习得片刻行走的本能。',
+    sections:[
+      {id:'sec-3-1',num:'3.1',title:'SuperMimic 框架'},
+      {id:'sec-3-2',num:'3.2',title:'训练环境搭建与模型接入'},
+      {id:'sec-3-3',num:'3.3',title:'策略训练、奖励调参与离线评测'},
+      {id:'sec-3-4',num:'3.4',title:'训练中的执行器动力学约束与评估',note:'与第 4 章联动'},
+      {id:'sec-3-5',num:'3.5',title:'有状态 ONNX 导出与 robotd 策略适配'}
+    ]
+  },
+  {
+    num:'04',
+    shortTitle:'轨迹生成',
+    title:'轨迹生成：设计你自己的动作',
+    epLead:'浪漫可以天马行空，',
+    epTurn:'但牛顿和扭矩说了才算。',
+    sections:[
+      {id:'sec-4-1',num:'4.1',title:'参考轨迹生成'},
+      {id:'sec-4-2',num:'4.2',title:'动力学建模与关节载荷分析'},
+      {id:'sec-4-3',num:'4.3',title:'理想位置执行器 vs 飞特 HD-1910 动力学对比'},
+      {id:'sec-4-4',num:'4.4',title:'联动 SuperMimic'},
+      {id:'sec-4-5',num:'4.5',title:'动作可行性判据与安全限幅验证'}
+    ]
+  },
+  {
+    num:'05',
+    shortTitle:'Sim2Real',
+    title:'Sim2Real：从仿真走进现实',
+    epLead:'欢迎离开梦中的伊甸园，',
+    epTurn:'步态终归粗糙与延迟。',
+    sections:[
+      {id:'sec-5-1',num:'5.1',title:'Sim2Real 鸿沟拆解',note:'延迟、摩擦、刚度与零位误差'},
+      {id:'sec-5-2',num:'5.2',title:'运控核心配置',note:'50 Hz 节拍、观测对齐与滤波'},
+      {id:'sec-5-3',num:'5.3',title:'关节索引映射、action_scale 与软件限位核对'},
+      {id:'sec-5-4',num:'5.4',title:'渐进式上机'},
+      {id:'sec-5-5',num:'5.5',title:'踩坑实录',note:'典型翻车现象、排查路径与解法'}
+    ]
+  },
+  {
+    num:'06',
+    shortTitle:'更多开发',
+    title:'更多开发：让鸭子成为具身研究的载体',
+    epLead:'走出步态的边界，',
+    epTurn:'触碰光、声与未完的智能。',
+    sections:[
+      {id:'sec-6-1',num:'6.1',title:'视觉感知与跟随闭环',note:'相机、ArUco、YOLO 与 ByteTrack'},
+      {id:'sec-6-2',num:'6.2',title:'听觉与发声',note:'麦克风、扬声器与嘴部动作联动'},
+      {id:'sec-6-3',num:'6.3',title:'上层“大脑”构想',note:'多模态模型与具身 Agent 接入'},
+      {id:'sec-6-4',num:'6.4',title:'开放接口与更多扩展玩法'}
+    ]
+  }
+];
+const tutorialSectionCount=tutorialChapters.reduce((sum,c)=>sum+c.sections.length,0);
+const chapterHref=i=>'#article/chapter-'+i;
+const chevronSvg='<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const renderEpigraphArt=(c,i,extra='')=>`<div class="epigraph-art-bg${extra?' '+extra:''}" style="--ep-i:${i}" aria-hidden="true"><span class="art-line-1">${c.epLead}</span><span class="art-line-2">${c.epTurn}</span></div>`;
+function renderSidebarChapters(current){return tutorialChapters.map((c,i)=>{const isCurrent=i===current;return `<div class="chapter-nav-item ${isCurrent?'is-open':''}"><div class="side-chapter-row"><a class="chapter-link ${isCurrent?'is-current':''}" href="${chapterHref(i)}" ${isCurrent?'aria-current="page"':''}><span class="chapter-number">${c.num}</span><span>${c.shortTitle}</span></a><button type="button" class="side-toggle" data-toc-toggle aria-expanded="${isCurrent}" aria-label="${isCurrent?'收起':'展开'}${c.shortTitle}小节">${chevronSvg}</button></div><div class="side-sub-wrap"><div class="side-sub-inner"><nav class="toc-sections" aria-label="${c.shortTitle}小节">${c.sections.map((s,n)=>isCurrent?`<a class="toc-section-link ${n===0?'active':''}" data-section="${s.id}" href="${chapterHref(i)}/${s.id}" ${n===0?'aria-current="location"':''}>${s.num} ${s.title}</a>`:`<a class="side-sub-link" href="${chapterHref(i)}/${s.id}">${s.num} ${s.title}</a>`).join('')}</nav></div></div></div>`;}).join('');}
+function tutorialNavigation(current){return `<aside class="article-toc" aria-label="教程章节与本章目录"><a href="#learn" class="toc-index">← 教程目录</a><h4>章节</h4><nav class="tutorial-chapters" aria-label="教程章节">${renderSidebarChapters(current)}</nav></aside>`}
+const learn=()=>`<div class="tutorial-shell"><aside class="learn-sidebar" aria-label="教程章节导航"><h4>章节目录</h4><nav class="tutorial-chapters">${renderSidebarChapters(-1)}</nav><div class="learn-side-foot"><span>共 ${tutorialChapters.length} 章 · ${tutorialSectionCount} 小节</span><a class="editorial-link" href="#console">调试工作台 →</a></div></aside><div class="tutorial-main"><header class="learn-head"><span class="learn-kicker mono">TUTORIAL · 六章全栈目录</span><h1>复刻教程</h1><p class="learn-lead">从物料清单与实机组装，到强化学习、轨迹生成、Sim2Real 与更多开发。六章结构已定，正文陆续补齐。</p></header><div class="learn-chapters">${tutorialChapters.map((c,i)=>`<a class="learn-chapter" href="${chapterHref(i)}"><span class="learn-ch-num" aria-hidden="true">${c.num}</span><div class="learn-ch-body"><h2>${c.title}</h2><div class="learn-ch-meta">${c.sections.length} 个小节 · 敬请期待</div></div>${renderEpigraphArt(c,i,'is-row')}<span class="learn-ch-arrow" aria-hidden="true">→</span></a>`).join('')}</div></div></div>`;
+const chapterView=index=>{const i=Math.min(Math.max(Number(index)||0,0),tutorialChapters.length-1),c=tutorialChapters[i],prev=i>0?tutorialChapters[i-1]:null,next=i<tutorialChapters.length-1?tutorialChapters[i+1]:null;return `<div class="tutorial-shell tutorial-reader">${tutorialNavigation(i)}<div class="tutorial-main"><section class="chapter-hero"><div class="breadcrumb"><a href="#learn">教程</a><span>/</span><span>${c.num} ${c.shortTitle}</span></div><header class="article-header"><span class="learn-kicker mono">CHAPTER ${c.num} / ${String(tutorialChapters.length).padStart(2,'0')}</span><h1>${c.title}</h1></header></section><article class="article-body">${c.sections.map(s=>`<section class="tutorial-section" id="${s.id}"><h2><span class="tutorial-sec-num mono">${s.num}</span><span>${s.title}</span></h2>${s.note?`<p class="tutorial-sec-note">${s.note}</p>`:''}<p class="tutorial-pending">敬请期待</p></section>`).join('')}<nav class="article-next" aria-label="章节切换">${prev?`<a class="editorial-link" href="${chapterHref(i-1)}">← ${prev.num} ${prev.shortTitle}</a>`:`<a class="editorial-link" href="#learn">← 返回教程目录</a>`}${next?`<a class="editorial-link" href="${chapterHref(i+1)}">${next.num} ${next.shortTitle} →</a>`:`<a class="editorial-link" href="#learn">返回教程目录 →</a>`}</nav></article></div><aside class="chapter-art-margin" aria-hidden="true">${renderEpigraphArt(c,i)}</aside></div>`};
 // 完整默认配置：缺少回读只影响数值，不删除关节。
 let jointID=23, consoleState='example';
 let recordIndex=0;
@@ -73,12 +155,13 @@ function render(){
     if(currentPageKey.startsWith('console/'))JointConsole.rememberScroll();
     if(route==='console')ConsoleWorkspace.unmountView();else ConsoleWorkspace.leave();
     stopReadingNavigation();
-    main.innerHTML=route==='home'?home():route==='showcase'?showcase():route==='learn'?learn():route==='records'?records():route==='console'?consoleView():route==='case'?caseView():chapter!==null?chapterOutline(chapter):article();
+    main.innerHTML=route==='home'?home():route==='showcase'?showcase():route==='learn'?learn():route==='records'?records():route==='console'?consoleView():route==='case'?caseView():chapterView(chapter??0);
     currentPageKey=key;
     if(route==='console')mountConsoleWorkspace();
     window.HatcheryMotion?.onRoute(route);
   }
-  document.title='Microduck Hatchery · '+(consolePage?.title||({home:'介绍',showcase:'实验展示',learn:'教程',article:'连接教程',case:'团队案例',records:'记录'}[route]||'视觉原型'));
+  const activeChapter=route==='article'?tutorialChapters[Math.min(Math.max(Number(chapter??0)||0,0),tutorialChapters.length-1)]:null;
+  document.title='Microduck Hatchery · '+(consolePage?.title||(activeChapter?`${activeChapter.num} ${activeChapter.shortTitle}`:({home:'介绍',showcase:'实验展示',learn:'教程',case:'团队案例',records:'记录'}[route]||'视觉原型')));
   document.querySelector('.site-nav').classList.remove('open');
   document.querySelector('.mobile-menu').setAttribute('aria-expanded','false');
   if(anchor){
@@ -101,7 +184,7 @@ function updateSelectedJoint(){
   ConsoleWorkspace.setContext({jointId:jointID,state:consoleState});
   if(page?.view==='single'&&window.innerWidth<=760)document.querySelector('.single-detail-grid')?.scrollIntoView({block:'start'});
 }
-document.addEventListener('click',async e=>{const el=e.target.closest('button,a');if(!el)return;if(JointConsole.handleClick(el,jointInteractionOptions()))return;if(el.matches('[data-section]')){e.preventDefault();const href=el.getAttribute('href');if(location.hash===href){document.getElementById(el.dataset.section)?.scrollIntoView({block:'start'});setReadingSection(el.dataset.section);}else location.hash=href;return}if(el.matches('.mobile-menu')){const nav=document.querySelector('.site-nav');nav.classList.toggle('open');el.setAttribute('aria-expanded',nav.classList.contains('open'));return}if(el.matches('[data-connect-open]')){const mode=el.dataset.connectDefault||'wifi';document.querySelector('#connection-content').innerHTML=connectionDetails[mode];document.querySelectorAll('[data-connect]').forEach(b=>b.setAttribute('aria-selected',b.dataset.connect===mode));dialog.showModal();return}if(el.matches('[data-connect]')){document.querySelector('#connection-content').innerHTML=connectionDetails[el.dataset.connect];document.querySelectorAll('[data-connect]').forEach(b=>b.setAttribute('aria-selected',b===el));return}if(el.matches('.close-dialog,.close-on-route')){dialog.close();return}if(el.matches('[data-experiment]')){experimentIndex=Number(el.dataset.experiment);main.innerHTML=showcase();window.HatcheryMotion?.onRoute('showcase');return}if(el.matches('[data-os]')){selectedOS=el.dataset.os;document.querySelectorAll('[data-os]').forEach(b=>{b.classList.toggle('active',b===el);b.setAttribute('aria-pressed',b===el)});const noteEl=document.querySelector('#os-note');if(noteEl){noteEl.textContent=osNote();noteEl.classList.remove('os-note-swap');void noteEl.offsetWidth;noteEl.classList.add('os-note-swap');}return}if(el.matches('[data-joint]')){jointID=Number(el.dataset.joint);updateSelectedJoint();return}if(el.matches('[data-record]')){recordIndex=Number(el.dataset.record);main.innerHTML=records();window.HatcheryMotion?.onRoute('records');return}if(el.matches('[data-copy]')){const value=el.closest('.code-block').querySelector('code').textContent;try{await navigator.clipboard.writeText(value);el.textContent='已复制';setTimeout(()=>el.textContent='复制',1800)}catch{toast('请选中代码后复制。')}return}if(el.matches('[data-export]')){const csv='sample,source,relative_time_s,goal_ticks,actual_ticks\n'+sampleData.map(d=>`true,prototype-generated,${d.t.toFixed(1)},${d.goal},${d.actual.toFixed(3)}`).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Microduck-Hatchery-EXAMPLE-ONLY.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('已下载示例 CSV；不是实测数据。')}});
+document.addEventListener('click',async e=>{const el=e.target.closest('button,a');if(!el)return;if(JointConsole.handleClick(el,jointInteractionOptions()))return;if(el.matches('[data-toc-toggle]')){const item=el.closest('.chapter-nav-item');if(item){const open=item.classList.toggle('is-open');el.setAttribute('aria-expanded',String(open));}return}if(el.matches('[data-section]')){e.preventDefault();const href=el.getAttribute('href');if(location.hash===href){document.getElementById(el.dataset.section)?.scrollIntoView({block:'start'});setReadingSection(el.dataset.section);}else location.hash=href;return}if(el.matches('.mobile-menu')){const nav=document.querySelector('.site-nav');nav.classList.toggle('open');el.setAttribute('aria-expanded',nav.classList.contains('open'));return}if(el.matches('[data-connect-open]')){const mode=el.dataset.connectDefault||'wifi';document.querySelector('#connection-content').innerHTML=connectionDetails[mode];document.querySelectorAll('[data-connect]').forEach(b=>b.setAttribute('aria-selected',b.dataset.connect===mode));dialog.showModal();return}if(el.matches('[data-connect]')){document.querySelector('#connection-content').innerHTML=connectionDetails[el.dataset.connect];document.querySelectorAll('[data-connect]').forEach(b=>b.setAttribute('aria-selected',b===el));return}if(el.matches('.close-dialog,.close-on-route')){dialog.close();return}if(el.matches('[data-experiment]')){experimentIndex=Number(el.dataset.experiment);main.innerHTML=showcase();window.HatcheryMotion?.onRoute('showcase');return}if(el.matches('[data-joint]')){jointID=Number(el.dataset.joint);updateSelectedJoint();return}if(el.matches('[data-record]')){recordIndex=Number(el.dataset.record);main.innerHTML=records();window.HatcheryMotion?.onRoute('records');return}if(el.matches('[data-copy]')){const value=el.closest('.code-block').querySelector('code').textContent;try{await navigator.clipboard.writeText(value);el.textContent='已复制';setTimeout(()=>el.textContent='复制',1800)}catch{toast('请选中代码后复制。')}return}if(el.matches('[data-export]')){const csv='sample,source,relative_time_s,goal_ticks,actual_ticks\n'+sampleData.map(d=>`true,prototype-generated,${d.t.toFixed(1)},${d.goal},${d.actual.toFixed(3)}`).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Microduck-Hatchery-EXAMPLE-ONLY.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('已下载示例 CSV；不是实测数据。')}});
 document.addEventListener('change',e=>{if(JointConsole.handleChange(e.target,jointInteractionOptions()))return;if(e.target.id==='state-select'){consoleState=e.target.value;redrawConsole();document.querySelector('#state-select').focus({preventScroll:true});}});
 document.addEventListener('input',e=>{if(JointConsole.handleInput(e.target,jointInteractionOptions()))return;if(e.target.id==='playback-range'){document.querySelector('#playback-time').textContent=Number(e.target.value).toFixed(1)+' s'}});
 window.addEventListener('hashchange',render);render();

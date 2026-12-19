@@ -2,7 +2,7 @@
   'use strict';
 
   const reducedMotion = () => root.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  const quackTexts = ['QUACK!!', '嘎！', '15 DOF ♪', '50 Hz ✦', 'HELLO!'];
+  const quackTexts = ['QUACK!!', '嘎！', 'HELLO!'];
   let quackIndex = 0;
   let activeRoute = 'home';
   let cleanupFns = [];
@@ -547,8 +547,6 @@
       '.evidence-line',
       '.playback-row > *',
       '.case-grid .case-item',
-      '.learn-curriculum .learn-aside',
-      '.lesson',
       '.case-structure',
       '.records-layout > *',
       '.record-metrics > div',
@@ -1064,6 +1062,7 @@
   function onRoute(route) {
     activeRoute = route || 'home';
     document.body.classList.toggle('is-console', activeRoute === 'console');
+    document.body.classList.toggle('is-tutorial', activeRoute === 'learn' || activeRoute === 'article');
     clearPageEffects();
     ensureGlobalChrome();
     requestAnimationFrame(syncNavIndicator);

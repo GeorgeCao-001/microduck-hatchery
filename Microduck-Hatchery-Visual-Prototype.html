@@ -1098,7 +1098,9 @@ body:has(.console-layout) .site-nav{top:60px}
 }
 
 /* Crisp architectural drafting-sheet paper background (static — zero body repaint!) */
+html{overflow-x:clip}
 body:not(.is-console){
+  overflow-x:clip;
   background-color:var(--paper);
   background-image:
     linear-gradient(to right,rgba(33,37,31,.036) 1px,transparent 1px),
@@ -1107,6 +1109,8 @@ body:not(.is-console){
   background-size:120px 120px,120px 120px,24px 24px;
   background-position:-1px -1px,-1px -1px,12px 12px;
 }
+#main{overflow-x:clip}
+body.is-tutorial{background-color:var(--paper);background-image:none}
 body.is-home-monograph #main,
 body.is-home-monograph .site-footer{
   position:relative;z-index:1;
@@ -1626,8 +1630,9 @@ body.is-home-monograph .monograph-chapter.is-active-chapter .directory-row:hover
 }
 .hero-title-mask em{font-style:normal;position:relative;display:inline-block;z-index:0}
 .hero-title-mask em::after{
-  content:"";position:absolute;bottom:6px;left:-4px;right:-4px;height:14px;
-  border-radius:3px 9px 3px 7px;background:var(--accent);z-index:-1;
+  content:"";position:absolute;bottom:1px;left:-10px;right:-12px;height:22px;
+  border-radius:0;z-index:-1;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 28' preserveAspectRatio='none'%3E%3Cpath d='M3 16C34 10 88 9 144 10c46 1 82 0 110 2-12 3-28 3-44 4 14 1 29 1 42 3-26 2-72 2-116 3-44 1-92 1-125-1-6 0-10-2-8-5z' fill='%23F2B544'/%3E%3Cpath d='M10 8c36-2 92-3 150-2 36 1 68 0 92 2-20 1-50 1-82 2-52 0-112 1-154 2-5 0-8-2-6-4z' fill='%23F2B544' fill-opacity='.55'/%3E%3Cpath d='M18 22c38 1 94 2 148 0 32-1 62-1 88-3-18 3-46 4-76 4-54 1-114 2-154 1-4 0-8-1-6-2z' fill='%23F2B544' fill-opacity='.42'/%3E%3C/svg%3E") no-repeat center/100% 100%;
   transform-origin:left center;transform:scaleX(1) rotate(-.7deg);
 }
 
@@ -1768,6 +1773,7 @@ body.is-home-monograph .monograph-chapter.is-active-chapter .directory-row:hover
   from{transform:translateY(-50%) rotate(0deg)}
   to{transform:translateY(-50%) rotate(360deg)}
 }
+.dark-showcase{position:relative;overflow:hidden}
 .dark-showcase::before{
   content:"";position:absolute;top:-24%;right:-8%;width:620px;height:620px;border-radius:50%;
   background:radial-gradient(circle,rgba(174,197,148,.10) 0%,rgba(70,100,72,.07) 45%,transparent 70%);
@@ -2126,8 +2132,254 @@ body:not(.is-console) #main > section.section:not(.dark):not(.monograph-spread):
 .lesson:hover .lesson-no{color:var(--ink);transform:scale(1.1)}
 
 /* ==========================================================================
-   #ARTICLE & #CASE · MAGAZINE TECHNICAL READER
+   #LEARN & #ARTICLE · WIDE FULL-HEIGHT SIDEBAR + INK CALLIGRAPHY ART BACKDROP
    ========================================================================== */
+.tutorial-shell{
+  max-width:1380px;margin:0 auto;padding:0 clamp(24px,4vw,56px);
+  display:grid;grid-template-columns:280px minmax(0,1fr);
+  gap:clamp(36px,5vw,80px);align-items:start;
+}
+.tutorial-main{
+  min-width:0;padding:0 0 88px;
+}
+.learn-head{
+  padding:clamp(40px,5vw,60px) 0 28px;
+  border-bottom:1.5px solid var(--ink);
+}
+.learn-kicker{
+  display:block;font-size:12px;font-weight:700;letter-spacing:.14em;
+  color:var(--muted);
+}
+.learn-head h1{
+  font-size:clamp(34px,4.2vw,48px);line-height:1.25;letter-spacing:-.04em;
+  margin:10px 0 14px;
+}
+.learn-lead{
+  max-width:640px;font-size:15.5px;line-height:1.75;
+  color:var(--muted);margin:0;
+}
+.learn-sidebar,
+.tutorial-reader .article-toc{
+  position:sticky;top:80px;align-self:start;
+  min-height:calc(100dvh - 80px);max-height:calc(100dvh - 80px);
+  overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;
+  background:none;border:0;border-right:1px solid rgba(33,37,31,.11);
+  border-radius:0;box-shadow:none;
+  padding:36px 24px 32px 0;font-size:14px;
+}
+.learn-sidebar h4,
+.tutorial-reader .article-toc h4{
+  font-size:12px;font-weight:700;letter-spacing:.08em;
+  color:var(--muted);margin:0 0 14px;
+}
+.tutorial-reader .article-toc .toc-index{
+  display:block;padding:0 0 14px;margin-bottom:18px;
+  border-bottom:1px solid rgba(33,37,31,.11);
+}
+.learn-side-foot{
+  display:flex;flex-direction:column;gap:10px;
+  margin-top:24px;padding-top:16px;
+  border-top:1px solid rgba(33,37,31,.11);
+  font-size:13px;color:var(--muted);
+}
+
+/* Shared collapsible sidebar chapter rows (#learn & #article) */
+.side-chapter-row{
+  display:flex;align-items:center;gap:4px;
+}
+.learn-sidebar .chapter-link,
+.tutorial-reader .article-toc .chapter-link{
+  flex:1 1 auto;min-width:0;
+  display:flex;align-items:flex-start;gap:10px;
+  padding:9px 4px 9px 2px;font-size:14px;line-height:1.55;
+  color:var(--muted);text-decoration:none;
+  transition:color .22s ease;
+}
+.learn-sidebar .chapter-link:hover,
+.tutorial-reader .article-toc .chapter-link:hover{color:var(--ink);text-decoration:none}
+.learn-sidebar .chapter-link:hover .chapter-number,
+.tutorial-reader .article-toc .chapter-link:hover .chapter-number{color:var(--ink)}
+.tutorial-reader .article-toc .chapter-link.is-current{color:var(--ink);font-weight:700}
+.tutorial-reader .article-toc .chapter-link.is-current .chapter-number{color:var(--ink)}
+.side-toggle{
+  flex:0 0 auto;width:28px;height:28px;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:0;border-radius:6px;background:none;
+  color:rgba(101,109,98,.72);cursor:pointer;
+  transition:color .22s ease,background-color .22s ease;
+}
+.side-toggle:hover{color:var(--ink);background:rgba(33,37,31,.05)}
+.side-toggle svg{
+  display:block;transition:transform .32s var(--ease-expo);
+}
+.chapter-nav-item.is-open .side-toggle{color:var(--ink)}
+.chapter-nav-item.is-open .side-toggle svg{transform:rotate(90deg)}
+.side-sub-wrap{
+  display:grid;grid-template-rows:0fr;opacity:0;
+  transition:grid-template-rows .36s var(--ease-expo),opacity .28s ease;
+}
+.chapter-nav-item.is-open > .side-sub-wrap{
+  grid-template-rows:1fr;opacity:1;
+}
+.side-sub-inner{overflow:hidden}
+.learn-sidebar .toc-sections,
+.tutorial-reader .article-toc .toc-sections{
+  margin:2px 0 10px 16px;
+  border-left:1px solid rgba(33,37,31,.12);
+}
+.learn-sidebar .side-sub-link,
+.tutorial-reader .article-toc .side-sub-link,
+.tutorial-reader .article-toc .toc-section-link{
+  position:relative;display:block;
+  border:0;border-radius:0;background:none;margin:0;
+  padding:7px 6px 7px 16px;
+  font-size:13px;line-height:1.6;color:var(--muted);
+  text-decoration:none;
+  transition:color .28s ease,transform .38s var(--ease-expo);
+}
+.learn-sidebar .side-sub-link:hover,
+.tutorial-reader .article-toc .side-sub-link:hover,
+.tutorial-reader .article-toc .toc-section-link:hover{
+  color:var(--ink);text-decoration:none;transform:translateX(3px);
+}
+/* Subtle dot blossom on hairline track (replaces yellow bar + gradient wash) */
+.tutorial-reader .article-toc .toc-section-link::before{
+  content:"";position:absolute;left:-3px;top:50%;
+  width:5px;height:5px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 3px var(--paper);
+  opacity:0;transform:translateY(-50%) scale(0);
+  transition:transform .38s var(--ease-spring),opacity .24s ease;
+}
+.tutorial-reader .article-toc .toc-section-link.active{
+  color:var(--ink);font-weight:600;
+  border-left:0;background:none;padding-left:16px;
+  transform:translateX(4px);
+}
+.tutorial-reader .article-toc .toc-section-link.active::before{
+  opacity:1;transform:translateY(-50%) scale(1);
+}
+
+/* Pale-ink brush calligraphy placed strictly in page margin whitespace (no overlap, no fade) */
+.epigraph-art-bg{
+  user-select:none;pointer-events:none;
+  font-family:"Ma Shan Zheng","Zhi Mang Xing","Liu Jian Mao Cao","Xingkai SC","STXingkai","华文行楷","FZXingKai-S04S","方正行楷简体","FZShuTi","方正舒体","STXinwei","华文新魏","Kaiti SC","STKaiti","KaiTi",cursive,serif;
+  font-style:normal;font-weight:400;
+  color:rgba(33,37,31,.26);
+  text-shadow:0 0 1px rgba(33,37,31,.12);
+  transition:color .3s ease;
+}
+.epigraph-art-bg.is-row{
+  display:flex;flex-direction:column;align-items:flex-end;gap:2px;
+  text-align:right;letter-spacing:.06em;
+  min-width:0;
+}
+.epigraph-art-bg.is-row .art-line-1,
+.epigraph-art-bg.is-row .art-line-2{
+  font-size:clamp(17px,1.45vw,21px);line-height:1.55;font-weight:400;
+}
+.epigraph-art-bg.is-row .art-line-1{padding-right:1.2em}
+
+.learn-chapters{min-width:0}
+.learn-chapter{
+  display:grid;grid-template-columns:48px minmax(260px,430px) minmax(0,1fr) 24px;
+  gap:12px 24px;padding:30px 4px 30px 0;align-items:center;
+  border-bottom:1px solid rgba(33,37,31,.14);
+  color:var(--ink);text-decoration:none;
+}
+.learn-chapter:hover{text-decoration:none}
+.learn-chapter:hover .epigraph-art-bg{color:rgba(33,37,31,.52)}
+.learn-ch-num{
+  font-family:var(--mono);font-size:22px;font-weight:700;line-height:1.35;
+  color:rgba(33,37,31,.28);
+  transition:color .25s ease;
+}
+.learn-chapter:hover .learn-ch-num{color:var(--ink)}
+.learn-ch-body{min-width:0;display:flex;flex-direction:column;gap:6px}
+.learn-ch-body h2{
+  font-size:clamp(19px,1.9vw,22px);line-height:1.38;letter-spacing:-.025em;
+  margin:0;overflow-wrap:anywhere;
+}
+.learn-chapter:hover .learn-ch-body h2{
+  text-decoration:underline;text-decoration-color:var(--accent);
+  text-underline-offset:6px;text-decoration-thickness:2px;
+}
+.learn-ch-arrow{
+  font-family:var(--mono);font-size:16px;color:var(--muted);
+  justify-self:end;
+  transition:transform .24s ease,color .2s ease;
+}
+.learn-chapter:hover .learn-ch-arrow{transform:translateX(4px);color:var(--ink)}
+.learn-ch-meta{
+  font-size:13px;color:rgba(101,109,98,.86);
+}
+
+/* ==========================================================================
+   #ARTICLE & #CASE · MAGAZINE TECHNICAL READER (3-COL WITH MARGIN ART)
+   ========================================================================== */
+.tutorial-shell.tutorial-reader{
+  max-width:1440px;
+  grid-template-columns:272px minmax(0,740px) minmax(156px,1fr);
+  gap:clamp(32px,4vw,68px);
+}
+.chapter-art-margin{
+  position:sticky;top:80px;height:calc(100dvh - 80px);
+  display:flex;align-items:center;justify-content:center;
+  padding-right:clamp(16px,2.5vw,40px);
+  pointer-events:none;user-select:none;overflow:hidden;
+}
+.chapter-art-margin .epigraph-art-bg{
+  writing-mode:vertical-rl;text-orientation:mixed;
+  display:flex;flex-direction:column;align-items:flex-start;gap:14px;
+  color:rgba(33,37,31,.24);
+  font-size:clamp(28px,2.5vw,38px);line-height:1.45;letter-spacing:.12em;
+}
+.chapter-art-margin .art-line-1,
+.chapter-art-margin .art-line-2{
+  font-size:inherit;line-height:inherit;font-weight:400;
+}
+.chapter-art-margin .art-line-2{padding-top:2.6em}
+.chapter-hero{
+  display:flex;flex-direction:column;align-items:stretch;
+  padding:clamp(34px,4.2vw,52px) 0 28px;
+  border-bottom:1.5px solid var(--ink);
+}
+.chapter-hero .breadcrumb{margin-bottom:18px}
+.tutorial-reader .article-header h1{
+  font-size:clamp(28px,3.2vw,38px);line-height:1.3;margin:12px 0 0;
+}
+.tutorial-reader .article-body{padding-top:36px}
+@media(max-width:1120px){
+  .tutorial-shell.tutorial-reader{
+    grid-template-columns:260px minmax(0,1fr);
+  }
+  .chapter-art-margin{display:none}
+}
+@media(max-width:1080px){
+  .learn-chapter{grid-template-columns:40px minmax(0,1fr) 20px}
+  .epigraph-art-bg.is-row{display:none}
+}
+.tutorial-reader .tutorial-section{
+  padding:0 0 32px;margin:0 0 32px;
+  border-bottom:1px dashed rgba(33,37,31,.14);
+  scroll-margin-top:96px;
+}
+.tutorial-reader .tutorial-section:last-of-type{border-bottom:0;margin-bottom:16px}
+.tutorial-reader .tutorial-section h2{
+  display:flex;align-items:baseline;gap:12px;
+  font-size:clamp(20px,2.4vw,24px);margin:0 0 10px;
+}
+.tutorial-sec-num{font-size:14px;font-weight:600;color:var(--muted);flex-shrink:0}
+.tutorial-sec-note{font-size:14px;color:var(--muted);margin:0 0 12px}
+.tutorial-pending{margin:0;font-size:15px;color:rgba(101,109,98,.85)}
+.tutorial-reader .article-next{
+  background:none;border:0;border-top:1px solid rgba(33,37,31,.16);
+  border-radius:0;box-shadow:none;padding:24px 0 0;margin-top:16px;
+  display:flex;justify-content:space-between;align-items:baseline;
+  flex-wrap:wrap;gap:16px;
+}
+
 .article-top{
   border-bottom:0;margin-top:26px;padding:34px 38px;border-radius:20px;
   background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-card);
@@ -2314,36 +2566,199 @@ dialog::backdrop{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
   .monograph-plate img{height:360px}
 }
 @media(max-width:860px){
-  .site-header{height:72px}
-  .site-nav{top:72px}
-  .site-nav-links{flex-direction:column;align-items:stretch;background:none;border:0;padding:0;width:100%}
+  /* Header & collapsible mobile drawer (aligned at 860px; desktop > 860px untouched) */
+  body:not(.is-console) .wrap{padding:0 18px}
+  body:not(.is-console) .site-header{height:64px;padding:0 18px}
+  .brand{font-size:19px;gap:8px}
+  .brand-mark{font-size:22px;padding:2px 7px 4px}
+  .brand-hatchery{font-size:9.5px;margin-left:6px;padding-left:6px}
+  .mobile-menu{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:44px;height:44px;border-radius:10px;
+    border:1px solid rgba(33,37,31,.1);
+    background:var(--surface);color:var(--ink);font-size:20px;
+  }
+  .site-nav{
+    display:none;position:absolute;top:68px;left:0;right:0;z-index:30;
+    flex-direction:column;align-items:stretch;gap:10px;
+    padding:14px 18px 18px;
+    background:var(--surface);
+    border-bottom:1px solid rgba(33,37,31,.12);
+    box-shadow:0 18px 40px rgba(33,37,31,.12);
+  }
+  body:not(.is-console) .site-nav{top:64px}
+  .site-nav.open{display:flex}
+  .site-nav-links{
+    flex-direction:column;align-items:stretch;gap:4px;
+    background:none;border:0;padding:0;width:100%;
+  }
+  .site-nav-links a{
+    min-height:44px;display:flex;align-items:center;
+    padding:10px 14px;border-radius:10px;font-size:15px;color:var(--ink);
+  }
+  .site-nav-links a.active{background:var(--accent-soft);color:var(--ink)}
   .site-nav-pill{display:none}
-  .home-frontispiece{min-height:auto;padding-bottom:16px}
-  .hero-backdrop{position:relative;aspect-ratio:16/9;width:100%}
+  .nav-console,
+  .site-nav a.nav-console.active{
+    width:100%;min-height:46px;
+    display:inline-flex;align-items:center;justify-content:center;
+    border-radius:12px;font-size:14.5px;box-shadow:none;
+    background:var(--ink);color:var(--on-dark);
+  }
+
+  /* Frontispiece & Monograph Chapters */
+  .monograph-chapter{scroll-margin-top:64px}
+  .home-frontispiece{min-height:auto;padding-bottom:0}
+  .hero-backdrop{position:relative;aspect-ratio:16/9;width:100%;background:#f5f3ee}
   .hero-backdrop-layer{width:100%;transform:none !important}
-  .frontispiece-hud{padding-top:14px;padding-bottom:6px;gap:12px}
-  .frontispiece-top{display:none}
-  .frontispiece-bottom{justify-content:space-between}
-  .hero-duck-hotspot{display:none}
+  .hero-edge-feather{
+    background:linear-gradient(to bottom,rgba(245,243,238,0) 88%,#f5f3ee 100%);
+  }
+  .hero-ambient-canvas{display:none}
+  .frontispiece-hud{
+    padding-top:10px;padding-bottom:12px;gap:0;
+    border-bottom:1px solid rgba(33,37,31,.08);
+  }
+  .frontispiece-top,.frontispiece-caption,.hero-duck-hotspot{display:none}
+  .frontispiece-bottom{justify-content:center}
+  .hero-scroll-cue{min-height:44px;padding:8px 16px}
+
   .monograph-foreword,.monograph-spread,.monograph-dream,.monograph-directory{min-height:auto;display:block}
-  .monograph-foreword{padding:56px 0 52px}
-  .hero-title-mask{font-size:36px;line-height:1.34}
-  .hero-title-mask em::after{height:11px;bottom:4px}
-  .monograph-spread,.monograph-dream,.monograph-directory{padding:64px 0}
-  .spread-copy h2,.dream-copy h2{font-size:30px}
-  .monograph-plate img{height:280px}
-  .directory-row{grid-template-columns:36px minmax(0,1fr) 24px;gap:8px 14px;padding:22px 8px}
-  .dir-title{font-size:20px}
-  .dir-desc{grid-column:2 / 3}
-  .dir-arrow{grid-row:1;grid-column:3}
-  .learn-aside{position:static}
-  .article-top{padding:24px 20px}
-  body:not(.is-console) .page-intro{padding:26px 22px}
+  .monograph-foreword{padding:44px 0 48px}
+  .foreword-grid{gap:18px}
+  .folio-col{padding-top:0}
+  .hero-title-mask{font-size:clamp(28px,8.2vw,38px);line-height:1.32}
+  .hero-title-mask em::after{height:15px;bottom:0;left:-6px;right:-8px}
+  .foreword-prose p{font-size:15.5px;line-height:1.85;margin-bottom:16px}
+  .foreword-actions{gap:14px 20px;margin-top:24px}
+  .colophon-line{margin-top:32px;padding-top:16px;gap:8px 12px;font-size:11.5px}
+
+  .monograph-spread,.monograph-dream,.monograph-directory{padding:52px 0}
+  .bg-chapter-num{
+    font-size:80px;top:12px;right:16px;opacity:.52;
+    -webkit-text-stroke-width:1px;
+  }
+  #ch-02 .bg-chapter-num,#ch-03 .bg-chapter-num{right:auto;left:16px}
+  .bg-chapter-num.on-dark{top:14px;opacity:.52}
+  .spread-grid{gap:24px}
+  .spread-copy h2,.dream-copy h2{font-size:clamp(25px,7.2vw,32px);line-height:1.32;margin-bottom:16px}
+  .spread-copy p,.dream-lead p{font-size:15px;line-height:1.82;margin-bottom:14px}
+  .spread-links{gap:12px 20px;margin-top:20px}
+  .monograph-plate{padding:10px;border-radius:12px}
+  .monograph-plate img{height:240px}
+  .plate-caption{flex-direction:column;gap:4px;padding:10px 2px 2px;font-size:11.5px}
+
+  /* Act 02 & Act 03 Video Stages + 50 Hz Wave Strip */
+  .dream-header{gap:18px;margin-bottom:24px}
+  .dream-footnote{font-size:12.5px !important;line-height:1.65 !important;margin-top:12px !important}
   .dark-radar-art{display:none}
-  .dream-wave-strip .chart-hover-readout{min-width:0;white-space:normal}
-  .footer-top{display:flex;flex-direction:column;gap:32px}
-  .footer-top > .footer-brand-col{max-width:none;flex:none;width:100%;margin-top:0}
-  .footer-top > .footer-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;width:100%;flex:none;margin-top:0}
+  .cinema-stage{border-radius:14px}
+  .cinema-tabs{
+    flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;padding:10px 12px;gap:6px;
+  }
+  .cinema-tabs::-webkit-scrollbar{display:none}
+  .cinema-tab{flex:0 0 auto;white-space:nowrap;min-height:38px;padding:7px 12px;font-size:12.5px}
+  .cinema-video{max-height:56vh}
+  .cinema-hud-top{
+    position:static;padding:9px 12px 12px;gap:8px;
+    background:#141914;border-top:1px solid rgba(244,244,235,.08);
+    flex-wrap:nowrap;align-items:center;pointer-events:auto;
+  }
+  .exhibit-tag{
+    min-width:0;flex:1 1 auto;padding:0;border:0;background:none;border-radius:0;
+    font-size:11px;color:#b9c2b2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .cinema-play-btn{flex:0 0 auto;min-height:32px;padding:4px 10px;font-size:11px}
+  .cinema-footer{padding:14px 14px 16px;gap:12px}
+  .cinema-caption strong{font-size:15.5px}
+  .cinema-caption p{font-size:13px;line-height:1.6}
+  .vision-cinema-plate{padding:8px;border-radius:14px}
+  .dream-wave-strip{margin-top:18px;padding:14px 12px 12px;border-radius:12px}
+  .exhibit-head{flex-direction:column;align-items:flex-start;gap:8px;font-size:12.5px;margin-bottom:10px}
+  .chart-footer-bar{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:8px}
+  .chart-hover-readout{min-width:0;max-width:100%;text-align:left;font-size:11px;padding:4px 8px;white-space:normal}
+  .dream-wave-strip .chart-hover-readout{
+    width:100%;min-width:0;text-align:left;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .exhibit-foot{flex-direction:column;align-items:flex-start;gap:6px;padding-top:10px}
+  .chart-legend{flex-wrap:wrap;gap:8px 14px;font-size:11.5px}
+
+  /* Directory & Touch-Safe Rows */
+  .directory-head{gap:8px;margin-bottom:18px}
+  .directory-row{grid-template-columns:30px minmax(0,1fr) 22px;gap:6px 12px;padding:18px 6px}
+  .directory-row:hover{padding-left:6px}
+  .dir-title{font-size:19px}
+  .dir-desc{grid-column:2 / 3;font-size:13.5px;line-height:1.6}
+  .dir-arrow{grid-row:1;grid-column:3}
+
+  /* Subpages (#showcase / #learn / #records / #article / #case) */
+  body:not(.is-console) .page-intro{margin-top:16px;margin-bottom:20px;padding:22px 18px;border-radius:14px}
+  .page-intro h1,.learn-top h1{font-size:clamp(28px,8vw,36px);line-height:1.3}
+  .real-video-surface{aspect-ratio:auto !important}
+  .real-video-surface .video-top{
+    position:static;padding:10px 14px 4px;background:#141914;
+    border-top:1px solid rgba(255,255,255,.08);pointer-events:auto;align-items:center;
+  }
+  .real-video-surface .video-bottom{
+    padding:6px 14px 12px;background:#141914;border-top:0;
+    flex-direction:column;gap:4px;
+  }
+  .experiment-rail,.record-index{display:flex;flex-direction:column;gap:6px;padding:12px 10px;border-radius:14px}
+  .experiment-switch,.record-entry{padding:12px 12px;margin-bottom:0;border-top:0}
+  .experiment-switch:hover:not(.active),.record-entry:hover:not(.active),.lesson:hover,.case-structure:hover{transform:none}
+  .evidence-line{padding:14px 16px}
+  .surface-card{padding:18px 16px;border-radius:14px}
+  .case-item{padding:20px 18px;border-radius:14px}
+  .case-item .comparison{padding:14px;gap:12px}
+  .learn-aside{position:static;padding:18px 16px;border-radius:14px}
+  .lesson{padding:18px 16px;border-radius:14px;gap:12px 14px}
+  .tutorial-shell,
+  .tutorial-shell.tutorial-reader{
+    grid-template-columns:1fr;gap:24px;padding:0 18px;
+  }
+  .tutorial-main{padding-bottom:52px}
+  .learn-head{padding:28px 0 22px}
+  .learn-sidebar,
+  .tutorial-reader .article-toc{
+    position:static;min-height:0;max-height:none;overflow:visible;
+    border-right:0;border-bottom:1px solid rgba(33,37,31,.14);
+    padding:20px 0 16px;
+  }
+  .learn-sidebar .tutorial-chapters{display:flex;flex-direction:column;gap:2px}
+  .learn-side-foot{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:12px}
+  .learn-chapter{grid-template-columns:32px minmax(0,1fr) 20px;gap:6px 12px;padding:24px 0}
+  .learn-ch-num{font-size:14px;color:var(--muted)}
+  .chapter-hero{padding:26px 0 22px}
+  .tutorial-reader .article-body{padding-top:24px}
+  .tutorial-reader .tutorial-section{padding:0 0 24px;margin:0 0 24px;scroll-margin-top:80px}
+  .tutorial-reader .article-next{display:flex;gap:12px 20px}
+  .article-top{margin-top:16px;padding:20px 18px;border-radius:14px}
+  .article-header h1{font-size:clamp(26px,7.6vw,34px)}
+  .article-next,.case-structure{padding:20px 18px;border-radius:14px}
+  .record-chart{padding:16px 14px;border-radius:14px}
+  .record-chart .chart-controls{flex-direction:column;align-items:flex-start;gap:10px}
+  .record-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 20px}
+  .record-metrics > div{padding:14px 10px;text-align:center}
+  .record-metrics strong{font-size:20px}
+  .timeline{flex-wrap:wrap;gap:10px 12px}
+  .event-table th,.event-table td{padding:10px 12px}
+
+  /* Footer */
+  .site-footer{padding:36px 18px 24px}
+  .footer-top{display:flex;flex-direction:column;gap:24px}
+  .footer-top > .footer-brand-col{max-width:none;flex:none;width:100%;margin-top:0;gap:10px}
+  .site-footer .footer-top .footer-tagline{font-size:13.5px;line-height:1.68}
+  .footer-top > .footer-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px;width:100%;flex:none;margin-top:0}
+  .footer-col a{min-height:36px;display:inline-flex;align-items:center}
+  .footer-bottom{margin-top:24px;padding-top:18px;font-size:11.5px;line-height:1.65}
+}
+@media(max-width:760px){
+  body.is-console .site-nav{top:60px}
+}
+@media(max-width:520px){
+  .foreword-actions .button{width:100%}
 }
 
 /* ==========================================================================
@@ -2352,6 +2767,7 @@ dialog::backdrop{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 @media(prefers-reduced-motion:reduce){
   .ambient-cursor-aura,.hero-ambient-canvas,.chapter-rail{display:none !important}
   .scroll-mouse::after,.dark-showcase::before,.dark-radar-art,.video-placeholder::after,.chart-svg .chart-pulse,.wave-live-dot::after{animation:none !important}
+  .side-sub-wrap,.side-toggle svg,.tutorial-reader .article-toc .toc-section-link,.tutorial-reader .article-toc .toc-section-link::before{transition:none !important}
   #main.page-enter,.hero-reveal{animation:none !important;opacity:1 !important;transform:none !important}
   .hero-title-mask .line-mask > span,.hero-title-mask em::after,.reveal,.curtain-reveal,.curtain-reveal img,.curtain-reveal video,.chapter-body,.chapter-curtain,.chapter-curtain img,.chapter-curtain video,.home-frontispiece .hero-backdrop{opacity:1 !important;clip-path:none !important;transform:none !important;transition:none !important}
   .button,.glow-card,.lesson,.case-item,.parallax-media img,.monograph-plate img,.site-nav-pill,.directory-row,.site-header,.site-header::before,.site-header::after,.site-header .brand,.site-header .brand-hatchery,.site-header .site-nav-links,.site-header .nav-console{transition:none !important;transform:none !important}
@@ -2364,10 +2780,10 @@ dialog::backdrop{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 <header class="site-header">
  <a class="brand" href="#home" aria-label="Microduck Hatchery 首页"><span class="brand-mark">m<span>•</span></span><span class="brand-word">microduck<span class="brand-hatchery">HATCHERY</span></span></a>
  <button class="mobile-menu icon-button" aria-label="打开导航" aria-expanded="false">☰</button>
- <nav class="site-nav" aria-label="主导航"><div class="site-nav-links"><a href="#home">介绍</a><a href="#showcase">实验展示</a><a href="#learn">教程</a><a href="#records">记录</a></div><a class="nav-console" href="#console">打开调试台</a></nav>
+ <nav class="site-nav" aria-label="主导航"><div class="site-nav-links"><a href="#home">介绍</a><a href="#showcase">实验展示</a><a href="#records">记录</a><a href="#learn">教程</a></div><a class="nav-console" href="#console">打开调试台</a></nav>
 </header>
 <main id="main" tabindex="-1"></main>
-<footer class="site-footer"><div class="footer-shell"><div class="footer-top"><div class="footer-brand-col"><a class="brand" href="#home"><span class="brand-mark">m<span>•</span></span><span class="brand-word">microduck<span class="brand-hatchery">HATCHERY</span></span></a><p class="footer-tagline">从装配到回读，把每一步留下来。<br>开源双足机器鸭复刻、连接、标定与可复现实验笔记。</p><div class="footer-chips"><span>Radxa Zero 3W</span><span>15-DOF</span><span>50 Hz</span></div></div><div class="footer-columns"><div class="footer-col"><h4>站点导航</h4><a href="#home">项目介绍</a><a href="#showcase">实验展示</a><a href="#learn">完整教程</a><a href="#records">实验记录</a></div><div class="footer-col"><h4>工作区</h4><a href="#console">调试台原型</a><a href="#article">连接指南</a><a href="#case">团队案例结构</a></div><div class="footer-col"><h4>开源参考</h4><a href="https://github.com/fanhao375/microduck-replica" target="_blank" rel="noreferrer">复刻仓库 ↗</a><a href="https://github.com/pollen-robotics/microduck" target="_blank" rel="noreferrer">官方仓库 ↗</a></div></div></div><div class="footer-bottom"><p>独立项目视觉原型 · 2026 · 不代表 Pollen Robotics 官方</p><p>参考照片：microduck-replica contributors · CC BY-NC-SA 4.0 · 示例数据仅供布局与交互审阅</p></div></div></footer>
+<footer class="site-footer"><div class="footer-shell"><div class="footer-top"><div class="footer-brand-col"><a class="brand" href="#home"><span class="brand-mark">m<span>•</span></span><span class="brand-word">microduck<span class="brand-hatchery">HATCHERY</span></span></a><p class="footer-tagline">从装配到回读，把每一步留下来。<br>开源双足机器鸭复刻、连接、标定与可复现实验笔记。</p><div class="footer-chips"><span>Radxa Zero 3W</span><span>15-DOF</span><span>50 Hz</span></div></div><div class="footer-columns"><div class="footer-col"><h4>站点导航</h4><a href="#home">项目介绍</a><a href="#showcase">实验展示</a><a href="#records">实验记录</a><a href="#learn">完整教程</a></div><div class="footer-col"><h4>工作区</h4><a href="#console">调试台原型</a><a href="#article">连接指南</a><a href="#case">团队案例结构</a></div><div class="footer-col"><h4>开源参考</h4><a href="https://github.com/fanhao375/microduck-replica" target="_blank" rel="noreferrer">复刻仓库 ↗</a><a href="https://github.com/pollen-robotics/microduck" target="_blank" rel="noreferrer">官方仓库 ↗</a></div></div></div><div class="footer-bottom"><p>独立项目视觉原型 · 2026 · 不代表 Pollen Robotics 官方</p><p>参考照片：microduck-replica contributors · CC BY-NC-SA 4.0 · 示例数据仅供布局与交互审阅</p></div></div></footer>
 <dialog id="connection-dialog" aria-labelledby="connection-title"><div class="dialog-top"><span class="eyebrow">DEVICE CONNECTION</span><button class="icon-button close-dialog" aria-label="关闭连接说明">×</button></div><h2 id="connection-title">选择连接路径</h2><p class="muted">设备调试在开发板或电脑本地维护服务提供的网页中进行。</p><div class="tabs" role="tablist" aria-label="连接方式"><button role="tab" aria-selected="true" data-connect="wifi">Wi-Fi</button><button role="tab" aria-selected="false" data-connect="usb">USB-C</button><button role="tab" aria-selected="false" data-connect="ble">蓝牙 BLE</button><button role="tab" aria-selected="false" data-connect="maintenance">台架 USB</button></div><div id="connection-content"></div><div class="callout"><strong>当前连接范围</strong><p>本机 USB 台架支持按 ID 回读与显式开放的限幅原值控制；动作尚未实机验收。联调、曲线与 3D 仍为样例，板端网络入口尚待实现。</p></div><div class="dialog-bottom"><a class="button primary close-on-route" href="#article">查看连接教程</a><button class="button secondary close-dialog">关闭</button></div></dialog>
 <div class="toast" role="status" aria-live="polite"></div>
 <script>
@@ -7197,7 +7613,7 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
   'use strict';
 
   const reducedMotion = () => root.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  const quackTexts = ['QUACK!!', '嘎！', '15 DOF ♪', '50 Hz ✦', 'HELLO!'];
+  const quackTexts = ['QUACK!!', '嘎！', 'HELLO!'];
   let quackIndex = 0;
   let activeRoute = 'home';
   let cleanupFns = [];
@@ -7742,8 +8158,6 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
       '.evidence-line',
       '.playback-row > *',
       '.case-grid .case-item',
-      '.learn-curriculum .learn-aside',
-      '.lesson',
       '.case-structure',
       '.records-layout > *',
       '.record-metrics > div',
@@ -8259,6 +8673,7 @@ window.HatcheryStandaloneViewer={"model": {"source": "apirrone/microduck_rl robo
   function onRoute(route) {
     activeRoute = route || 'home';
     document.body.classList.toggle('is-console', activeRoute === 'console');
+    document.body.classList.toggle('is-tutorial', activeRoute === 'learn' || activeRoute === 'article');
     clearPageEffects();
     ensureGlobalChrome();
     requestAnimationFrame(syncNavIndicator);
@@ -8360,16 +8775,98 @@ const experiments=[
 ];
 let experimentIndex=0;
 const showcase=()=>`<div class="wrap"><section class="page-intro showcase-head"><div><span class="eyebrow"><i class="rule"></i>EXPERIMENTS / SIMULATION &amp; EVIDENCE</span><h1>让动作自己说话。</h1></div><p>汇集 SuperMimic 步态与起身评测、前滚翻、舞蹈动作库及视觉跟随的真实仿真影像；真机录像到位后按同一版式并列对照。</p></section><section class="showcase-player"><div class="video-surface real-video-surface curtain-reveal" data-cinema-toggle><video class="cinema-video showcase-video" data-auto-video autoplay muted loop playsinline preload="auto" src="${videoSrc(experiments[experimentIndex].id)}"></video><div class="video-top">${badge(experiments[experimentIndex].badge,'readonly')}<button type="button" class="cinema-play-btn" data-play-pill aria-label="播放或暂停">❚❚ 播放中</button></div><div class="video-bottom"><span>MICRODUCK LAB · EXPERIMENT ${String(experimentIndex+1).padStart(2,'0')} · ${experiments[experimentIndex].title}</span><span>仿真评测 · 实机待验收</span></div><div class="cinema-progress" aria-hidden="true"><div class="cinema-progress-fill" data-video-progress></div></div></div><aside class="experiment-rail"><span class="eyebrow">SELECT AN EXPERIMENT</span>${experiments.map((e,i)=>`<button class="experiment-switch ${i===experimentIndex?'active':''}" data-experiment="${i}" aria-pressed="${i===experimentIndex}"><span>${e.sub}</span><strong>${e.title}</strong><p>${e.description}</p></button>`).join('')}</aside></section><div class="evidence-line"><div>${badge('离线仿真已验收','readonly')}<span>当前展示视频均来自团队各分支真实仿真渲染；真机实拍视频验收后补充对应标签</span></div><a class="button ghost" href="#article">查看连接前的检查</a></div><div class="playback-row"><div class="surface-card glow-card" data-interactive-chart><div class="chart-title"><h3>与动作对应的二维记录</h3>${badge('示例曲线','example')}</div>${chart(false,220)}<div class="chart-footer-bar">${legend}<span class="chart-hover-readout" data-chart-readout>悬停曲线查看实时刻度</span></div><p class="small muted" style="margin-top:16px">示例曲线仅展示数据版式。视频与日志没有真实时间对应关系时，不显示同步播放。</p></div><aside class="surface-card glow-card"><h3>这次实验的条件</h3><ul class="fact-list"><li><span>机体与质量</span><span>XgoDuck · 0.80 kg · 14D/15D</span></li><li><span>舵机模型</span><span>Feetech HD-1910 / BAM M6</span></li><li><span>仿真引擎</span><span>MuJoCo 4.0.1 / mjlab / Warp</span></li><li><span>控制频率</span><span>50 Hz 策略 / 200 Hz 滚翻轨迹</span></li><li><span>实机验收状态</span><span>离线通过 · 板端待验收</span></li></ul><a class="button ghost" style="margin-top:16px" href="#records">查看记录版式</a></aside></div></div><section class="section"><div class="wrap"><div class="section-heading"><div><span class="eyebrow">FROM SYMPTOM TO EVIDENCE</span><h2>实验案例</h2></div><p>不只保留“成功了”。也保留问题怎样被发现、调整和验证。</p></div><div class="case-grid"><article class="case-item glow-card">${badge('案例模板')}<h3>目标位置与实际回读的差异</h3><p>先记录测试条件，再核对单位、校准与回读。将两次实验放在相同时间轴上比较。</p><div class="comparison"><div><span>调整之前</span><strong>测量待补</strong></div><div class="comparison-arrow" aria-hidden="true">→</div><div><span>调整之后</span><strong>测量待补</strong></div></div><a href="#case" class="button secondary magnetic">查看案例结构</a></article><article class="case-item glow-card">${badge('案例模板')}<h3>连接中断后，界面如何恢复</h3><p>保留最后更新时间与断线事件。重连后重新取得身份和状态，旧动作不会自动重发。</p><div class="comparison"><div><span>现场条件</span><strong>测试待执行</strong></div><div class="comparison-arrow" aria-hidden="true">→</div><div><span>验证结果</span><strong>结果待补</strong></div></div><a href="#console" class="button secondary magnetic">查看状态设计</a></article></div></div></section>`;
-const lessons=[['准备一套可复现的硬件','确认板卡、机械件和舵机版本，整理物料与供电条件。','物料 / 版本 / 上电检查'],['装配与布线','沿机械结构逐步装配，保留方向、线序和检查照片。','机械 / 电源 / 总线'],['板端系统与服务','记录镜像、内核与服务版本，明确运行模式和总线归属。','Radxa / Linux / servo-web'],['连接到开发板','按电脑系统选择 Wi-Fi、USB 网络或 BLE 桥接路径。','Windows / Linux / macOS'],['校准与第一次回读','核对设备身份、在线舵机、位置单位和安全动作范围。','ID / 方向 / 零位 / 回执'],['测试、导出与团队案例','保存数据、事件与实验条件，让下一次测量可比较。','二维曲线 / 日志 / 复现']];
-let selectedOS='Windows';
-const articleSections=[{id:'preflight',label:'开始之前'},{id:'route',label:'选择连接路径'},{id:'network',label:'打开板端页面'},{id:'identity',label:'核对服务与身份'},{id:'diagnose',label:'连接不通时'},{id:'sources',label:'来源与适用边界'}];
-const outlineSections=[{id:'chapter-evidence',label:'本章证据'},{id:'chapter-conditions',label:'适用环境'},{id:'chapter-steps',label:'操作与检查'},{id:'chapter-results',label:'现场结果'}];
-const chapterHref=i=>i===3?'#article':'#article/chapter-'+i;
-function tutorialNavigation(current,sections){return `<aside class="article-toc" aria-label="教程章节与本章目录"><a href="#learn" class="toc-index">教程目录</a><h4>章节导航</h4><nav class="tutorial-chapters" aria-label="教程章节">${lessons.map((lesson,i)=>`<div class="chapter-nav-item"><a class="chapter-link ${i===current?'is-current':''}" href="${chapterHref(i)}" ${i===current?'aria-current="page"':''}><span class="chapter-number">${String(i+1).padStart(2,'0')}</span><span>${lesson[0]}</span></a>${i===current?`<nav class="toc-sections" aria-label="本章内容">${sections.map((s,n)=>`<a class="toc-section-link ${n===0?'active':''}" data-section="${s.id}" href="${chapterHref(i)}/${s.id}" ${n===0?'aria-current="location"':''}>${s.label}</a>`).join('')}</nav>`:''}</div>`).join('')}</nav></aside>`}
-const learn=()=>`<div class="wrap"><section class="page-intro"><div class="learn-top"><div><span class="eyebrow">FIELD GUIDE / BUILD · CONNECT · MEASURE</span><h1>一颗螺丝，<br>一条清楚的路线。</h1><p>从准备到调试，把复刻过程写成可跟随的教程。每一章保留适用版本、来源和待验证项。</p><div class="button-row"><a href="#article" class="button primary magnetic">阅读连接章节</a><a href="#case" class="button secondary magnetic">查看案例结构</a></div></div><figure class="learn-photo parallax-media" style="margin:0">${photo('assembly','装配与布线章节的实物参考照片')}<span class="photo-label">${badge('来源照片')}</span><figcaption class="photo-caption">${photoCredit}</figcaption></figure></div><div class="learn-intro-line"><span>6 个章节</span><span>Radxa Zero 3W</span><span>三种电脑系统</span><span>文稿待团队验证</span></div></section><section class="section learn-curriculum"><aside class="learn-aside"><span class="eyebrow">CHOOSE YOUR PATH</span><h3>按自己的环境阅读</h3><p>选择电脑系统只调整阅读提示。兼容性仍以对应硬件测试为准。</p><div class="os-select" aria-label="电脑系统">${['Windows','Linux','macOS'].map(os=>`<button data-os="${os}" class="${os===selectedOS?'active':''}" aria-pressed="${os===selectedOS}">${os}</button>`).join('')}</div><p class="small" style="margin-top:22px" id="os-note">${osNote()}</p><hr class="divider"><p style="margin-top:24px">缺少自己的镜像与机械版本时，先补充环境记录，再执行校准和动作。</p></aside><div>${lessons.map((l,i)=>`<article class="lesson"><span class="lesson-no">${String(i+1).padStart(2,'0')}</span><div><h3>${l[0]}</h3><p>${l[1]}</p><div class="lesson-meta"><span>${l[2]}</span>${badge(i===3?'草稿已整理':'内容待补')}</div></div><a class="button ghost" href="${i===3?'#article':'#article/chapter-'+i}">${i===3?'阅读草稿':'查看提纲'}</a></article>`).join('')}</div></section></div><section class="section dark dark-showcase"><div class="dark-grid-bg" aria-hidden="true"></div><div class="wrap split"><div><span class="eyebrow">WRITE THE NEXT CHAPTER</span><h2>把遇到的问题，<br>写成下一位同伴的线索。</h2></div><div><p class="muted">团队案例从问题现象开始，留下环境、证据、调整和验证结果。没有测量支持的判断，保留为待验证。</p><a href="#case" class="button primary magnetic">查看案例结构</a></div></div></section>`;
-function osNote(){return selectedOS==='Windows'?'USB 网络优先核实 Windows 版本、NCM 支持与板端枚举结果。':selectedOS==='macOS'?'记录 Intel / Apple Silicon、系统版本和 USB / BLE 路径实测。':'记录发行版、内核、USB 枚举与 BlueZ / 权限条件。'}
-const article=()=>`<div class="wrap"><section class="article-top"><div class="breadcrumb"><a href="#learn">教程</a><span>/</span><span>04 连接到开发板</span><span>/</span><span>Wi-Fi</span></div><header class="article-header"><span class="eyebrow">04 / CONNECT TO THE BOARD</span>${badge('教程草稿')}<h1>先通过 Wi-Fi，<br>建立一次清楚的连接。</h1><p>把电脑与 Radxa 放到可互通的网络，打开板端提供的同源网页。先读取服务信息，再进入设备调试。</p><div class="article-meta"><span>适用基线 · Radxa Zero 3W</span><span>源码 · servo-web 0.15.4</span><span>更新 · 2026.10.04</span><span>团队实测 · 待执行</span></div></header></section><div class="article-layout">${tutorialNavigation(3,articleSections)}<article class="article-body"><h2 id="preflight">01 开始之前</h2><p>先确认板卡能正常供电、系统已经启动，电脑与板卡在允许互通的网络内。记录当前镜像和内核版本；在真实设备上核对服务的运行方式与串口归属。</p>${callout('先确认总线的唯一写入者','校准台后端与机器人运行时应互斥访问同一总线。进入调试前，必须确认当前模式和实际运行的服务。','attention')}<ol><li>记录板卡与机械版本，确认供电和数据线布置。</li><li>确认电脑与板卡的网络地址，以及网络是否允许互访。</li><li>从现有项目取得服务入口。没有核对镜像前，不套用未知的安装或启动命令。</li></ol><figure class="article-figure parallax-media">${photo('assembly','布线与装配的参考照片','loading="lazy"')}<figcaption>${photoCredit}<br>此图不是团队接线验收图。具体供电与线序需按自己的机械版本核对。</figcaption></figure><h2 id="route">02 选择连接路径</h2><table><thead><tr><th>连接方式</th><th>网页入口与检查重点</th></tr></thead><tbody><tr><td>Wi-Fi</td><td>打开板端网页。确认网络互通、实际 IP 与服务端口。</td></tr><tr><td>USB-C</td><td>USB-C 1 / OTG 配置虚拟网卡后，复用同一网页与 API。UDC、描述符、地址与三系统枚举待实测。</td></tr><tr><td>蓝牙 BLE</td><td>优先复用官方 duckctl / btd，通过电脑本地桥接提供网页入口。开放能力依据真实服务与带宽。</td></tr></tbody></table><p>Wi-Fi 与 USB 网络使用同一套板端接口。USB-C 2 是 HOST；插入 USB-C 数据线不等于自动出现网络或串口设备。</p><h2 id="network">03 打开板端页面</h2><p>当前冻结的 servo-web 源码默认绑定 <span class="mono">0.0.0.0:8080</span>。端口可能被启动参数改变，使用板端实际配置。下方地址是占位符，不代表已发现设备。</p>${codeBlock('浏览器地址 · 替换 &lt;板端 IP&gt;', 'http://&lt;板端 IP&gt;:8080/\n\n# 只读服务信息\nhttp://&lt;板端 IP&gt;:8080/api/info')}<p>设备控制进入板端或本地桥接提供的网页。公开展示网站保留介绍、教程与记录阅读入口。</p><h2 id="identity">04 核对服务与身份</h2><p>首次连接先读取服务信息。现有 <span class="mono">/api/info</span> 会返回版本、舵机 ID、在线状态和日志等字段。项目所需的唯一设备身份、单写入租约与完整操作回执仍需在适配层补齐。</p>${codeBlock('字段结构示意 · 不是设备返回结果','{\n  "version": "0.15.4",\n  "ids": [ /* 配置的舵机 ID */ ],\n  "present": [ /* 在线舵机 ID */ ],\n  "names": { /* 关节名称 */ },\n  "fake": false\n}')}<p>真实 <span class="mono">fake</span> 字段用于区分后端测试模式；本视觉原型没有请求 API。没有校准映射时，位置以源码的 ticks 呈现，不虚构角度单位。</p>${callout('进入调试台只打开面板','教程入口不自动使能舵机，也不执行动作。先看身份、校准与回读，再决定下一步。')}<h2 id="diagnose">05 连接不通时</h2><table><thead><tr><th>现象</th><th>先核对</th></tr></thead><tbody><tr><td>页面打不开</td><td>地址、实际端口、网络隔离和服务运行状态。</td></tr><tr><td>有网页，没有回读</td><td>WebSocket /ws、总线归属、串口配置与在线舵机。</td></tr><tr><td>数据长时间不更新</td><td>最后更新时间与断线事件。重新确认连接，不自动重发旧动作。</td></tr></tbody></table><h2 id="sources">来源与适用边界</h2><p>本章依据冻结源码整理。实际镜像、板卡版本、Windows / Linux / macOS 兼容性与真实动作验收仍待团队验证。</p><ul class="source-list"><li><a href="${sourceReplica}/tools/servo-web" target="_blank" rel="noreferrer">microduck-replica / tools/servo-web · b5381d8</a></li><li><a href="https://github.com/pollen-robotics/microduck/blob/9136aa4ee88e81edf2bcaf3527e90b65da25f1eb/docs/robot/duckctl.md" target="_blank" rel="noreferrer">官方 duckctl 文档 · 9136aa4</a></li><li><a href="https://docs.radxa.com/en/zero/zero3/hardware-design/hardware-interface" target="_blank" rel="noreferrer">Radxa Zero 3W 接口说明</a></li></ul><div class="article-next"><div><p>下一步 / 核对设备状态</p><h3>先看见真实回读。</h3></div><a class="button primary" href="#console">打开调试台原型</a></div></article></div></div>`;
-const chapterOutline=i=>`<div class="wrap"><section class="article-top"><div class="breadcrumb"><a href="#learn">教程</a><span>/</span><span>${String(i+1).padStart(2,'0')} ${lessons[i]?.[0]||'章节'}</span></div><header class="article-header">${badge('章节提纲 · 正文待补')}<h1>${lessons[i]?.[0]||'章节提纲'}</h1><p>${lessons[i]?.[1]||''}</p></header></section><div class="article-layout">${tutorialNavigation(i,outlineSections)}<article class="article-body"><span class="eyebrow">CHAPTER OUTLINE</span><h2 id="chapter-evidence">本章需要留下的证据</h2><div class="step-list"><div class="step" id="chapter-conditions"><span class="number">01</span><div><strong>适用环境</strong><p>机械、系统、软件与硬件版本。</p></div></div><div class="step" id="chapter-steps"><span class="number">02</span><div><strong>操作与检查</strong><p>${lessons[i]?.[2]||''}，以及预期现象。</p></div></div><div class="step" id="chapter-results"><span class="number">03</span><div><strong>现场结果</strong><p>团队照片、真实日志与复现记录。</p></div></div></div>${callout('素材与实测待补','该页面展示教程提纲和阅读版式。尚未编写或验证本章完整操作步骤。')}<a href="#article" class="button primary">阅读已整理的连接草稿</a></article></div></div>`;
+const tutorialChapters=[
+  {
+    num:'01',
+    shortTitle:'写在最前',
+    title:'写在最前：全局路线与物料清单',
+    epLead:'一切宏图，',
+    epTurn:'始于一张写满螺丝的清单。',
+    sections:[
+      {id:'sec-1-1',num:'1.1',title:'全栈路线图'},
+      {id:'sec-1-2',num:'1.2',title:'整机控制结构图与模块边界'},
+      {id:'sec-1-3',num:'1.3',title:'物料清单（BOM）与选型说明'},
+      {id:'sec-1-4',num:'1.4',title:'开发环境与工具准备'}
+    ]
+  },
+  {
+    num:'02',
+    shortTitle:'实机组装',
+    title:'实机组装：机械、板卡与硬件全流程',
+    epLead:'十五颗关节依次咬合，',
+    epTurn:'无形之智，终得其壳。',
+    sections:[
+      {id:'sec-2-1',num:'2.1',title:'整机爆炸图'},
+      {id:'sec-2-2',num:'2.2',title:'机械结构装配'},
+      {id:'sec-2-3',num:'2.3',title:'Radxa Zero 3W 板卡准备与系统配置'},
+      {id:'sec-2-4',num:'2.4',title:'供电、总线布线与外设硬件接线'},
+      {id:'sec-2-5',num:'2.5',title:'首次上电检查、扫 ID 与零位标定'}
+    ]
+  },
+  {
+    num:'03',
+    shortTitle:'强化学习',
+    title:'强化学习：SuperMimic 完整接入与使用',
+    epLead:'在无数平行时间里，',
+    epTurn:'习得片刻行走的本能。',
+    sections:[
+      {id:'sec-3-1',num:'3.1',title:'SuperMimic 框架'},
+      {id:'sec-3-2',num:'3.2',title:'训练环境搭建与模型接入'},
+      {id:'sec-3-3',num:'3.3',title:'策略训练、奖励调参与离线评测'},
+      {id:'sec-3-4',num:'3.4',title:'训练中的执行器动力学约束与评估',note:'与第 4 章联动'},
+      {id:'sec-3-5',num:'3.5',title:'有状态 ONNX 导出与 robotd 策略适配'}
+    ]
+  },
+  {
+    num:'04',
+    shortTitle:'轨迹生成',
+    title:'轨迹生成：设计你自己的动作',
+    epLead:'浪漫可以天马行空，',
+    epTurn:'但牛顿和扭矩说了才算。',
+    sections:[
+      {id:'sec-4-1',num:'4.1',title:'参考轨迹生成'},
+      {id:'sec-4-2',num:'4.2',title:'动力学建模与关节载荷分析'},
+      {id:'sec-4-3',num:'4.3',title:'理想位置执行器 vs 飞特 HD-1910 动力学对比'},
+      {id:'sec-4-4',num:'4.4',title:'联动 SuperMimic'},
+      {id:'sec-4-5',num:'4.5',title:'动作可行性判据与安全限幅验证'}
+    ]
+  },
+  {
+    num:'05',
+    shortTitle:'Sim2Real',
+    title:'Sim2Real：从仿真走进现实',
+    epLead:'欢迎离开梦中的伊甸园，',
+    epTurn:'步态终归粗糙与延迟。',
+    sections:[
+      {id:'sec-5-1',num:'5.1',title:'Sim2Real 鸿沟拆解',note:'延迟、摩擦、刚度与零位误差'},
+      {id:'sec-5-2',num:'5.2',title:'运控核心配置',note:'50 Hz 节拍、观测对齐与滤波'},
+      {id:'sec-5-3',num:'5.3',title:'关节索引映射、action_scale 与软件限位核对'},
+      {id:'sec-5-4',num:'5.4',title:'渐进式上机'},
+      {id:'sec-5-5',num:'5.5',title:'踩坑实录',note:'典型翻车现象、排查路径与解法'}
+    ]
+  },
+  {
+    num:'06',
+    shortTitle:'更多开发',
+    title:'更多开发：让鸭子成为具身研究的载体',
+    epLead:'走出步态的边界，',
+    epTurn:'触碰光、声与未完的智能。',
+    sections:[
+      {id:'sec-6-1',num:'6.1',title:'视觉感知与跟随闭环',note:'相机、ArUco、YOLO 与 ByteTrack'},
+      {id:'sec-6-2',num:'6.2',title:'听觉与发声',note:'麦克风、扬声器与嘴部动作联动'},
+      {id:'sec-6-3',num:'6.3',title:'上层“大脑”构想',note:'多模态模型与具身 Agent 接入'},
+      {id:'sec-6-4',num:'6.4',title:'开放接口与更多扩展玩法'}
+    ]
+  }
+];
+const tutorialSectionCount=tutorialChapters.reduce((sum,c)=>sum+c.sections.length,0);
+const chapterHref=i=>'#article/chapter-'+i;
+const chevronSvg='<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const renderEpigraphArt=(c,i,extra='')=>`<div class="epigraph-art-bg${extra?' '+extra:''}" style="--ep-i:${i}" aria-hidden="true"><span class="art-line-1">${c.epLead}</span><span class="art-line-2">${c.epTurn}</span></div>`;
+function renderSidebarChapters(current){return tutorialChapters.map((c,i)=>{const isCurrent=i===current;return `<div class="chapter-nav-item ${isCurrent?'is-open':''}"><div class="side-chapter-row"><a class="chapter-link ${isCurrent?'is-current':''}" href="${chapterHref(i)}" ${isCurrent?'aria-current="page"':''}><span class="chapter-number">${c.num}</span><span>${c.shortTitle}</span></a><button type="button" class="side-toggle" data-toc-toggle aria-expanded="${isCurrent}" aria-label="${isCurrent?'收起':'展开'}${c.shortTitle}小节">${chevronSvg}</button></div><div class="side-sub-wrap"><div class="side-sub-inner"><nav class="toc-sections" aria-label="${c.shortTitle}小节">${c.sections.map((s,n)=>isCurrent?`<a class="toc-section-link ${n===0?'active':''}" data-section="${s.id}" href="${chapterHref(i)}/${s.id}" ${n===0?'aria-current="location"':''}>${s.num} ${s.title}</a>`:`<a class="side-sub-link" href="${chapterHref(i)}/${s.id}">${s.num} ${s.title}</a>`).join('')}</nav></div></div></div>`;}).join('');}
+function tutorialNavigation(current){return `<aside class="article-toc" aria-label="教程章节与本章目录"><a href="#learn" class="toc-index">← 教程目录</a><h4>章节</h4><nav class="tutorial-chapters" aria-label="教程章节">${renderSidebarChapters(current)}</nav></aside>`}
+const learn=()=>`<div class="tutorial-shell"><aside class="learn-sidebar" aria-label="教程章节导航"><h4>章节目录</h4><nav class="tutorial-chapters">${renderSidebarChapters(-1)}</nav><div class="learn-side-foot"><span>共 ${tutorialChapters.length} 章 · ${tutorialSectionCount} 小节</span><a class="editorial-link" href="#console">调试工作台 →</a></div></aside><div class="tutorial-main"><header class="learn-head"><span class="learn-kicker mono">TUTORIAL · 六章全栈目录</span><h1>复刻教程</h1><p class="learn-lead">从物料清单与实机组装，到强化学习、轨迹生成、Sim2Real 与更多开发。六章结构已定，正文陆续补齐。</p></header><div class="learn-chapters">${tutorialChapters.map((c,i)=>`<a class="learn-chapter" href="${chapterHref(i)}"><span class="learn-ch-num" aria-hidden="true">${c.num}</span><div class="learn-ch-body"><h2>${c.title}</h2><div class="learn-ch-meta">${c.sections.length} 个小节 · 敬请期待</div></div>${renderEpigraphArt(c,i,'is-row')}<span class="learn-ch-arrow" aria-hidden="true">→</span></a>`).join('')}</div></div></div>`;
+const chapterView=index=>{const i=Math.min(Math.max(Number(index)||0,0),tutorialChapters.length-1),c=tutorialChapters[i],prev=i>0?tutorialChapters[i-1]:null,next=i<tutorialChapters.length-1?tutorialChapters[i+1]:null;return `<div class="tutorial-shell tutorial-reader">${tutorialNavigation(i)}<div class="tutorial-main"><section class="chapter-hero"><div class="breadcrumb"><a href="#learn">教程</a><span>/</span><span>${c.num} ${c.shortTitle}</span></div><header class="article-header"><span class="learn-kicker mono">CHAPTER ${c.num} / ${String(tutorialChapters.length).padStart(2,'0')}</span><h1>${c.title}</h1></header></section><article class="article-body">${c.sections.map(s=>`<section class="tutorial-section" id="${s.id}"><h2><span class="tutorial-sec-num mono">${s.num}</span><span>${s.title}</span></h2>${s.note?`<p class="tutorial-sec-note">${s.note}</p>`:''}<p class="tutorial-pending">敬请期待</p></section>`).join('')}<nav class="article-next" aria-label="章节切换">${prev?`<a class="editorial-link" href="${chapterHref(i-1)}">← ${prev.num} ${prev.shortTitle}</a>`:`<a class="editorial-link" href="#learn">← 返回教程目录</a>`}${next?`<a class="editorial-link" href="${chapterHref(i+1)}">${next.num} ${next.shortTitle} →</a>`:`<a class="editorial-link" href="#learn">返回教程目录 →</a>`}</nav></article></div><aside class="chapter-art-margin" aria-hidden="true">${renderEpigraphArt(c,i)}</aside></div>`};
 // 完整默认配置：缺少回读只影响数值，不删除关节。
 let jointID=23, consoleState='example';
 let recordIndex=0;
@@ -8399,12 +8896,13 @@ function render(){
     if(currentPageKey.startsWith('console/'))JointConsole.rememberScroll();
     if(route==='console')ConsoleWorkspace.unmountView();else ConsoleWorkspace.leave();
     stopReadingNavigation();
-    main.innerHTML=route==='home'?home():route==='showcase'?showcase():route==='learn'?learn():route==='records'?records():route==='console'?consoleView():route==='case'?caseView():chapter!==null?chapterOutline(chapter):article();
+    main.innerHTML=route==='home'?home():route==='showcase'?showcase():route==='learn'?learn():route==='records'?records():route==='console'?consoleView():route==='case'?caseView():chapterView(chapter??0);
     currentPageKey=key;
     if(route==='console')mountConsoleWorkspace();
     window.HatcheryMotion?.onRoute(route);
   }
-  document.title='Microduck Hatchery · '+(consolePage?.title||({home:'介绍',showcase:'实验展示',learn:'教程',article:'连接教程',case:'团队案例',records:'记录'}[route]||'视觉原型'));
+  const activeChapter=route==='article'?tutorialChapters[Math.min(Math.max(Number(chapter??0)||0,0),tutorialChapters.length-1)]:null;
+  document.title='Microduck Hatchery · '+(consolePage?.title||(activeChapter?`${activeChapter.num} ${activeChapter.shortTitle}`:({home:'介绍',showcase:'实验展示',learn:'教程',case:'团队案例',records:'记录'}[route]||'视觉原型')));
   document.querySelector('.site-nav').classList.remove('open');
   document.querySelector('.mobile-menu').setAttribute('aria-expanded','false');
   if(anchor){
@@ -8427,7 +8925,7 @@ function updateSelectedJoint(){
   ConsoleWorkspace.setContext({jointId:jointID,state:consoleState});
   if(page?.view==='single'&&window.innerWidth<=760)document.querySelector('.single-detail-grid')?.scrollIntoView({block:'start'});
 }
-document.addEventListener('click',async e=>{const el=e.target.closest('button,a');if(!el)return;if(JointConsole.handleClick(el,jointInteractionOptions()))return;if(el.matches('[data-section]')){e.preventDefault();const href=el.getAttribute('href');if(location.hash===href){document.getElementById(el.dataset.section)?.scrollIntoView({block:'start'});setReadingSection(el.dataset.section);}else location.hash=href;return}if(el.matches('.mobile-menu')){const nav=document.querySelector('.site-nav');nav.classList.toggle('open');el.setAttribute('aria-expanded',nav.classList.contains('open'));return}if(el.matches('[data-connect-open]')){const mode=el.dataset.connectDefault||'wifi';document.querySelector('#connection-content').innerHTML=connectionDetails[mode];document.querySelectorAll('[data-connect]').forEach(b=>b.setAttribute('aria-selected',b.dataset.connect===mode));dialog.showModal();return}if(el.matches('[data-connect]')){document.querySelector('#connection-content').innerHTML=connectionDetails[el.dataset.connect];document.querySelectorAll('[data-connect]').forEach(b=>b.setAttribute('aria-selected',b===el));return}if(el.matches('.close-dialog,.close-on-route')){dialog.close();return}if(el.matches('[data-experiment]')){experimentIndex=Number(el.dataset.experiment);main.innerHTML=showcase();window.HatcheryMotion?.onRoute('showcase');return}if(el.matches('[data-os]')){selectedOS=el.dataset.os;document.querySelectorAll('[data-os]').forEach(b=>{b.classList.toggle('active',b===el);b.setAttribute('aria-pressed',b===el)});const noteEl=document.querySelector('#os-note');if(noteEl){noteEl.textContent=osNote();noteEl.classList.remove('os-note-swap');void noteEl.offsetWidth;noteEl.classList.add('os-note-swap');}return}if(el.matches('[data-joint]')){jointID=Number(el.dataset.joint);updateSelectedJoint();return}if(el.matches('[data-record]')){recordIndex=Number(el.dataset.record);main.innerHTML=records();window.HatcheryMotion?.onRoute('records');return}if(el.matches('[data-copy]')){const value=el.closest('.code-block').querySelector('code').textContent;try{await navigator.clipboard.writeText(value);el.textContent='已复制';setTimeout(()=>el.textContent='复制',1800)}catch{toast('请选中代码后复制。')}return}if(el.matches('[data-export]')){const csv='sample,source,relative_time_s,goal_ticks,actual_ticks\n'+sampleData.map(d=>`true,prototype-generated,${d.t.toFixed(1)},${d.goal},${d.actual.toFixed(3)}`).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Microduck-Hatchery-EXAMPLE-ONLY.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('已下载示例 CSV；不是实测数据。')}});
+document.addEventListener('click',async e=>{const el=e.target.closest('button,a');if(!el)return;if(JointConsole.handleClick(el,jointInteractionOptions()))return;if(el.matches('[data-toc-toggle]')){const item=el.closest('.chapter-nav-item');if(item){const open=item.classList.toggle('is-open');el.setAttribute('aria-expanded',String(open));}return}if(el.matches('[data-section]')){e.preventDefault();const href=el.getAttribute('href');if(location.hash===href){document.getElementById(el.dataset.section)?.scrollIntoView({block:'start'});setReadingSection(el.dataset.section);}else location.hash=href;return}if(el.matches('.mobile-menu')){const nav=document.querySelector('.site-nav');nav.classList.toggle('open');el.setAttribute('aria-expanded',nav.classList.contains('open'));return}if(el.matches('[data-connect-open]')){const mode=el.dataset.connectDefault||'wifi';document.querySelector('#connection-content').innerHTML=connectionDetails[mode];document.querySelectorAll('[data-connect]').forEach(b=>b.setAttribute('aria-selected',b.dataset.connect===mode));dialog.showModal();return}if(el.matches('[data-connect]')){document.querySelector('#connection-content').innerHTML=connectionDetails[el.dataset.connect];document.querySelectorAll('[data-connect]').forEach(b=>b.setAttribute('aria-selected',b===el));return}if(el.matches('.close-dialog,.close-on-route')){dialog.close();return}if(el.matches('[data-experiment]')){experimentIndex=Number(el.dataset.experiment);main.innerHTML=showcase();window.HatcheryMotion?.onRoute('showcase');return}if(el.matches('[data-joint]')){jointID=Number(el.dataset.joint);updateSelectedJoint();return}if(el.matches('[data-record]')){recordIndex=Number(el.dataset.record);main.innerHTML=records();window.HatcheryMotion?.onRoute('records');return}if(el.matches('[data-copy]')){const value=el.closest('.code-block').querySelector('code').textContent;try{await navigator.clipboard.writeText(value);el.textContent='已复制';setTimeout(()=>el.textContent='复制',1800)}catch{toast('请选中代码后复制。')}return}if(el.matches('[data-export]')){const csv='sample,source,relative_time_s,goal_ticks,actual_ticks\n'+sampleData.map(d=>`true,prototype-generated,${d.t.toFixed(1)},${d.goal},${d.actual.toFixed(3)}`).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Microduck-Hatchery-EXAMPLE-ONLY.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('已下载示例 CSV；不是实测数据。')}});
 document.addEventListener('change',e=>{if(JointConsole.handleChange(e.target,jointInteractionOptions()))return;if(e.target.id==='state-select'){consoleState=e.target.value;redrawConsole();document.querySelector('#state-select').focus({preventScroll:true});}});
 document.addEventListener('input',e=>{if(JointConsole.handleInput(e.target,jointInteractionOptions()))return;if(e.target.id==='playback-range'){document.querySelector('#playback-time').textContent=Number(e.target.value).toFixed(1)+' s'}});
 window.addEventListener('hashchange',render);render();
