@@ -1,0 +1,326 @@
+/* Homepage Chapter 01 · Interactive 3D Exploded & Wiring Viewer */
+.monograph-plate.is-exploded-plate {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.exploded-viewer {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #121a1f;
+  color: #edf1ec;
+  border: 1px solid rgba(33, 37, 31, 0.16);
+}
+
+.exploded-viewer [hidden] {
+  display: none !important;
+}
+
+.exp-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  background: rgba(16, 23, 28, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.exp-tabs,
+.exp-tools,
+.exp-views {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.exp-tab,
+.exp-views button,
+.exp-wire-toggle,
+.exp-icon-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd4d8;
+  font: 500 12px/1 var(--font-sans, system-ui, sans-serif);
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.exp-tab:hover,
+.exp-views button:hover,
+.exp-wire-toggle:hover,
+.exp-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
+}
+
+.exp-tab[aria-pressed="true"] {
+  background: #f2b544;
+  border-color: #f2b544;
+  color: #1c2019;
+  font-weight: 700;
+}
+
+.exp-wire-toggle[aria-pressed="true"] {
+  background: rgba(174, 197, 148, 0.18);
+  border-color: rgba(174, 197, 148, 0.55);
+  color: #d6e7c2;
+}
+
+.exp-icon-btn {
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+.exp-stage {
+  position: relative;
+  height: clamp(340px, 46vh, 450px);
+  background: radial-gradient(ellipse at 50% 48%, #26353f 0%, #162027 56%, #0e151a 100%);
+  overflow: hidden;
+  user-select: none;
+}
+
+.exp-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.exp-stage canvas:active {
+  cursor: grabbing;
+}
+
+.exp-stage canvas:focus-visible,
+.exploded-viewer button:focus-visible,
+.exploded-viewer input:focus-visible {
+  outline: 2px solid #f2b544;
+  outline-offset: 2px;
+}
+
+.exp-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(14, 21, 26, 0.88);
+  color: #c7d1d6;
+  font-size: 13px;
+  z-index: 4;
+}
+
+.exp-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.exp-fallback img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.exp-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.exp-servo-tag {
+  pointer-events: auto;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid #f2b544;
+  background: rgba(16, 26, 33, 0.92);
+  color: #fffdf4;
+  font: 700 11px/1 var(--font-mono, ui-monospace, monospace);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.exp-servo-tag:hover,
+.exp-servo-tag[aria-pressed="true"] {
+  background: #f2b544;
+  color: #191d17;
+}
+
+.exp-axis-legend {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(13, 20, 25, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font: 500 11px/1.2 var(--font-mono, ui-monospace, monospace);
+  color: #c2cdd3;
+  pointer-events: none;
+}
+
+.exp-axis-legend .ax-x { color: #ef6f6c; }
+.exp-axis-legend .ax-y { color: #8fd175; }
+.exp-axis-legend .ax-z { color: #6db3f2; }
+.exp-axis-legend .exp-sep { opacity: 0.4; }
+
+.exp-wire-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.exp-wire-legend i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.exp-wire-legend .w-gnd { background: #5a666c; border: 1px solid #8a979e; }
+.exp-wire-legend .w-pwr { background: #d85a4e; }
+.exp-wire-legend .w-dat { background: #e6e8df; }
+
+.exp-pick-pill {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 24px);
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(14, 21, 26, 0.90);
+  border-left: 3px solid #f2b544;
+  color: #f4f4eb;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.exp-pick-pill:empty {
+  display: none;
+}
+
+.exp-pick-pill strong {
+  color: #f2b544;
+  font-weight: 700;
+}
+
+.exp-pick-pill span {
+  color: #c5cfd4;
+}
+
+.exp-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  background: rgba(16, 23, 28, 0.96);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.exp-toggle-btn {
+  flex: none;
+  appearance: none;
+  border: 0;
+  border-radius: 7px;
+  padding: 8px 14px;
+  background: #f2b544;
+  color: #1c2019;
+  font: 700 13px/1.1 var(--font-sans, system-ui, sans-serif);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.exp-toggle-btn:hover:not(:disabled) {
+  background: #f8c667;
+}
+
+.exp-toggle-btn.is-expanded {
+  background: #aec594;
+  color: #192117;
+}
+
+.exp-toggle-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.exp-slider-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 12px/1 var(--font-mono, ui-monospace, monospace);
+  color: #b7c3c9;
+}
+
+.exp-slider-label {
+  flex: none;
+}
+
+.exp-slider-wrap input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: #f2b544;
+  cursor: pointer;
+  margin: 0;
+}
+
+.exp-slider-wrap output {
+  width: 3.6ch;
+  text-align: right;
+  color: #f4f4eb;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 860px) {
+  .exp-stage {
+    height: 300px;
+  }
+  .exp-toolbar {
+    padding: 8px 10px;
+  }
+  .exp-axis-legend {
+    font-size: 10px;
+    padding: 3px 7px;
+  }
+  .exp-wire-legend {
+    display: none;
+  }
+  .exp-slider-label {
+    display: none;
+  }
+}
