@@ -477,3 +477,21 @@
     text-align: left;
   }
 }
+
+.records-layout .record-detail {
+  min-width: 0;
+}
+
+.evaluation-scroll {
+  overflow-x: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.evaluation-scroll .bench-table {
+  white-space: nowrap;
+}
+
+.evaluation-source {
+  margin: 20px 0 12px;
+  overflow-wrap: anywhere;
+}

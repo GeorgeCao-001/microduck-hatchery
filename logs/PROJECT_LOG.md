@@ -299,3 +299,9 @@
 ## 2026-12-23 · 从 main 自动发布 Web
 
 - 新增 Publish Hatchery Web 工作流。main 的 web/prototype、web/licenses 或工作流自身变更时自动发布，也支持在 Actions 手动选择 main 重新部署。发布内容仅包含静态站点和许可文件。
+
+## 2026-12-23 · SuperMimic 仿真评估记录
+
+- 首页 02 的步态影像改名「8 宫格跛脚步态」，视频保持原样。记录页新增三组可下载 CSV 的日志摘录，SOTA 沿用 microduck-supermimic-xgoduck 的 reports 下项目内选定基准。未导入权重或执行训练、实机操作。
+- Velocity V8 取 Large / Small 的 20261218_1834_walk_seed42 回放，均速取 straight_line.mean_along_track_speed_m_s，步频取 stable，区别于首页多工况视频与报告中的稳定段均速。Recovery 使用 Large V3 15k 的 nom.json 与 Small V2 10k 的 audit_summary.json，保留 Small 审计未通过结论。前滚翻使用 control43_eval_1218/quant/audit.csv 的 15 例 Large INT8，保留低摩擦种子 43 的右踝负余量。
+- 同步两份单文件。Node 前端测试 21 项通过。Chromium 在 390 和 1280 像素宽度检查拆分版与单文件版，六条记录切换、三份 CSV 行数和仿真记录页面宽度检查通过。
