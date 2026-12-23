@@ -295,3 +295,7 @@
 - README 加入交互模型、调试台、仿真视频与复刻入口，保留开发指南。仿真与样例展示不代表整机验收。
 - 以 dev 的 a8c1c30 为来源，将 web/prototype 内容和 web/licenses 发布至 gh-pages 的 37d68e8。站点为 https://georgecao-001.github.io/microduck-hatchery/ ，后续 Web 变更需同步发布分支。
 - Node 前端测试 21 项通过。Chromium 在本地项目子路径加载首页、联调、展示和教程，未发现 HTTP 404。线上 77 个站点文件和 7 个许可文件与发布内容逐字节一致。未连接实机。
+
+## 2026-12-23 · 从 main 自动发布 Web
+
+- 新增 Publish Hatchery Web 工作流。main 的 web/prototype、web/licenses 或工作流自身变更时自动发布，也支持在 Actions 手动选择 main 重新部署。发布内容仅包含静态站点和许可文件。
