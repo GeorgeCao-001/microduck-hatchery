@@ -1,10 +1,49 @@
 # Microduck Hatchery
 
-Microduck 整机复刻项目，覆盖机械与电气、运控、仿真与 RL、标准策略导出、FT 运行时、实机验证，以及开发、调试、展示和教程前端。
+**从第一颗舵机，到仿真里的一记前滚翻。一起造一只会走路的双足机器鸭。**
 
-架构主要依据 [架构 v2](docs/microduck-hatchery-architecture-v2.md)，保留 Pollen Robotics 官方 Microduck 的运行职责和完整 crate 边界，硬件适配以 **Radxa Zero 3W + FT / Feetech** 的实际配置为准。
+[![Microduck Hatchery · 15 自由度双足机器鸭，点击进入交互展厅](web/prototype/assets/hero-poster.jpg)](https://georgecao-001.github.io/microduck-hatchery/)
 
-**Radxa Zero 3W 是整机的主要运行平台；电脑上的 FD1985 / FE-URT2 用于台架舵机维护。** 摄像头和舵机所需的官方 daemon 与依赖 crate 已迁入，保留主循环和媒体链路；FT 适配复用已有实现。已提供 Radxa 构建、配置和启动入口，整机 FT 默认只读；George 已报告维护入口在 Radxa 上 release 编译及 fixture 启动成功；完整板端运行、装机校准和动作验收尚未完成。板端操作见 [Radxa 运行指南](docs/RADXA_RUNTIME.md)。
+<p align="center">
+  <a href="https://georgecao-001.github.io/microduck-hatchery/"><strong>在线拆解机器鸭 ↗</strong></a>　·　
+  <a href="https://georgecao-001.github.io/microduck-hatchery/#console/servos/joint">试玩关节调试台</a>　·　
+  <a href="https://georgecao-001.github.io/microduck-hatchery/#learn">阅读复刻教程</a>　·　
+  <a href="hardware/microduck_bom.xlsx">查看硬件清单</a>
+</p>
+
+Microduck Hatchery 是基于 [Pollen Robotics Microduck](https://github.com/pollen-robotics/microduck) 的独立复刻项目。我们用 **Radxa Zero 3W** 做主控，用 **FT / Feetech** 舵机驱动双腿、头颈和鸭嘴，把 15 个关节的机械结构、Rust 控制程序、强化学习策略和浏览器调试台放在同一个仓库里。
+
+## 没有硬件，也能先玩一圈
+
+- **拆开看。** 在[首页第 01 章](https://georgecao-001.github.io/microduck-hatchery/)拖动「爆炸展开」滑杆，旋转模型、点选零件，再切换「走线」，看看三芯线怎样穿过机身。
+- **试着摆个姿势。** 打开[关节联调](https://georgecao-001.github.io/microduck-hatchery/#console/servos/joint)，切到「目标草稿」，弯一弯左膝，再张开鸭嘴。去[曲线页](https://georgecao-001.github.io/microduck-hatchery/#console/charts)看看左膝的样例反馈。
+- **看它如何起身。** 从[八种倒地姿态](web/prototype/assets/videos/recovery-grid.mp4)到[八组步态工况](web/prototype/assets/videos/velocity-grid.mp4)，再到[前滚翻对比](web/prototype/assets/videos/roll-compare.mp4)，观察姿势、负重和舵机模型怎样影响同一个动作。
+
+> 在线调试台使用样例数据，不连接机器人。以上动作视频来自仿真。整机装配校准和实机动作验收仍在进行中。
+
+## 把机器鸭带到你的工作台
+
+| 你想做什么 | 从这里开始 |
+| --- | --- |
+| 选购零件、搭建台架 | [BOM](hardware/microduck_bom.xlsx) · [厂商资料](hardware/vendor_docs/) · [单舵机维护](docs/MAINTENANCE_BACKEND.md) |
+| 理解 15 个关节如何配合 14 维策略 | [关节映射](src/libraries/duck-control/src/model.rs) · [SuperMimic 策略适配](docs/SUPERMIMIC_ADAPTER.md) |
+| 研究步态、起身与动作模仿 | [训练代码](training/) · [ONNX 转换与验证](tools/supermimic_adapter/README.md) |
+| 在板端运行服务 | [Radxa 运行指南](docs/RADXA_RUNTIME.md) · [摄像头与 WebRTC](docs/CAMERA_CONTROLS.md) · [设备联网](docs/DEVICE_CONNECTIONS.md) |
+
+### 本地试玩
+
+在仓库根目录运行以下命令，只需 Python 3 标准库。
+
+```sh
+python3 web/tools/preview.py
+```
+
+打开 <http://127.0.0.1:5173/>。Windows 可用 `python` 替代 `python3`。端口占用时加 `--port 5174`。
+
+欢迎在 [Issues](https://github.com/GeorgeCao-001/microduck-hatchery/issues) 分享你的装配照片、仿真对比或调试记录。带上硬件型号、代码版本和复现步骤，下一位造鸭人就能接着你的实验往下走。
+
+<details>
+<summary><strong>开发指南 · 进度、架构、样例服务与台架维护</strong></summary>
 
 ## 当前状态
 
@@ -61,21 +100,9 @@ Browser / Hatchery Web
 
 `web/` 只负责页面、目标草稿、展示缓存和只读回放。控制权、校准、限位、执行与确认由 `src/` 中的对应模块裁定。官方 `mediad/webclient` 作为通信与控制语义参考，Hatchery 保留自己的 UI。
 
-Rust 构建文件统一位于 `src/`；workspace 包含本轮两个 daemon、八个 library、共享 IPC 和测试辅助 crate，源码和顶层协议位置保持架构 v2。`board-runtime` 显式启用板端源码；默认构建保留轻量电脑维护入口。其余 daemon、pad-imu、BLE 与训练源码仍为后续范围。详见 [架构与边界](docs/ARCHITECTURE.md) 和 [固定来源及文件清单](docs/UPSTREAM_IMPORT.json)。
+Rust 工作区见 [Cargo.toml](src/Cargo.toml)，模块边界和来源见 [架构说明](docs/ARCHITECTURE.md) 与 [导入清单](docs/UPSTREAM_IMPORT.json)。
 
-## 本地运行
-
-在仓库根目录执行。以下命令使用已有 Python；Linux/macOS 可使用 `python3`，不代表已完成这些平台的验收。
-
-### 静态原型
-
-只使用 Python 标准库，无第三方运行依赖：
-
-```powershell
-python web/tools/preview.py
-```
-
-打开 <http://127.0.0.1:5173/>。端口占用时加 `--port 5174`，用 `Ctrl+C` 停止。
+## 本地服务与维护
 
 ### 只读样例服务
 
@@ -153,3 +180,8 @@ python scripts/hatchery-maintenance.py --port COM5 --ids 1 --baud 1000000
 
 `web/scripts/`、`tokens.json`、`design-state.json` 属于设计参考，来源元数据不代表当前 Figma 完成状态，也不参与当前原型运行。资源与许可说明见 [Web README](web/README.md) 和 [许可文件](web/licenses/)。
 
+</details>
+
+## 致谢与许可
+
+感谢 [Pollen Robotics](https://github.com/pollen-robotics/microduck) 和 [microduck-replica 贡献者](https://github.com/fanhao375/microduck-replica) 公开设计与复刻经验。参考模型几何采用 CC BY-NC-SA 4.0，详见 [模型署名](web/licenses/microduck-model-NOTICE.md)。代码、字体和其他资源请分别查阅 [来源清单](docs/SOURCES.md) 与 [Web 许可](web/licenses/)。
